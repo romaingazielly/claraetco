@@ -1,0 +1,125 @@
+{%- comment -%}
+  Vidéo d'une slide du carousel média : un poster en <img> + une <video> qui ne
+  télécharge rien tant que media-carousel.js ne l'a pas décidé.
+
+  - Le poster est une vraie image (srcset, fetchpriority, formats WebP/AVIF du
+    CDN Shopify) : c'est lui l'élément LCP, pas la vidéo. La <video> n'a pas
+    d'attribut `poster` ; transparente tant qu'elle n'a pas de frame, elle
+    laisse voir l'image placée dessous.
+  - `preload="none"` dans le HTML : `video_tag` impose `preload="metadata"`,
+    qui lance une requête par vidéo dès l'analyse du HTML, variantes masquées
+    comprises.
+  - Source : le MP4 fourni par Shopify (le flux HLS est écarté). S'il en existe
+    plusieurs, le plus défini sans dépasser 1080p, ou 720p pour la variante
+    mobile.
+
+  Accepte :
+  - video : {Video} objet vidéo du réglage
+  - viewport : {String} 'any', 'desktop' ou 'mobile' — format auquel la variante est affichée
+  - loop, muted : {Boolean}
+  - loading : {String} 'eager' ou 'lazy' pour le poster
+  - fetch_priority : {String} 'high' ou 'auto' pour le poster
+
+  Usage :
+  {% render 'media-carousel-video', video: block.settings.video, viewport: 'any', loop: true, muted: true, loading: 'lazy', fetch_priority: 'auto' %}
+{%- endcomment -%}
+
+{%- liquid
+  # Plus petit côté = la « définition » (720p…), y compris pour une vidéo verticale.
+  # Marge de 16 px : certains rendus sont arrondis au multiple de 16 supérieur.
+  assign side_limit = 1096
+  if viewport == 'mobile'
+    assign side_limit = 736
+  endif
+
+  assign video_src = ''
+  assign video_side = 0
+  assign smallest_src = ''
+  assign smallest_side = 0
+
+  for source in video.sources
+    unless source.mime_type == 'video/mp4'
+      continue
+    endunless
+
+    assign side = source.height | default: 0
+    assign source_width = source.width | default: 0
+    if source_width > 0
+      if side == 0 or source_width < side
+        assign side = source_width
+      endif
+    endif
+
+    if smallest_src == '' or side < smallest_side
+      assign smallest_src = source.url
+      assign smallest_side = side
+    endif
+    if side > 0 and side <= side_limit and side > video_side
+      assign video_src = source.url
+      assign video_side = side
+    endif
+  endfor
+
+  # Aucun MP4 sous le plafond : on prend le plus léger disponible.
+  if video_src == ''
+    assign video_src = smallest_src
+  endif
+
+  assign poster_alt = video.alt | default: ''
+  assign poster_widths = '375, 550, 750, 1100, 1500, 1920'
+  assign poster_width = 1920
+  assign hidden_query = ''
+  if viewport == 'mobile'
+    assign poster_widths = '375, 550, 750, 1100'
+    assign poster_width = 1100
+    assign hidden_query = '(min-width: 750px)'
+  elsif viewport == 'desktop'
+    assign hidden_query = '(max-width: 749px)'
+  endif
+-%}
+
+{%- if video.preview_image != blank -%}
+  <picture>
+    {%- comment -%}
+      Variante masquée à ce format d'écran : un GIF transparent de 1 px évite de
+      télécharger un poster que personne ne verra.
+    {%- endcomment -%}
+    {%- if hidden_query != '' -%}
+      <source
+        media="{{ hidden_query }}"
+        srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+      >
+    {%- endif -%}
+    {{
+      video.preview_image
+      | image_url: width: poster_width
+      | image_tag:
+        class: 'media-carousel__poster',
+        alt: poster_alt,
+        sizes: '100vw',
+        widths: poster_widths,
+        loading: loading,
+        fetchpriority: fetch_priority
+    }}
+  </picture>
+{%- endif -%}
+
+{%- if video_src != '' -%}
+  <video
+    class="media-carousel__video"
+    playsinline
+    {% if muted %}
+      muted
+    {% endif %}
+    {% if loop %}
+      loop
+    {% endif %}
+    preload="none"
+    disablepictureinpicture
+    disableremoteplayback
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <source src="{{ video_src }}" type="video/mp4">
+  </video>
+{%- endif -%}

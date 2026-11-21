@@ -111,8 +111,93 @@
     "media_carousel_npJ3RX": {
       "type": "media-carousel",
       "blocks": {
+        "slide_wqNdrJ": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/gemini_generated_video_7091646b.mp4",
+            "heading": "<p><strong>La Collection Gourmande</strong></p>",
+            "heading_size": "h2",
+            "text": "<p><em>Pop-corn, cookie, brioche… quelle douceur fera fondre votre cœur ?</em></p>",
+            "text_style": "body",
+            "button_label_1": "Craquer",
+            "button_link_1": "shopify://products/les-gourmandes",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "image_overlay_opacity": 0,
+            "desktop_content_position": "middle-center",
+            "desktop_content_alignment": "left",
+            "show_text_box": false,
+            "color_scheme": "scheme-ddfa3625-078c-4486-8132-11a0e53c73d3"
+          }
+        },
+        "slide_nhqXrQ": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/nocturne d'hiver bannière.mp4",
+            "heading": "<p>Nocturne d'hiver</p>",
+            "heading_size": "h1",
+            "text": "<p><em>Quand la nuit tombe, la maison s’illumine.</em></p>",
+            "text_style": "body",
+            "button_label_1": "Trouver ma bougie",
+            "button_link_1": "shopify://collections/noel",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "image_overlay_opacity": 0,
+            "desktop_content_position": "middle-left",
+            "desktop_content_alignment": "center",
+            "show_text_box": false,
+            "color_scheme": "scheme-525457d8-04d0-46d3-ba56-354158802f17"
+          }
+        },
+        "slide_PK3FAE": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/Video messagers .mp4",
+            "heading": "<p>Un message vous attend</p>",
+            "heading_size": "h1",
+            "text": "<p>Allumez. Ressentez. Recevez.</p>",
+            "text_style": "subtitle",
+            "button_label_1": "Découvrir mon messager",
+            "button_link_1": "https://claraetco.com/products/messagers",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "image_overlay_opacity": 0,
+            "desktop_content_position": "middle-left",
+            "desktop_content_alignment": "left",
+            "show_text_box": false,
+            "color_scheme": "scheme-525457d8-04d0-46d3-ba56-354158802f17"
+          }
+        },
+        "slide_69aHwh": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/Bannière heures fauves.mp4",
+            "heading": "<p>Les heures Fauves</p>",
+            "heading_size": "h0",
+            "text": "<p>Entre le jour et la nuit</p>",
+            "text_style": "subtitle",
+            "button_label_1": "Entrer dans les Heures Fauves",
+            "button_link_1": "shopify://products/les-heures-fauves",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "image_overlay_opacity": 0,
+            "desktop_content_position": "middle-center",
+            "desktop_content_alignment": "left",
+            "show_text_box": false,
+            "color_scheme": "scheme-ddfa3625-078c-4486-8132-11a0e53c73d3"
+          }
+        },
         "slide_j7kfLq": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/copie-hors-des-murs-bannieres-web.mp4",
             "heading": "<h2>Plus qu'un anti-moustique</h2><h2>Un art de vivre dehors</h2>",
@@ -131,32 +216,14 @@
             "show_text_box": false,
             "color_scheme": "scheme-525457d8-04d0-46d3-ba56-354158802f17"
           }
-        },
-        "slide_pqNgTM": {
-          "type": "slide",
-          "settings": {
-            "video": "shopify://files/videos/file.mp4",
-            "heading": "<h2>Découvrez Clara & Co</h2>",
-            "heading_size": "h1",
-            "text": "",
-            "text_style": "body",
-            "button_label_1": "Voir les bougies",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false,
-            "image_overlay_opacity": 0,
-            "desktop_content_position": "middle-left",
-            "desktop_content_alignment": "left",
-            "show_text_box": false,
-            "color_scheme": "scheme-525457d8-04d0-46d3-ba56-354158802f17"
-          }
         }
       },
       "block_order": [
-        "slide_j7kfLq",
-        "slide_pqNgTM"
+        "slide_wqNdrJ",
+        "slide_nhqXrQ",
+        "slide_PK3FAE",
+        "slide_69aHwh",
+        "slide_j7kfLq"
       ],
       "name": "Carousel média",
       "settings": {

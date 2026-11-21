@@ -157,6 +157,11 @@
           "button_horizontal_position": "bottom_right",
           "button_vertical_position": "lowest"
         }
+      },
+      "6610233760104865948": {
+        "type": "shopify://apps/brevo-pushowl/blocks/pushowl-app-embed-3d2ff2b5/fa20c3ba-38bf-43e0-ba5c-431f6ae07d95",
+        "disabled": true,
+        "settings": {}
       }
     },
     "color_schemes": {

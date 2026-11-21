@@ -75,7 +75,6 @@
 >
   <div
     class="media-carousel__track"
-    id="MediaCarouselTrack-{{ section.id }}"
     data-media-carousel-track
     aria-live="polite"
     aria-atomic="true"
@@ -87,8 +86,10 @@
           assign has_desktop_media = true
         endif
         assign has_mobile_media = false
+        assign desktop_viewport = 'any'
         if block.settings.video_mobile != blank or block.settings.image_mobile != blank
           assign has_mobile_media = true
+          assign desktop_viewport = 'desktop'
         endif
 
         assign image_widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
@@ -110,7 +111,6 @@
       <div
         class="media-carousel__slide banner banner--content-align-{{ block.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.slide_height }}{% if section.settings.slide_height == 'adapt' and desktop_ratio > 0 %} banner--adapt{% endif %}{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}"
         id="MediaCarouselSlide-{{ section.id }}-{{ forloop.index }}"
-        data-index="{{ forloop.index0 }}"
         role="group"
         aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
         aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
@@ -120,19 +120,17 @@
         {%- if has_desktop_media -%}
           <div
             class="banner__media media{% if has_mobile_media %} banner__media--desktop{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}"
-            data-viewport="{% if has_mobile_media %}desktop{% else %}any{% endif %}"
+            data-viewport="{{ desktop_viewport }}"
           >
             {%- if block.settings.video != blank -%}
-              {{
-                block.settings.video
-                | video_tag:
-                  class: 'banner__video media-carousel__video',
-                  autoplay: false,
-                  loop: section.settings.video_loop,
-                  muted: section.settings.video_muted,
-                  controls: false,
-                  image_size: '1920x'
-              }}
+              {%- render 'media-carousel-video',
+                video: block.settings.video,
+                viewport: desktop_viewport,
+                loop: section.settings.video_loop,
+                muted: section.settings.video_muted,
+                loading: loading,
+                fetch_priority: fetch_priority
+              -%}
             {%- else -%}
               {%- assign image_height = block.settings.image.width
                 | divided_by: block.settings.image.aspect_ratio
@@ -168,16 +166,14 @@
             data-viewport="mobile"
           >
             {%- if block.settings.video_mobile != blank -%}
-              {{
-                block.settings.video_mobile
-                | video_tag:
-                  class: 'banner__video media-carousel__video',
-                  autoplay: false,
-                  loop: section.settings.video_loop,
-                  muted: section.settings.video_muted,
-                  controls: false,
-                  image_size: '750x'
-              }}
+              {%- render 'media-carousel-video',
+                video: block.settings.video_mobile,
+                viewport: 'mobile',
+                loop: section.settings.video_loop,
+                muted: section.settings.video_muted,
+                loading: loading,
+                fetch_priority: fetch_priority
+              -%}
             {%- else -%}
               {%- assign image_height_mobile = block.settings.image_mobile.width
                 | divided_by: block.settings.image_mobile.aspect_ratio
@@ -402,6 +398,10 @@
       "label": "Muet (recommandé pour la lecture automatique)",
       "default": true,
       "info": "Les navigateurs bloquent la lecture automatique avec son."
+    },
+    {
+      "type": "paragraph",
+      "content": "Fichier conseillé : 5 à 10 s en boucle, 720p, 1 à 3 Mo, sans piste audio. Pour alléger le mobile, ajoutez à la slide un fichier vidéo mobile dédié. La vidéo ne se charge qu'après son image d'aperçu ; l'image reste seule si le visiteur a activé l'économie de données ou la réduction des animations."
     },
     {
       "type": "header",

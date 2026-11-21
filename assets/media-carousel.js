@@ -4,9 +4,16 @@
  * La vidéo d'une slide ne démarre que lorsque cette slide devient active
  * ET que la section est visible à l'écran.
  *
- * Stratégie de chargement : seules la slide active et ses deux voisines sont
- * préchargées. Les autres restent en `preload="none"` / `loading="lazy"` pour
- * ne pas télécharger cinq vidéos plein écran au chargement de la page.
+ * Stratégie de chargement des vidéos :
+ * - Toutes sont rendues en `preload="none"`, avec leur image d'aperçu dans un
+ *   <img> placé dessous : c'est cette image qui s'affiche d'abord (et qui compte
+ *   pour le LCP). Aucun octet de vidéo n'est demandé à l'analyse du HTML.
+ * - Rien ne se charge tant que l'image de la première slide n'est pas arrivée
+ *   et que la section n'approche pas de l'écran.
+ * - Ensuite, seule la slide active est téléchargée et lue ; ses deux voisines
+ *   ne chargent que leurs métadonnées, les autres rien.
+ * - Économie de données, connexion 2G ou animations réduites : aucune vidéo,
+ *   les images d'aperçu restent seules.
  */
 class MediaCarousel extends HTMLElement {
   connectedCallback() {
@@ -19,6 +26,8 @@ class MediaCarousel extends HTMLElement {
     this.currentIndex = 0;
     this.highlightedIndex = -1;
     this.isInViewport = false;
+    this.isNearViewport = false;
+    this.mediaReleased = false;
     this.isPaused = false;
     this.editorHold = false;
     this.programmaticScroll = false;
@@ -35,6 +44,13 @@ class MediaCarousel extends HTMLElement {
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.autoplayEnabled = this.dataset.autoplay === 'true' && this.slides.length > 1 && !this.reducedMotion;
 
+    // Visiteur qui demande à économiser ses données, ou qui ne veut pas
+    // d'animation : les vidéos ne sont ni téléchargées ni lues.
+    const connection = navigator.connection;
+    const savesData = Boolean(connection && (connection.saveData || /2g$/.test(connection.effectiveType || '')));
+    this.posterOnly = this.reducedMotion || savesData;
+    this.classList.toggle('media-carousel--poster-only', this.posterOnly);
+
     // Point de rupture desktop du thème. Interrogé via matchMedia plutôt que
     // via `offsetParent`, qui forcerait un recalcul de mise en page.
     this.desktopQuery = window.matchMedia('(min-width: 750px)');
@@ -43,6 +59,7 @@ class MediaCarousel extends HTMLElement {
     this.bindEvents();
     this.setActive(0, { force: true });
     this.observeViewport();
+    this.releaseMediaAfterFirstPoster();
   }
 
   disconnectedCallback() {
@@ -54,6 +71,7 @@ class MediaCarousel extends HTMLElement {
       cancelIdleCallback(this.idleHandle);
     }
     if (this.viewportObserver) this.viewportObserver.disconnect();
+    if (this.proximityObserver) this.proximityObserver.disconnect();
     if (this.resizeObserver) this.resizeObserver.disconnect();
     // Les écouteurs posés sur `document` survivraient à la suppression de la
     // section dans l'éditeur de thème.
@@ -63,82 +81,133 @@ class MediaCarousel extends HTMLElement {
   /* ------------------------------------------------------------------ Vidéos */
 
   prepareVideos() {
-    this.slides.forEach((slide) => {
-      slide.querySelectorAll('video').forEach((video) => {
-        // Indispensable sur iOS pour éviter le passage en plein écran.
-        video.setAttribute('playsinline', '');
-        video.playsInline = true;
-        if (video.hasAttribute('muted')) video.muted = true;
+    // Vidéos de chaque slide, relevées une fois : elles sont parcourues à chaque
+    // changement de slide.
+    this.videos = this.slides.map((slide) => Array.from(slide.querySelectorAll('video')));
 
-        // Mémorisé une fois pour toutes : évite un `closest()` par lecture.
-        const wrapper = video.closest('[data-viewport]');
-        video.dataset.viewport = wrapper ? wrapper.dataset.viewport : 'any';
+    this.videos.flat().forEach((video) => {
+      // L'attribut `muted` n'est pris en compte qu'à la création de l'élément ;
+      // on le réapplique au cas où l'éditeur de thème l'aurait posé après coup.
+      if (video.hasAttribute('muted')) video.muted = true;
 
-        video.addEventListener('ended', () => this.onVideoEnded(video));
-      });
+      video.addEventListener('ended', () => this.onVideoEnded(video));
+      video.addEventListener('playing', () => video.classList.remove('media-carousel__video--blocked'));
     });
   }
 
+  /**
+   * Le script s'exécute dès la fin de l'analyse du HTML. Démarrer la vidéo à ce
+   * moment-là la mettrait en concurrence avec l'image de la première slide
+   * (l'élément LCP) et le reste des ressources critiques : on attend que cette
+   * image soit affichée, puis la fin du chargement de la page — sans dépasser
+   * 2,5 s, des scripts tiers pouvant retarder `load` indéfiniment.
+   */
+  releaseMediaAfterFirstPoster() {
+    const release = () => {
+      if (this.mediaReleased || !this.isConnected) return;
+      this.mediaReleased = true;
+      this.updateVideoPlayback();
+      this.whenIdle(() => this.warmNeighbours());
+    };
+
+    const afterPoster = () => {
+      if (document.readyState === 'complete') {
+        release();
+        return;
+      }
+      window.addEventListener('load', release, { once: true });
+      setTimeout(release, 2500);
+    };
+
+    const poster = Array.from(this.slides[0].querySelectorAll('[data-viewport] img')).find((img) =>
+      this.isDisplayed(img)
+    );
+
+    if (!poster || poster.complete) {
+      afterPoster();
+    } else {
+      poster.addEventListener('load', afterPoster, { once: true });
+      poster.addEventListener('error', afterPoster, { once: true });
+    }
+  }
+
   videosOf(index) {
-    const slide = this.slides[index];
-    return slide ? Array.from(slide.querySelectorAll('video')) : [];
+    return this.videos[index] || [];
   }
 
   /**
-   * Variantes desktop et mobile coexistent dans le DOM, l'une des deux étant en
-   * `display: none`. On détermine laquelle est affichée sans lire la mise en
-   * page.
+   * Variantes desktop et mobile d'un média coexistent dans le DOM, l'une des
+   * deux étant en `display: none`. Indique si l'élément (vidéo, image) fait
+   * partie de celle qui est affichée, sans lire la mise en page.
    */
-  isVideoDisplayed(video) {
-    const viewport = video.dataset.viewport;
+  isDisplayed(element) {
+    const wrapper = element.closest('[data-viewport]');
+    const viewport = wrapper ? wrapper.dataset.viewport : 'any';
     if (viewport === 'any') return true;
     return viewport === 'desktop' ? this.desktopQuery.matches : !this.desktopQuery.matches;
   }
 
   visibleVideoOf(index) {
-    return this.videosOf(index).find((video) => this.isVideoDisplayed(video)) || null;
+    return this.videosOf(index).find((video) => this.isDisplayed(video)) || null;
   }
 
   /**
-   * Précharge la slide active et ses deux voisines, décharge les autres. Sans
-   * cela, la vidéo d'une slide ne commence à être téléchargée qu'une fois cette
-   * slide arrivée à l'écran : elle n'apparaît qu'après un délai visible.
+   * Prépare la slide active et ses deux voisines : leurs images sont chargées,
+   * leurs vidéos ne récupèrent que leurs métadonnées (durée, dimensions, début
+   * du flux) pour démarrer vite sans télécharger trois fichiers entiers. Le
+   * téléchargement complet est réservé à la slide en cours de lecture, voir
+   * `updateVideoPlayback`. Rien n'est fait tant que la section est loin de
+   * l'écran.
    */
   warmNeighbours() {
+    if (!this.mediaReleased || !this.isNearViewport) return;
+
     const total = this.slides.length;
     const warm = new Set([(this.currentIndex - 1 + total) % total, this.currentIndex, (this.currentIndex + 1) % total]);
 
     this.slides.forEach((slide, index) => {
       const isWarm = warm.has(index);
 
-      slide.querySelectorAll('video').forEach((video) => {
-        // Inutile de précharger une variante qui n'est pas affichée à ce format.
-        const wanted = isWarm && this.isVideoDisplayed(video) ? 'auto' : 'none';
-        if (video.preload !== wanted) video.preload = wanted;
-      });
+      if (!this.posterOnly) {
+        this.videosOf(index).forEach((video) => {
+          // La vidéo en cours de lecture garde son `preload="auto"`.
+          if (index === this.currentIndex && video.preload === 'auto') return;
+          // Inutile de préparer une variante qui n'est pas affichée à ce format.
+          const wanted = isWarm && this.isDisplayed(video) ? 'metadata' : 'none';
+          if (video.preload !== wanted) video.preload = wanted;
+        });
+      }
 
       if (!isWarm) return;
       slide.querySelectorAll('img[loading="lazy"]').forEach((img) => {
-        img.loading = 'eager';
+        if (this.isDisplayed(img)) img.loading = 'eager';
       });
     });
   }
 
   updateVideoPlayback() {
-    this.slides.forEach((slide, index) => {
+    if (this.posterOnly) return;
+    const canPlay = this.mediaReleased && this.isInViewport;
+
+    this.videos.forEach((videos, index) => {
       const isActive = index === this.currentIndex;
 
-      this.videosOf(index).forEach((video) => {
-        if (isActive && this.isInViewport && this.isVideoDisplayed(video)) {
+      videos.forEach((video) => {
+        if (isActive && canPlay && this.isDisplayed(video)) {
           if (video.preload !== 'auto') video.preload = 'auto';
           const played = video.play();
-          // Lecture refusée par le navigateur (son actif, économie d'énergie…)
-          if (played) played.catch(() => {});
-        } else if (!video.paused) {
-          video.pause();
-          if (!isActive) video.currentTime = 0;
-        } else if (!isActive && video.currentTime > 0) {
-          video.currentTime = 0;
+          if (played) {
+            played.catch((error) => {
+              // Lecture automatique refusée (mode économie d'énergie, son
+              // actif…) : on masque la vidéo figée, l'image d'aperçu reste.
+              if (error && error.name === 'NotAllowedError') {
+                video.classList.add('media-carousel__video--blocked');
+              }
+            });
+          }
+        } else {
+          if (!video.paused) video.pause();
+          if (!isActive && video.currentTime > 0) video.currentTime = 0;
         }
       });
     });
@@ -257,7 +326,7 @@ class MediaCarousel extends HTMLElement {
 
   /** True si la slide active attend la fin de sa vidéo au lieu d'un minuteur. */
   waitsOnVideo() {
-    if (!this.waitForVideo) return false;
+    if (!this.waitForVideo || this.posterOnly) return false;
     const video = this.visibleVideoOf(this.currentIndex);
     return Boolean(video) && !video.loop;
   }
@@ -363,7 +432,10 @@ class MediaCarousel extends HTMLElement {
     });
 
     // Le passage desktop/mobile change la variante de média affichée.
-    this.desktopQuery.addEventListener('change', () => this.updateVideoPlayback());
+    this.desktopQuery.addEventListener('change', () => {
+      this.updateVideoPlayback();
+      this.whenIdle(() => this.warmNeighbours());
+    });
 
     let lastWidth = this.slideWidth;
     this.resizeObserver = new ResizeObserver(() => {
@@ -413,6 +485,7 @@ class MediaCarousel extends HTMLElement {
       (entries) => {
         entries.forEach((entry) => {
           this.isInViewport = entry.isIntersecting;
+          if (entry.isIntersecting) this.isNearViewport = true;
           this.updateVideoPlayback();
           if (entry.isIntersecting) {
             this.startAutoplay();
@@ -425,6 +498,19 @@ class MediaCarousel extends HTMLElement {
       { threshold: 0.25 }
     );
     this.viewportObserver.observe(this);
+
+    // Second seuil, un écran avant l'arrivée de la section : c'est à partir de
+    // là seulement que les médias des slides commencent à être préparés.
+    this.proximityObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        this.isNearViewport = true;
+        this.proximityObserver.disconnect();
+        this.whenIdle(() => this.warmNeighbours());
+      },
+      { rootMargin: '100% 0px' }
+    );
+    this.proximityObserver.observe(this);
   }
 
   /* ------------------------------------------------- Éditeur de thème Shopify */

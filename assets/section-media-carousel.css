@@ -26,8 +26,6 @@
 
 .media-carousel__track::-webkit-scrollbar {
   display: none;
-  width: 0;
-  height: 0;
 }
 
 .media-carousel__slide {
@@ -56,13 +54,32 @@
 
 /* --- Vidéos ---------------------------------------------------------------- */
 
-.media-carousel__video {
-  position: absolute;
-  top: 0;
-  left: 0;
+/* Image d'aperçu, sous la vidéo. Elle est seule visible tant que la vidéo n'a
+   pas décodé sa première frame : une <video> sans attribut `poster` et sans
+   données est transparente. Pas de fondu d'opacité entre les deux, pour la
+   raison donnée plus haut (couche de composition de la vidéo). */
+.media-carousel__poster {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
+}
+
+/* Position et dimensions viennent de la règle `.media > *` de base.css. */
+.media-carousel__video {
+  object-fit: cover;
+}
+
+/* L'image seule reste visible quand la lecture automatique est refusée par le
+   navigateur (la vidéo figée, et le bouton de lecture qu'iOS peut dessiner
+   dessus, disparaissent) ou quand le visiteur a demandé l'économie de données
+   ou la réduction des animations. `visibility` plutôt que `display` : la règle
+   `.media > *` de base.css impose `display: block` avec une spécificité
+   supérieure. */
+.media-carousel__video--blocked,
+.media-carousel--poster-only .media-carousel__video {
+  visibility: hidden;
 }
 
 /* --- Superposition sous le header ------------------------------------------ */
@@ -214,15 +231,13 @@
   }
 }
 
+/* Le remplissage du point n'a pas besoin de règle ici : avec les animations
+   réduites, le défilement automatique est coupé et la règle ci-dessus
+   s'applique. */
 @media (prefers-reduced-motion: reduce) {
   .media-carousel__dot-visual,
   .media-carousel__dot-track {
     transition: none;
-  }
-
-  .media-carousel .media-carousel__dot[aria-selected='true'] .media-carousel__dot-progress {
-    animation: none;
-    transform: scaleX(1);
   }
 }
 
