@@ -152,6 +152,8 @@
   .media-carousel--mobile-below .banner__box {
     height: auto;
     margin-top: 0;
+    /* Dawn : 4rem 3.5rem. */
+    padding: 3.5rem 3rem;
   }
 
   /* Les points restent sur le média, pas sur le bloc de texte. */
