@@ -110,6 +110,100 @@
   }
 }
 
+/* --- Contenu sur mobile ---------------------------------------------------- */
+
+/* Sur mobile, le texte n'est jamais posé à nu sur le média : le recadrage fait
+   passer derrière lui des plans de teintes très différentes, et aucune couleur
+   de texte ne reste lisible sur tous. Deux dispositions, au choix de la section :
+   - `below` : le contenu passe sous le média, sur le fond uni de sa palette ;
+   - `panel` : le contenu reste sur le média, dans un panneau semi-opaque. */
+@media screen and (max-width: 749px) {
+  /* Pleine couleur : par défaut le thème affiche le texte courant à 70-75 %
+     d'opacité, ce qui fait passer certaines palettes sous le seuil de 4,5:1. */
+  .media-carousel .banner__text {
+    color: rgb(var(--color-foreground));
+  }
+
+  /* -- Contenu sous le média -- */
+
+  /* En colonne, le contenu occupe toute la hauteur restante : les slides
+     partagent la hauteur de la plus haute, et le fond de la palette doit
+     descendre jusqu'en bas même quand le texte est plus court. */
+  .media-carousel--mobile-below .media-carousel__slide {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .media-carousel--mobile-below .banner__media {
+    flex: none;
+  }
+
+  .media-carousel--mobile-below .banner--adapt .banner__media {
+    height: auto;
+  }
+
+  .media-carousel--mobile-below .banner__content {
+    flex: 1 0 auto;
+    align-items: stretch;
+  }
+
+  /* `margin-top: 0` : le décalage prévu pour dégager le header ne concerne
+     qu'un contenu posé sur le média. */
+  .media-carousel--mobile-below .banner__box {
+    height: auto;
+    margin-top: 0;
+  }
+
+  /* Les points restent sur le média, pas sur le bloc de texte. */
+  .media-carousel--mobile-below.media-carousel--dots-overlay .media-carousel__dots {
+    top: calc(var(--media-carousel-mobile-media-height, 34rem) - var(--media-carousel-dot-offset, 24px));
+    bottom: auto;
+    transform: translate(-50%, -100%);
+  }
+
+  /* -- Contenu sur le média, dans un panneau -- */
+
+  .media-carousel--mobile-panel {
+    --media-carousel-panel-top: 1.5rem;
+    --media-carousel-panel-bottom: 1.5rem;
+  }
+
+  .media-carousel--mobile-panel.media-carousel--overlap-header {
+    --media-carousel-panel-top: calc(var(--header-height, 0px) + 1.5rem);
+  }
+
+  /* Le panneau s'arrête au-dessus des points de navigation. */
+  .media-carousel--mobile-panel.media-carousel--dots-overlay:has(.media-carousel__dots) {
+    --media-carousel-panel-bottom: calc(var(--media-carousel-dot-offset, 24px) + 3rem);
+  }
+
+  .media-carousel--mobile-panel .banner__content {
+    align-items: flex-end;
+  }
+
+  /* La lisibilité repose sur l'opacité du fond (80 % minimum, réglage de la
+     section) ; le flou n'est qu'un confort visuel, absent sans conséquence sur
+     un navigateur qui ne le gère pas. */
+  .media-carousel--mobile-panel .media-carousel__slide.banner .banner__box.content-container {
+    flex-grow: 1;
+    width: auto;
+    margin: var(--media-carousel-panel-top) 1.5rem var(--media-carousel-panel-bottom);
+    padding: 2.4rem 2rem;
+    border-radius: var(--text-boxes-radius);
+    background: rgba(var(--color-background), var(--media-carousel-panel-opacity, 0.85));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media screen and (max-width: 749px) and (prefers-reduced-transparency: reduce) {
+  .media-carousel--mobile-panel .media-carousel__slide.banner .banner__box.content-container {
+    background: rgb(var(--color-background));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* --- Navigation par points ------------------------------------------------- */
 
 .media-carousel__dots {

@@ -9,5 +9,6 @@ Thumbs.db
 .idea/
 
 .shopify/
+shopify.theme.toml
 node_modules/
 dist/

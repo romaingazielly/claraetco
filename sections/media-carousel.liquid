@@ -18,6 +18,24 @@
   elsif first_block.settings.video_mobile != blank
     assign mobile_ratio = first_block.settings.video_mobile.aspect_ratio
   endif
+
+  # Disposition du contenu sur mobile : sous le média (défaut) ou sur le média,
+  # dans un panneau semi-opaque. Le texte n'est jamais posé à nu sur le média.
+  assign mobile_layout = section.settings.mobile_content_layout | default: 'below'
+
+  # Hauteur du média sur mobile : sert à ancrer les points de navigation sur le
+  # média quand le contenu est affiché dessous.
+  assign mobile_media_height = '34rem'
+  case section.settings.slide_height
+    when 'extra-small', 'small'
+      assign mobile_media_height = '28rem'
+    when 'large'
+      assign mobile_media_height = '39rem'
+    when 'adapt'
+      if mobile_ratio > 0
+        assign mobile_media_height = 100 | divided_by: mobile_ratio | append: 'vw'
+      endif
+  endcase
 -%}
 
 {%- if section.settings.slide_height == 'adapt' and desktop_ratio > 0 -%}
@@ -47,6 +65,8 @@
   #MediaCarousel-{{ section.id }} {
     --media-carousel-autoplay-duration: {{ section.settings.autoplay_speed }}s;
     --media-carousel-dot-offset: {{ section.settings.dots_offset }}px;
+    --media-carousel-mobile-media-height: {{ mobile_media_height }};
+    --media-carousel-panel-opacity: {{ section.settings.mobile_panel_opacity | default: 85 | divided_by: 100.0 }};
   }
 
   {%- for block in section.blocks -%}
@@ -64,7 +84,7 @@
     les vidéos de leur couche de composition, ce qui les fait apparaître par
     morceaux pendant le défilement de la page.
   {%- endcomment -%}
-  class="media-carousel media-carousel--dots-{{ section.settings.dots_position }} media-carousel--dots-{{ section.settings.dots_color }}{% if section.settings.overlap_with_header %} media-carousel--overlap-header{% endif %}"
+  class="media-carousel media-carousel--dots-{{ section.settings.dots_position }} media-carousel--dots-{{ section.settings.dots_color }} media-carousel--mobile-{{ mobile_layout }}{% if section.settings.overlap_with_header %} media-carousel--overlap-header{% endif %}"
   role="region"
   aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
   aria-label="{{ section.settings.accessibility_info | escape }}"
@@ -109,7 +129,7 @@
         endif
       -%}
       <div
-        class="media-carousel__slide banner banner--content-align-{{ block.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.slide_height }}{% if section.settings.slide_height == 'adapt' and desktop_ratio > 0 %} banner--adapt{% endif %}{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}"
+        class="media-carousel__slide banner banner--content-align-{{ block.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.slide_height }}{% if section.settings.slide_height == 'adapt' and desktop_ratio > 0 %} banner--adapt{% endif %}{% if mobile_layout == 'below' %} banner--mobile-bottom{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}"
         id="MediaCarouselSlide-{{ section.id }}-{{ forloop.index }}"
         role="group"
         aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
@@ -483,10 +503,32 @@
       "label": "Alignement du contenu sur mobile"
     },
     {
-      "type": "checkbox",
-      "id": "show_text_below",
-      "label": "Afficher le contenu sous le média sur mobile",
-      "default": false
+      "type": "select",
+      "id": "mobile_content_layout",
+      "options": [
+        {
+          "value": "below",
+          "label": "Sous le média (recommandé)"
+        },
+        {
+          "value": "panel",
+          "label": "Sur le média, sur fond semi-opaque flouté"
+        }
+      ],
+      "default": "below",
+      "label": "Position du contenu sur mobile",
+      "info": "« Sous le média » garantit un texte lisible quel que soit le plan de la vidéo. S'applique à toutes les slides."
+    },
+    {
+      "type": "range",
+      "id": "mobile_panel_opacity",
+      "min": 80,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Opacité du fond derrière le texte sur mobile",
+      "default": 85,
+      "info": "Utilisée uniquement avec « Sur le média ». La couleur du fond est celle de la palette de la slide ; en dessous de 80 %, le texte peut devenir illisible sur certains plans."
     },
     {
       "type": "text",
