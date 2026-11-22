@@ -155,7 +155,7 @@
 <div class="ms-toast" id="msToast"></div>
 
 <script>window.msMoneyFormat = {{ shop.money_format | json }};</script>
-{{ 'product-multi-select.js' | asset_url | script_tag }}
+<script src="{{ 'product-multi-select.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
@@ -176,7 +176,7 @@
       "default": "Sélectionnez vos options"
     }
   ],
-  "templates": ["product"],
+  "enabled_on": { "templates": ["product"] },
   "presets": [{ "name": "Multi-Select Product" }]
 }
 {% endschema %}

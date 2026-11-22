@@ -3,11 +3,11 @@
 <div class="product-tabs-wrapper page-width color-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="product-tabs">
     {%- if section.blocks.size > 0 -%}
-      {%- assign first_visible_tab = nil -%}
+      {%- assign first_visible_index = nil -%}
       {%- for block in section.blocks -%}
         {%- assign tab_text = block.settings.tab_content | strip_html | strip -%}
-        {%- if tab_text != blank and first_visible_tab == nil -%}
-          {%- assign first_visible_tab = block.id -%}
+        {%- if tab_text != blank and first_visible_index == nil -%}
+          {%- assign first_visible_index = forloop.index -%}
         {%- endif -%}
       {%- endfor -%}
 
@@ -17,10 +17,10 @@
           {%- assign tab_text = block.settings.tab_content | strip_html | strip -%}
           {%- if tab_text != blank -%}
             <div
-              class="tab-button{% if block.id == first_visible_tab %} active{% endif %}"
+              class="tab-button{% if forloop.index == first_visible_index %} active{% endif %}"
               data-tab-target="tab-{{ block.id }}"
               role="tab"
-              aria-selected="{% if block.id == first_visible_tab %}true{% else %}false{% endif %}"
+              aria-selected="{% if forloop.index == first_visible_index %}true{% else %}false{% endif %}"
               aria-controls="tab-{{ block.id }}"
               id="tab-button-{{ block.id }}"
               tabindex="0"
@@ -38,7 +38,7 @@
           {%- assign tab_text = block.settings.tab_content | strip_html | strip -%}
           {%- if tab_text != blank -%}
             <div
-              class="tab-panel{% if block.id == first_visible_tab %} active{% endif %}"
+              class="tab-panel{% if forloop.index == first_visible_index %} active{% endif %}"
               id="tab-{{ block.id }}"
               role="tabpanel"
               aria-labelledby="tab-button-{{ block.id }}"

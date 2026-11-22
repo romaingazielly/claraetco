@@ -265,11 +265,7 @@
         "message_label": "Message",
         "message_placeholder": "Votre message...",
         "message_required": true,
-        "button_label": "Envoyer",
-        "background_color": "#f6f4ef",
-        "accent_color": "#c6a45e",
-        "primary_color": "#173557",
-        "text_color": "#111111"
+        "button_label": "Envoyer"
       }
     },
     "collapsible_content_qzyLDR": {
