@@ -92,6 +92,10 @@
           "label": "TikTok",
           "info": "https://twitter.com/shopify"
         },
+        "social_linkedin_link": {
+          "label": "LinkedIn",
+          "info": "https://www.linkedin.com/company/shopify"
+        },
         "social_tumblr_link": {
           "label": "Tumblr",
           "info": "http://shopify.tumblr.com"
