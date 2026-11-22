@@ -1,211 +1,97 @@
 {{ 'section-item-marquee.css' | asset_url | stylesheet_tag }}
-{%- unless settings.use_cinzel_for_headings -%}
-  {{ 'cinzel.css' | asset_url | stylesheet_tag }}
-{%- endunless -%}
 
-{%- assign img_filter = 'none' -%}
-{%- if section.settings.grayscale -%}{%- assign img_filter = 'grayscale(100%)' -%}{%- endif -%}
-<div class="item-marquee" style="--bg:{{ section.settings.bg_color }};--text:{{ section.settings.text_color }};--speed:{{ section.settings.scroll_speed }}s;--gap:{{ section.settings.image_gap }}px;--row-height:{{ section.settings.row_height }}px;--image-height:{{ section.settings.image_height }}px;--row-height-mobile:{{ section.settings.row_height_mobile }}px;--image-height-mobile:{{ section.settings.image_height_mobile }}px;--gap-mobile:{{ section.settings.image_gap_mobile }}px;--separator-size-mobile:{{ section.settings.separator_size_mobile }}px;--margin-top:{{ section.settings.margin_top }}px;--margin-bottom:{{ section.settings.margin_bottom }}px;--img-filter:{{ img_filter }};--separator-color:{{ section.settings.separator_color }};--separator-size:{{ section.settings.separator_size }}px;">
+{%- liquid
+  assign heading_id = 'ItemMarqueeHeading-' | append: section.id
+  assign image_height = section.settings.image_height
+-%}
 
+<div
+  class="item-marquee color-{{ section.settings.color_scheme }} gradient{% if section.settings.pause_on_hover %} item-marquee--pause-on-hover{% endif %}{% if section.settings.grayscale %} item-marquee--grayscale{% endif %}{% if section.settings.show_separator %} item-marquee--separators{% endif %}"
+  style="--margin-top: {{ section.settings.margin_top }}px; --margin-bottom: {{ section.settings.margin_bottom }}px; --speed: {{ section.settings.scroll_speed }}s; --gap: {{ section.settings.image_gap }}px; --row-height: {{ section.settings.row_height }}px; --image-height: {{ image_height }}px; --separator-size: {{ section.settings.separator_size }}px; --gap-mobile: {{ section.settings.image_gap_mobile }}px; --row-height-mobile: {{ section.settings.row_height_mobile }}px; --image-height-mobile: {{ section.settings.image_height_mobile }}px; --separator-size-mobile: {{ section.settings.separator_size_mobile }}px;"
+>
   {%- if section.settings.heading != blank -%}
-    <div class="item-marquee__heading-wrapper">
-      <h2 class="item-marquee__heading {{ section.settings.heading_size }}">
-        {{ section.settings.heading }}
-      </h2>
-    </div>
+    <h2 id="{{ heading_id }}" class="item-marquee__heading {{ section.settings.heading_size }}">
+      {{- section.settings.heading | escape -}}
+    </h2>
   {%- endif -%}
 
   {%- if section.blocks.size > 0 -%}
-    <div class="item-marquee__row{% if section.settings.pause_on_hover %} item-marquee__row--pause-on-hover{% endif %}" aria-label="Items marquee">
+    <div class="item-marquee__row">
       <div class="item-marquee__track item-marquee__track--{{ section.settings.direction }}">
+        {%- comment -%}
+          Trois copies identiques : l'animation décale la piste d'un tiers pour
+          boucler sans couture. Seule la première copie est exposée aux
+          lecteurs d'écran.
+        {%- endcomment -%}
         {%- for i in (1..3) -%}
-          <div class="item-marquee__group"{% if i > 1 %} aria-hidden="true"{% endif %}>
+          <ul
+            class="item-marquee__group list-unstyled"
+            {% if i == 1 %}
+              {% if section.settings.heading != blank %}aria-labelledby="{{ heading_id }}"{% endif %}
+            {% else %}
+              aria-hidden="true"
+            {% endif %}
+            role="list"
+          >
             {%- for block in section.blocks -%}
-              <div class="item-marquee__item" {{ block.shopify_attributes }}>
+              <li class="item-marquee__item" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>
                 {%- if block.settings.image != blank -%}
-                  {%- assign img_aspect = block.settings.image.aspect_ratio -%}
-                  {%- assign display_height = section.settings.image_height -%}
-                  {%- assign display_width = display_height | times: img_aspect | round -%}
-                  <img src="{{ block.settings.image | image_url: width: 300 }}" srcset="{{ block.settings.image | image_url: width: 150 }} 150w, {{ block.settings.image | image_url: width: 300 }} 300w, {{ block.settings.image | image_url: width: 600 }} 600w" sizes="{{ display_width }}px" alt="{{ block.settings.item_name | escape }}" decoding="async" width="{{ display_width }}" height="{{ display_height }}" class="item-marquee__image">
+                  {%- liquid
+                    assign image_width = image_height | times: block.settings.image.aspect_ratio | round
+                    assign image_sizes = image_width | append: 'px'
+                  -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 600
+                    | image_tag:
+                      class: 'item-marquee__image',
+                      widths: '150, 300, 450, 600',
+                      sizes: image_sizes,
+                      width: image_width,
+                      height: image_height,
+                      alt: block.settings.item_name,
+                      loading: 'lazy'
+                  }}
                 {%- else -%}
-                  <span class="item-marquee__name">{{ block.settings.item_name }}</span>
+                  <span class="item-marquee__name">{{ block.settings.item_name | escape }}</span>
                 {%- endif -%}
-              </div>
-              {%- if section.settings.show_separator -%}
-                <span class="item-marquee__separator" aria-hidden="true"></span>
-              {%- endif -%}
+              </li>
             {%- endfor -%}
-          </div>
+          </ul>
         {%- endfor -%}
       </div>
     </div>
   {%- endif -%}
 </div>
 
-<script src="{{ 'section-item-marquee.js' | asset_url }}" defer></script>
-
 {% schema %}
 {
-  "name": "Item marquee",
+  "name": "Bandeau USP",
   "tag": "section",
   "class": "section-item-marquee-wrapper",
   "settings": [
     {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Palette de couleurs",
+      "default": "scheme-1"
+    },
+    {
       "type": "text",
       "id": "heading",
-      "label": "Heading"
+      "label": "Titre"
     },
     {
       "type": "select",
       "id": "heading_size",
-      "label": "Heading size",
+      "label": "Taille du titre",
       "options": [
-        { "value": "h3", "label": "Small" },
-        { "value": "h2", "label": "Medium" },
-        { "value": "h1", "label": "Large" }
+        { "value": "h3", "label": "Petit" },
+        { "value": "h2", "label": "Moyen" },
+        { "value": "h1", "label": "Grand" }
       ],
-      "default": "h2"
-    },
-    {
-      "type": "header",
-      "content": "Spacing"
-    },
-    {
-      "type": "range",
-      "id": "margin_top",
-      "label": "Margin top",
-      "min": 0,
-      "max": 100,
-      "step": 5,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "margin_bottom",
-      "label": "Margin bottom",
-      "min": 0,
-      "max": 100,
-      "step": 5,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "header",
-      "content": "Images"
-    },
-    {
-      "type": "checkbox",
-      "id": "grayscale",
-      "label": "Nuance de gris",
-      "info": "Applique un filtre CSS grayscale sur toutes les images",
-      "default": false
-    },
-    {
-      "type": "header",
-      "content": "Separators"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_separator",
-      "label": "Show separator between items",
-      "default": false
-    },
-    {
-      "type": "color",
-      "id": "separator_color",
-      "label": "Separator color",
-      "default": "#C9A86A"
-    },
-    {
-      "type": "range",
-      "id": "separator_size",
-      "label": "Separator size",
-      "min": 4,
-      "max": 24,
-      "step": 1,
-      "unit": "px",
-      "default": 8
-    },
-    {
-      "type": "header",
-      "content": "Row"
-    },
-    {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Background color",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text color",
-      "default": "#ffffff"
-    },
-    {
-      "type": "range",
-      "id": "row_height",
-      "label": "Row height",
-      "min": 60,
-      "max": 200,
-      "step": 10,
-      "unit": "px",
-      "default": 100
-    },
-    {
-      "type": "range",
-      "id": "image_height",
-      "label": "Image height",
-      "min": 50,
-      "max": 150,
-      "step": 2,
-      "unit": "px",
-      "default": 72
-    },
-    {
-      "type": "header",
-      "content": "Mobile sizing"
-    },
-    {
-      "type": "range",
-      "id": "row_height_mobile",
-      "label": "Row height (mobile)",
-      "min": 10,
-      "max": 150,
-      "step": 2,
-      "unit": "px",
-      "default": 50
-    },
-    {
-      "type": "range",
-      "id": "image_height_mobile",
-      "label": "Image height (mobile)",
-      "min": 10,
-      "max": 150,
-      "step": 2,
-      "unit": "px",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "image_gap_mobile",
-      "label": "Space between items (mobile)",
-      "min": 10,
-      "max": 150,
-      "step": 2,
-      "unit": "px",
-      "default": 30
-    },
-    {
-      "type": "range",
-      "id": "separator_size_mobile",
-      "label": "Separator size (mobile)",
-      "min": 2,
-      "max": 24,
-      "step": 1,
-      "unit": "px",
-      "default": 5
+      "default": "h2",
+      "visible_if": "{{ section.settings.heading != blank }}"
     },
     {
       "type": "header",
@@ -214,17 +100,17 @@
     {
       "type": "select",
       "id": "direction",
-      "label": "Scroll direction",
+      "label": "Sens de défilement",
       "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "right", "label": "Right" }
+        { "value": "left", "label": "Vers la gauche" },
+        { "value": "right", "label": "Vers la droite" }
       ],
       "default": "left"
     },
     {
       "type": "range",
       "id": "scroll_speed",
-      "label": "Scroll speed (seconds per cycle)",
+      "label": "Durée d'un cycle",
       "min": 10,
       "max": 120,
       "step": 5,
@@ -234,48 +120,169 @@
     {
       "type": "checkbox",
       "id": "pause_on_hover",
-      "label": "Pause on hover",
+      "label": "Pause au survol",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Éléments"
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "Images en niveaux de gris",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_separator",
+      "label": "Afficher un séparateur entre les éléments",
+      "info": "Le séparateur prend la couleur d'accent (libellé du bouton secondaire) de la palette.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "row_height",
+      "label": "Hauteur du bandeau",
+      "min": 60,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Hauteur des images",
+      "min": 50,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 72
     },
     {
       "type": "range",
       "id": "image_gap",
-      "label": "Space between images",
+      "label": "Espacement entre les éléments",
       "min": 20,
       "max": 120,
       "step": 5,
       "unit": "px",
       "default": 60
+    },
+    {
+      "type": "range",
+      "id": "separator_size",
+      "label": "Taille du séparateur",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ section.settings.show_separator }}"
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "row_height_mobile",
+      "label": "Hauteur du bandeau",
+      "min": 10,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "label": "Hauteur des images",
+      "min": 10,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "image_gap_mobile",
+      "label": "Espacement entre les éléments",
+      "min": 10,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "separator_size_mobile",
+      "label": "Taille du séparateur",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 5,
+      "visible_if": "{{ section.settings.show_separator }}"
+    },
+    {
+      "type": "header",
+      "content": "Marges"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Marge haute",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Marge basse",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
     }
   ],
   "blocks": [
     {
       "type": "item",
-      "name": "Item",
+      "name": "Élément",
       "settings": [
         {
           "type": "text",
           "id": "item_name",
-          "label": "Item name",
-          "default": "Item"
+          "label": "Texte",
+          "info": "Sert de texte alternatif si une image est choisie.",
+          "default": "Élément"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "Image (remplace le texte)"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Item marquee",
+      "name": "Bandeau USP",
       "blocks": [
-        { "type": "item", "settings": { "item_name": "Item 1" } },
-        { "type": "item", "settings": { "item_name": "Item 2" } },
-        { "type": "item", "settings": { "item_name": "Item 3" } },
-        { "type": "item", "settings": { "item_name": "Item 4" } },
-        { "type": "item", "settings": { "item_name": "Item 5" } }
+        { "type": "item", "settings": { "item_name": "Élément 1" } },
+        { "type": "item", "settings": { "item_name": "Élément 2" } },
+        { "type": "item", "settings": { "item_name": "Élément 3" } },
+        { "type": "item", "settings": { "item_name": "Élément 4" } }
       ]
     }
   ]

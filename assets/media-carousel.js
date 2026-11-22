@@ -33,6 +33,11 @@ class MediaCarousel extends HTMLElement {
 
     if (!this.track || this.slides.length === 0) return;
 
+    // Coupe d'un coup tous les écouteurs posés hors de l'élément (document,
+    // fenêtre, media query) : ils survivraient sinon à la suppression ou au
+    // rechargement de la section dans l'éditeur de thème.
+    this.listeners = new AbortController();
+
     this.currentIndex = 0;
     this.highlightedIndex = -1;
     this.isInViewport = false;
@@ -82,9 +87,8 @@ class MediaCarousel extends HTMLElement {
     if (this.viewportObserver) this.viewportObserver.disconnect();
     if (this.proximityObserver) this.proximityObserver.disconnect();
     if (this.resizeObserver) this.resizeObserver.disconnect();
-    // Les écouteurs posés sur `document` survivraient à la suppression de la
-    // section dans l'éditeur de thème.
-    this.documentListeners.forEach(([type, handler]) => document.removeEventListener(type, handler));
+    // Absent si la section n'avait aucune slide (`connectedCallback` interrompu).
+    if (this.listeners) this.listeners.abort();
   }
 
   /* ------------------------------------------------------------------ Vidéos */
@@ -132,7 +136,7 @@ class MediaCarousel extends HTMLElement {
         release();
         return;
       }
-      window.addEventListener('load', release, { once: true });
+      window.addEventListener('load', release, { once: true, signal: this.listeners.signal });
       setTimeout(release, 2500);
     };
 
@@ -432,7 +436,7 @@ class MediaCarousel extends HTMLElement {
   }
 
   bindEvents() {
-    this.documentListeners = [];
+    const { signal } = this.listeners;
 
     this.track.addEventListener('scroll', () => this.onScroll(), { passive: true });
 
@@ -462,7 +466,7 @@ class MediaCarousel extends HTMLElement {
     this.track.addEventListener('touchend', () => this.setPaused(false), { passive: true });
     this.track.addEventListener('touchcancel', () => this.setPaused(false), { passive: true });
 
-    this.onDocument('visibilitychange', () => {
+    document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         this.pauseAutoplay();
         this.videosOf(this.currentIndex).forEach((video) => video.pause());
@@ -470,16 +474,20 @@ class MediaCarousel extends HTMLElement {
         this.updateVideoPlayback();
         this.startAutoplay();
       }
-    });
+    }, { signal });
 
     // Le passage desktop/mobile change la variante de média affichée.
     // La slide peut alors passer d'une vidéo à une image (ou l'inverse) : le
     // défilement automatique est relancé selon le nouveau média.
-    this.desktopQuery.addEventListener('change', () => {
-      this.updateVideoPlayback();
-      this.resetAutoplay();
-      this.whenIdle(() => this.warmNeighbours());
-    });
+    this.desktopQuery.addEventListener(
+      'change',
+      () => {
+        this.updateVideoPlayback();
+        this.resetAutoplay();
+        this.whenIdle(() => this.warmNeighbours());
+      },
+      { signal }
+    );
 
     let lastWidth = this.slideWidth;
     this.resizeObserver = new ResizeObserver(() => {
@@ -491,11 +499,6 @@ class MediaCarousel extends HTMLElement {
     this.resizeObserver.observe(this.track);
 
     this.bindThemeEditor();
-  }
-
-  onDocument(type, handler) {
-    this.documentListeners.push([type, handler]);
-    document.addEventListener(type, handler);
   }
 
   onDotKeydown(event) {
@@ -562,20 +565,22 @@ class MediaCarousel extends HTMLElement {
   bindThemeEditor() {
     if (!window.Shopify || !window.Shopify.designMode) return;
 
-    this.onDocument('shopify:block:select', (event) => {
+    const { signal } = this.listeners;
+
+    document.addEventListener('shopify:block:select', (event) => {
       if (!this.contains(event.target)) return;
       const index = this.slides.indexOf(event.target.closest('.media-carousel__slide'));
       if (index === -1) return;
       this.editorHold = true;
       this.goTo(index);
       this.pauseAutoplay();
-    });
+    }, { signal });
 
-    this.onDocument('shopify:block:deselect', (event) => {
+    document.addEventListener('shopify:block:deselect', (event) => {
       if (!this.contains(event.target)) return;
       this.editorHold = false;
       this.resetAutoplay();
-    });
+    }, { signal });
   }
 }
 

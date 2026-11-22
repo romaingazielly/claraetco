@@ -96,7 +96,7 @@
   <div
     class="media-carousel__track"
     data-media-carousel-track
-    aria-live="polite"
+    aria-live="{% if section.settings.autoplay %}off{% else %}polite{% endif %}"
     aria-atomic="true"
   >
     {%- for block in section.blocks -%}
@@ -111,9 +111,6 @@
           assign has_mobile_media = true
           assign desktop_viewport = 'desktop'
         endif
-
-        assign image_widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-        assign image_sizes = '100vw'
 
         assign loading = 'lazy'
         assign fetch_priority = 'auto'
@@ -157,8 +154,8 @@
                 | image_tag:
                   width: block.settings.image.width,
                   height: image_height,
-                  sizes: image_sizes,
-                  widths: image_widths,
+                  sizes: '100vw',
+                  widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
                   loading: loading,
                   fetchpriority: fetch_priority
               }}
@@ -210,13 +207,7 @@
 
         {%- liquid
           assign has_content = false
-          if block.settings.heading != blank
-            assign has_content = true
-          elsif block.settings.text != blank
-            assign has_content = true
-          elsif block.settings.button_label_1 != blank
-            assign has_content = true
-          elsif block.settings.button_label_2 != blank
+          if block.settings.heading != blank or block.settings.text != blank or block.settings.button_label_1 != blank or block.settings.button_label_2 != blank
             assign has_content = true
           endif
         -%}

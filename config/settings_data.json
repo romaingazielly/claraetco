@@ -157,9 +157,11 @@
         "settings": {
           "greeting_message": "",
           "show_featured_products": true,
-          "featured_products": [],
-          "background_color": "#FFFFFF",
-          "font_color": "#000000",
+          "featured_products": [
+            "les-gourmandes"
+          ],
+          "background_color": "#ffffff",
+          "font_color": "#002855",
           "agent_invert_activator_colors": true,
           "button_color": "#173557",
           "launcher_style": "button",
@@ -181,7 +183,7 @@
           "background": "#f6f4ef",
           "background_gradient": "",
           "text": "#111111",
-          "button": "#173557",
+          "button": "#002855",
           "button_label": "#ffffff",
           "secondary_button_label": "#0b1a2a",
           "shadow": "#121212"
@@ -189,11 +191,11 @@
       },
       "scheme-525457d8-04d0-46d3-ba56-354158802f17": {
         "settings": {
-          "background": "#173557",
+          "background": "#002855",
           "background_gradient": "",
           "text": "#ffffff",
           "button": "#f6f4ef",
-          "button_label": "#173557",
+          "button_label": "#002855",
           "secondary_button_label": "#ffffff",
           "shadow": "#f6f4ef"
         }
@@ -202,11 +204,11 @@
         "settings": {
           "background": "#ffffff",
           "background_gradient": "",
-          "text": "#173557",
-          "button": "#173557",
+          "text": "#002855",
+          "button": "#002855",
           "button_label": "#f6f4ef",
-          "secondary_button_label": "#173557",
-          "shadow": "#173557"
+          "secondary_button_label": "#002855",
+          "shadow": "#002855"
         }
       },
       "scheme-ddfa3625-078c-4486-8132-11a0e53c73d3": {

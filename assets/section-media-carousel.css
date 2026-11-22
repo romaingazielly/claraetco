@@ -30,7 +30,6 @@
 
 .media-carousel__slide {
   flex: 0 0 100%;
-  width: 100%;
   max-width: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -63,7 +62,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
 }
 
 /* Position et dimensions viennent de la règle `.media > *` de base.css. */
@@ -217,9 +215,9 @@
     align-items: flex-end;
   }
 
-  /* La lisibilité repose sur l'opacité du fond (80 % minimum, réglage de la
-     section) ; le flou n'est qu'un confort visuel, absent sans conséquence sur
-     un navigateur qui ne le gère pas. */
+  /* La lisibilité repose sur l'opacité du fond (réglage de la section) ; le
+     flou n'est qu'un confort visuel, absent sans conséquence sur un navigateur
+     qui ne le gère pas. */
   .media-carousel--mobile-panel .media-carousel__slide.banner .banner__box.content-container {
     flex-grow: 1;
     width: auto;
@@ -293,8 +291,8 @@
   overflow: hidden;
   /* Le site de référence utilise 0.38s ; ramené à 0.22s pour une bascule plus
      franche. Remonter cette valeur pour un morphing plus doux. */
-  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1), height 0.22s cubic-bezier(0.4, 0, 0.2, 1),
-    border-radius 0.22s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s ease;
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.15s ease;
 }
 
 .media-carousel__dot:hover .media-carousel__dot-visual {
@@ -327,7 +325,6 @@
 /* Point actif : le rond se transforme en pilule qui se remplit */
 .media-carousel__dot[aria-selected='true'] .media-carousel__dot-visual {
   width: 2.75rem;
-  height: 8px;
   border-radius: 4px;
   background: transparent;
 }
