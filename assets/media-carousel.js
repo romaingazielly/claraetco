@@ -14,6 +14,16 @@
  *   ne chargent que leurs métadonnées, les autres rien.
  * - Économie de données, connexion 2G ou animations réduites : aucune vidéo,
  *   les images d'aperçu restent seules.
+ *
+ * Défilement automatique (dès qu'il y a au moins deux slides) :
+ * - une slide image reste affichée la durée réglée ;
+ * - une slide vidéo lit sa vidéo une seule fois, puis passe à la suivante,
+ *   même si la lecture en boucle est activée ;
+ * - si la vidéo ne peut pas être lue (lecture automatique refusée, fichier en
+ *   erreur), la slide repasse sur la durée réglée pour ne pas bloquer le
+ *   carrousel.
+ * Avec une seule slide, il n'y a pas de défilement : la vidéo suit le réglage
+ * de lecture en boucle.
  */
 class MediaCarousel extends HTMLElement {
   connectedCallback() {
@@ -39,7 +49,6 @@ class MediaCarousel extends HTMLElement {
 
     this.autoplayDelay = (parseFloat(this.dataset.speed) || 5) * 1000;
     this.autoplayRemaining = this.autoplayDelay;
-    this.waitForVideo = this.dataset.waitForVideo === 'true';
     this.pauseOnHover = this.dataset.pauseOnHover !== 'false';
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.autoplayEnabled = this.dataset.autoplay === 'true' && this.slides.length > 1 && !this.reducedMotion;
@@ -90,8 +99,16 @@ class MediaCarousel extends HTMLElement {
       // on le réapplique au cas où l'éditeur de thème l'aurait posé après coup.
       if (video.hasAttribute('muted')) video.muted = true;
 
+      // Défilement automatique : chaque vidéo n'est lue qu'une fois, sa fin
+      // déclenche le passage à la slide suivante.
+      if (this.autoplayEnabled) video.loop = false;
+
       video.addEventListener('ended', () => this.onVideoEnded(video));
       video.addEventListener('playing', () => video.classList.remove('media-carousel__video--blocked'));
+
+      // Fichier introuvable ou illisible : l'erreur est émise sur la <source>.
+      const source = video.querySelector('source');
+      if (source) source.addEventListener('error', () => this.onVideoBlocked(video));
     });
   }
 
@@ -201,7 +218,7 @@ class MediaCarousel extends HTMLElement {
               // Lecture automatique refusée (mode économie d'énergie, son
               // actif…) : on masque la vidéo figée, l'image d'aperçu reste.
               if (error && error.name === 'NotAllowedError') {
-                video.classList.add('media-carousel__video--blocked');
+                this.onVideoBlocked(video);
               }
             });
           }
@@ -213,11 +230,24 @@ class MediaCarousel extends HTMLElement {
     });
   }
 
+  /**
+   * Fin de la vidéo de la slide active : on passe à la suivante. Si le
+   * défilement est suspendu à ce moment-là (survol, focus, section hors écran),
+   * `startAutoplay` s'en charge à la reprise.
+   */
   onVideoEnded(video) {
-    if (!this.autoplayEnabled || !this.waitForVideo || video.loop) return;
-    if (this.isPaused || this.editorHold || !this.isInViewport) return;
+    if (!this.canAutoplay()) return;
     if (video !== this.visibleVideoOf(this.currentIndex)) return;
     this.next();
+  }
+
+  /**
+   * Vidéo impossible à lire : on la masque (l'image d'aperçu reste) et, si
+   * c'est celle de la slide active, le minuteur prend le relais.
+   */
+  onVideoBlocked(video) {
+    video.classList.add('media-carousel__video--blocked');
+    if (video === this.visibleVideoOf(this.currentIndex)) this.startAutoplay();
   }
 
   /* --------------------------------------------------------------- Navigation */
@@ -324,11 +354,15 @@ class MediaCarousel extends HTMLElement {
     return this.autoplayEnabled && this.isInViewport && !this.isPaused && !this.editorHold;
   }
 
-  /** True si la slide active attend la fin de sa vidéo au lieu d'un minuteur. */
-  waitsOnVideo() {
-    if (!this.waitForVideo || this.posterOnly) return false;
+  /**
+   * Vidéo de la slide active dont on attend la fin au lieu d'un minuteur, ou
+   * null : slide image, vidéos désactivées, vidéo illisible.
+   */
+  awaitedVideo() {
+    if (this.posterOnly) return null;
     const video = this.visibleVideoOf(this.currentIndex);
-    return Boolean(video) && !video.loop;
+    if (!video || video.classList.contains('media-carousel__video--blocked')) return null;
+    return video;
   }
 
   resetAutoplay() {
@@ -341,11 +375,18 @@ class MediaCarousel extends HTMLElement {
 
     // Le point actif n'affiche un remplissage progressif que si la slide est
     // pilotée par un minuteur (pas quand on attend la fin d'une vidéo).
-    const timerDriven = this.autoplayEnabled && !this.waitsOnVideo();
+    const awaitedVideo = this.awaitedVideo();
+    const timerDriven = this.autoplayEnabled && !awaitedVideo;
     this.dataset.autoplayRunning = timerDriven ? 'true' : 'false';
     this.classList.toggle('media-carousel--paused', !this.canAutoplay());
 
-    if (!this.canAutoplay() || !timerDriven) return;
+    if (!this.canAutoplay()) return;
+
+    if (!timerDriven) {
+      // La vidéo s'est terminée pendant une pause : on avance à la reprise.
+      if (awaitedVideo.ended) this.next();
+      return;
+    }
 
     this.autoplayStartedAt = Date.now();
     this.autoplayTimer = setTimeout(() => this.next(), this.autoplayRemaining);
@@ -432,8 +473,11 @@ class MediaCarousel extends HTMLElement {
     });
 
     // Le passage desktop/mobile change la variante de média affichée.
+    // La slide peut alors passer d'une vidéo à une image (ou l'inverse) : le
+    // défilement automatique est relancé selon le nouveau média.
     this.desktopQuery.addEventListener('change', () => {
       this.updateVideoPlayback();
+      this.resetAutoplay();
       this.whenIdle(() => this.warmNeighbours());
     });
 

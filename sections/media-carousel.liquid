@@ -67,6 +67,7 @@
     --media-carousel-dot-offset: {{ section.settings.dots_offset }}px;
     --media-carousel-mobile-media-height: {{ mobile_media_height }};
     --media-carousel-panel-opacity: {{ section.settings.mobile_panel_opacity | default: 85 | divided_by: 100.0 }};
+    --media-carousel-desktop-panel-opacity: {{ section.settings.desktop_panel_opacity | default: 85 | divided_by: 100.0 }};
   }
 
   {%- for block in section.blocks -%}
@@ -84,13 +85,12 @@
     les vidéos de leur couche de composition, ce qui les fait apparaître par
     morceaux pendant le défilement de la page.
   {%- endcomment -%}
-  class="media-carousel media-carousel--dots-{{ section.settings.dots_position }} media-carousel--dots-{{ section.settings.dots_color }} media-carousel--mobile-{{ mobile_layout }}{% if section.settings.overlap_with_header %} media-carousel--overlap-header{% endif %}"
+  class="media-carousel media-carousel--dots-{{ section.settings.dots_position }} media-carousel--dots-{{ section.settings.dots_color }} media-carousel--mobile-{{ mobile_layout }}{% if section.settings.overlap_with_header %} media-carousel--overlap-header{% endif %}{% if section.settings.desktop_panel %} media-carousel--desktop-panel{% endif %}"
   role="region"
   aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
-  aria-label="{{ section.settings.accessibility_info | escape }}"
+  aria-label="Carousel média"
   data-autoplay="{{ section.settings.autoplay }}"
   data-speed="{{ section.settings.autoplay_speed }}"
-  data-wait-for-video="{{ section.settings.wait_for_video }}"
   data-pause-on-hover="{{ section.settings.pause_on_hover }}"
 >
   <div
@@ -114,10 +114,6 @@
 
         assign image_widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
         assign image_sizes = '100vw'
-        if section.settings.image_behavior == 'ambient'
-          assign image_widths = '450, 660, 900, 1320, 1800, 2136, 2400, 3600, 7680'
-          assign image_sizes = '120vw'
-        endif
 
         assign loading = 'lazy'
         assign fetch_priority = 'auto'
@@ -129,7 +125,7 @@
         endif
       -%}
       <div
-        class="media-carousel__slide banner banner--content-align-{{ block.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.slide_height }}{% if section.settings.slide_height == 'adapt' and desktop_ratio > 0 %} banner--adapt{% endif %}{% if mobile_layout == 'below' %} banner--mobile-bottom{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}"
+        class="media-carousel__slide banner banner--content-align-{{ block.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.slide_height }}{% if section.settings.slide_height == 'adapt' and desktop_ratio > 0 %} banner--adapt{% endif %}{% if mobile_layout == 'below' %} banner--mobile-bottom{% endif %}{% if block.settings.show_text_box == false and section.settings.desktop_panel == false %} banner--desktop-transparent{% endif %}"
         id="MediaCarouselSlide-{{ section.id }}-{{ forloop.index }}"
         role="group"
         aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
@@ -139,7 +135,7 @@
         {%- comment -%} MÉDIA DESKTOP (vidéo prioritaire, image en repli) {%- endcomment -%}
         {%- if has_desktop_media -%}
           <div
-            class="banner__media media{% if has_mobile_media %} banner__media--desktop{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}"
+            class="banner__media media{% if has_mobile_media %} banner__media--desktop{% endif %}"
             data-viewport="{{ desktop_viewport }}"
           >
             {%- if block.settings.video != blank -%}
@@ -182,7 +178,7 @@
         {%- comment -%} MÉDIA MOBILE {%- endcomment -%}
         {%- if has_mobile_media -%}
           <div
-            class="banner__media media banner__media--mobile{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}"
+            class="banner__media media banner__media--mobile"
             data-viewport="mobile"
           >
             {%- if block.settings.video_mobile != blank -%}
@@ -335,20 +331,16 @@
       "step": 1,
       "unit": "s",
       "label": "Durée d'affichage de chaque slide",
-      "default": 5
-    },
-    {
-      "type": "checkbox",
-      "id": "wait_for_video",
-      "label": "Attendre la fin de la vidéo avant de passer à la slide suivante",
-      "default": false,
-      "info": "Sans effet si la lecture en boucle des vidéos est activée."
+      "default": 5,
+      "info": "S'applique aux slides image. Une slide vidéo passe à la suivante à la fin de sa vidéo.",
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "checkbox",
       "id": "pause_on_hover",
       "label": "Mettre en pause au survol",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "header",
@@ -374,7 +366,8 @@
         }
       ],
       "default": "overlay",
-      "label": "Position des points"
+      "label": "Position",
+      "visible_if": "{{ section.settings.show_dots }}"
     },
     {
       "type": "select",
@@ -390,7 +383,8 @@
         }
       ],
       "default": "light",
-      "label": "Couleur des points"
+      "label": "Couleur",
+      "visible_if": "{{ section.settings.show_dots }}"
     },
     {
       "type": "range",
@@ -399,8 +393,9 @@
       "max": 80,
       "step": 4,
       "unit": "px",
-      "label": "Décalage des points depuis le bas",
-      "default": 24
+      "label": "Décalage depuis le bas",
+      "default": 24,
+      "visible_if": "{{ section.settings.show_dots }}"
     },
     {
       "type": "header",
@@ -410,18 +405,15 @@
       "type": "checkbox",
       "id": "video_loop",
       "label": "Lecture en boucle",
-      "default": true
+      "default": true,
+      "info": "Sans effet quand le défilement automatique est activé et que le carrousel a plusieurs slides : chaque vidéo est alors lue une fois."
     },
     {
       "type": "checkbox",
       "id": "video_muted",
-      "label": "Muet (recommandé pour la lecture automatique)",
+      "label": "Muet",
       "default": true,
       "info": "Les navigateurs bloquent la lecture automatique avec son."
-    },
-    {
-      "type": "paragraph",
-      "content": "Fichier conseillé : 5 à 10 s en boucle, 720p, 1 à 3 Mo, sans piste audio. Pour alléger le mobile, ajoutez à la slide un fichier vidéo mobile dédié. La vidéo ne se charge qu'après son image d'aperçu ; l'image reste seule si le visiteur a activé l'économie de données ou la réduction des animations."
     },
     {
       "type": "header",
@@ -459,28 +451,29 @@
     {
       "type": "checkbox",
       "id": "overlap_with_header",
-      "label": "Superposer sous le header",
+      "label": "Superposer avec le header",
       "default": false
     },
     {
-      "type": "select",
-      "id": "image_behavior",
-      "options": [
-        {
-          "value": "none",
-          "label": "Aucun"
-        },
-        {
-          "value": "ambient",
-          "label": "Mouvement ambiant"
-        }
-      ],
-      "default": "none",
-      "label": "Animation du média"
+      "type": "checkbox",
+      "id": "desktop_panel",
+      "label": "Fond derrière le contenu",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_panel_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Opacité du fond derrière le texte",
+      "default": 85,
+      "visible_if": "{{ section.settings.desktop_panel }}"
     },
     {
       "type": "header",
-      "content": "Contenu"
+      "content": "Mobile"
     },
     {
       "type": "select",
@@ -500,7 +493,7 @@
         }
       ],
       "default": "center",
-      "label": "Alignement du contenu sur mobile"
+      "label": "Alignement du contenu"
     },
     {
       "type": "select",
@@ -516,26 +509,18 @@
         }
       ],
       "default": "below",
-      "label": "Position du contenu sur mobile",
-      "info": "« Sous le média » garantit un texte lisible quel que soit le plan de la vidéo. S'applique à toutes les slides."
+      "label": "Position du contenu"
     },
     {
       "type": "range",
       "id": "mobile_panel_opacity",
-      "min": 80,
+      "min": 10,
       "max": 100,
-      "step": 5,
+      "step": 1,
       "unit": "%",
-      "label": "Opacité du fond derrière le texte sur mobile",
+      "label": "Opacité du fond derrière le texte",
       "default": 85,
-      "info": "Utilisée uniquement avec « Sur le média ». La couleur du fond est celle de la palette de la slide ; en dessous de 80 %, le texte peut devenir illisible sur certains plans."
-    },
-    {
-      "type": "text",
-      "id": "accessibility_info",
-      "label": "Description du carousel",
-      "default": "Carousel média",
-      "info": "Lue par les lecteurs d'écran."
+      "visible_if": "{{ section.settings.mobile_content_layout == 'panel' }}"
     }
   ],
   "blocks": [
@@ -757,7 +742,8 @@
           "type": "checkbox",
           "id": "show_text_box",
           "label": "Afficher le conteneur derrière le contenu",
-          "default": false
+          "default": false,
+          "visible_if": "{{ section.settings.desktop_panel == false }}"
         },
         {
           "type": "color_scheme",

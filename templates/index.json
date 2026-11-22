@@ -229,7 +229,6 @@
       "settings": {
         "autoplay": false,
         "autoplay_speed": 5,
-        "wait_for_video": false,
         "pause_on_hover": true,
         "show_dots": true,
         "dots_position": "overlay",
@@ -239,11 +238,9 @@
         "video_muted": true,
         "slide_height": "medium",
         "overlap_with_header": true,
-        "image_behavior": "none",
         "mobile_content_alignment": "center",
         "mobile_content_layout": "below",
-        "mobile_panel_opacity": 80,
-        "accessibility_info": "Carousel média"
+        "mobile_panel_opacity": 80
       }
     },
     "item_marquee_di4gYf": {

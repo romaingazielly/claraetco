@@ -110,6 +110,40 @@
   }
 }
 
+/* --- Contenu sur desktop -------------------------------------------------- */
+
+/* Option de section : le contenu de chaque slide est posé dans un panneau
+   semi-opaque et flouté, aux couleurs de la palette de la slide, comme le mode
+   « Sur le média » du mobile. Il remplace le conteneur opaque réglé par slide. */
+@media screen and (min-width: 750px) {
+  /* Largeur du conteneur de Dawn : le panneau entoure le texte au lieu de
+     s'étirer sur toute la largeur de la page. */
+  .media-carousel--desktop-panel .media-carousel__slide.banner .banner__box.content-container {
+    width: auto;
+    min-width: 45rem;
+    max-width: 71rem;
+    /* Dawn : 4rem 3.5rem. */
+    padding: 3rem 2.5rem;
+    border-radius: var(--text-boxes-radius);
+    background: rgba(var(--color-background), var(--media-carousel-desktop-panel-opacity, 0.85));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Pleine couleur, pour la même raison que sur mobile (voir plus bas). */
+  .media-carousel--desktop-panel .banner__text {
+    color: rgb(var(--color-foreground));
+  }
+}
+
+@media screen and (min-width: 750px) and (prefers-reduced-transparency: reduce) {
+  .media-carousel--desktop-panel .media-carousel__slide.banner .banner__box.content-container {
+    background: rgb(var(--color-background));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* --- Contenu sur mobile ---------------------------------------------------- */
 
 /* Sur mobile, le texte n'est jamais posé à nu sur le média : le recadrage fait
