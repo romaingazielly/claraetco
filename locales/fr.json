@@ -271,6 +271,8 @@
     "contact": {
       "form": {
         "name": "Nom",
+        "first_name": "Prénom",
+        "last_name": "Nom",
         "email": "E-mail",
         "phone": "Numéro de téléphone",
         "comment": "Message",

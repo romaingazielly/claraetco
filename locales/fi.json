@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Nimi",
+        "first_name": "Etunimi",
+        "last_name": "Sukunimi",
         "email": "Sähköposti",
         "phone": "Puhelinnumero",
         "comment": "Kommentti",

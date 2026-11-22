@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Ad",
+        "first_name": "Ad",
+        "last_name": "Soyadı",
         "email": "E-posta",
         "phone": "Telefon numarası",
         "comment": "Yorum",

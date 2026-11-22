@@ -280,6 +280,8 @@
     "contact": {
       "form": {
         "name": "Meno",
+        "first_name": "Meno",
+        "last_name": "Priezvisko",
         "email": "E-mail",
         "phone": "Telefónne číslo",
         "comment": "Komentár",

@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "이름",
+        "first_name": "이름",
+        "last_name": "성",
         "email": "이메일",
         "phone": "전화 번호",
         "comment": "댓글",

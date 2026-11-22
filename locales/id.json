@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Nama",
+        "first_name": "Nama depan",
+        "last_name": "Nama belakang",
         "email": "Email",
         "phone": "Nomor telepon",
         "comment": "Komentar",

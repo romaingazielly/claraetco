@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Navn",
+        "first_name": "Fornavn",
+        "last_name": "Etternavn",
         "email": "E-post",
         "phone": "Telefonnummer",
         "comment": "Kommentar",

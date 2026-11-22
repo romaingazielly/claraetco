@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Tên",
+        "first_name": "Tên",
+        "last_name": "Họ",
         "email": "Email",
         "phone": "Số điện thoại",
         "comment": "Bình luận",

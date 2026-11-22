@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "名稱",
+        "first_name": "名字",
+        "last_name": "姓氏",
         "email": "電子郵件",
         "phone": "電話號碼",
         "comment": "留言",

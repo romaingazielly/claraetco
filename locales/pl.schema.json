@@ -2084,18 +2084,6 @@
             "label": "Prawa strona"
           }
         },
-        "image_zoom": {
-          "label": "Zoom",
-          "options__1": {
-            "label": "Otwórz lightbox"
-          },
-          "options__2": {
-            "label": "Kliknij i najedź kursorem"
-          },
-          "options__3": {
-            "label": "Bez powiększenia"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Ograniczenie do wysokości ekranu"
         },

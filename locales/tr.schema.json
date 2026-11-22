@@ -2083,18 +2083,6 @@
             "label": "Sağ"
           }
         },
-        "image_zoom": {
-          "label": "Yakınlaştırma",
-          "options__1": {
-            "label": "Lightbox'ı aç"
-          },
-          "options__2": {
-            "label": "Tıkla ve imleci üzerine getir"
-          },
-          "options__3": {
-            "label": "Yakınlaştırma yok"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Ekran yüksekliğiyle sınırla"
         },

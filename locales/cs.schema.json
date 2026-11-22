@@ -2084,18 +2084,6 @@
             "label": "Vpravo"
           }
         },
-        "image_zoom": {
-          "label": "Lupa",
-          "options__1": {
-            "label": "Otevřít Lightbox"
-          },
-          "options__2": {
-            "label": "Kliknout a podržet kurzor"
-          },
-          "options__3": {
-            "label": "Bez zvětšení"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Omezit na výšku obrazovky"
         },

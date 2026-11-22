@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Naam",
+        "first_name": "Voornaam",
+        "last_name": "Achternaam",
         "email": "E‑mail",
         "phone": "Telefoonnummer",
         "comment": "Reactie",

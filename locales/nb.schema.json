@@ -2083,18 +2083,6 @@
             "label": "Høyre"
           }
         },
-        "image_zoom": {
-          "label": "Zoom",
-          "options__1": {
-            "label": "Åpne lysboks"
-          },
-          "options__2": {
-            "label": "Klikk og hold markøren over"
-          },
-          "options__3": {
-            "label": "Ingen zoom"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Begrens til skjermens høyde"
         },

@@ -2084,18 +2084,6 @@
             "label": "Derecha"
           }
         },
-        "image_zoom": {
-          "label": "Ampliar",
-          "options__1": {
-            "label": "Abrir Lightbox"
-          },
-          "options__2": {
-            "label": "Hacer clic y pasar sobre el elemento"
-          },
-          "options__3": {
-            "label": "Sin zoom"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Ajustar a la altura de la pantalla"
         },

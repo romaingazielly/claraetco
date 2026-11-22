@@ -2084,18 +2084,6 @@
             "label": "右"
           }
         },
-        "image_zoom": {
-          "label": "ズーム",
-          "options__1": {
-            "label": "Lightboxを開く"
-          },
-          "options__2": {
-            "label": "クリックしてカーソルを合わせる"
-          },
-          "options__3": {
-            "label": "ズームなし"
-          }
-        },
         "constrain_to_viewport": {
           "label": "画面の高さに制限"
         },

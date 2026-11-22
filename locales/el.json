@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Όνομα",
+        "first_name": "Όνομα",
+        "last_name": "Επώνυμο",
         "email": "Email",
         "phone": "Αριθμός τηλεφώνου",
         "comment": "Σχόλιο",

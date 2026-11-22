@@ -2084,18 +2084,6 @@
             "label": "오른쪽"
           }
         },
-        "image_zoom": {
-          "label": "확대/축소",
-          "options__1": {
-            "label": "라이트박스 열기"
-          },
-          "options__2": {
-            "label": "클릭 및 커서 올리기"
-          },
-          "options__3": {
-            "label": "확대/축소 안 함"
-          }
-        },
         "constrain_to_viewport": {
           "label": "화면 높이로 제한"
         },

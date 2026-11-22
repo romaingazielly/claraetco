@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Име",
+        "first_name": "Име",
+        "last_name": "Фамилия",
         "email": "Имейл",
         "comment": "Коментар",
         "send": "Изпрати",

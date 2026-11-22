@@ -2084,18 +2084,6 @@
             "label": "Direita"
           }
         },
-        "image_zoom": {
-          "label": "Zoom",
-          "options__1": {
-            "label": "Abrir janela modal (lightbox)"
-          },
-          "options__2": {
-            "label": "Clicar e passar o cursor"
-          },
-          "options__3": {
-            "label": "Sem zoom"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Ajustar à altura do ecrã"
         },

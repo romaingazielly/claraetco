@@ -280,6 +280,8 @@
     "contact": {
       "form": {
         "name": "Ime",
+        "first_name": "Ime",
+        "last_name": "Priimek",
         "email": "E-poštni naslov",
         "phone": "Telefonska številka",
         "comment": "Komentar",

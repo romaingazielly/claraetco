@@ -262,6 +262,8 @@
     "contact": {
       "form": {
         "name": "Név",
+        "first_name": "Keresztnév",
+        "last_name": "Vezetéknév",
         "email": "E-mail-cím",
         "phone": "Telefonszám",
         "comment": "Hozzászólás",

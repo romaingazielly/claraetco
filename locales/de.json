@@ -270,6 +270,8 @@
     "contact": {
       "form": {
         "name": "Name",
+        "first_name": "Vorname",
+        "last_name": "Nachname",
         "email": "E-Mail",
         "phone": "Telefonnummer",
         "comment": "Kommentar",

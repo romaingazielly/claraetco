@@ -2084,18 +2084,6 @@
             "label": "ขวา"
           }
         },
-        "image_zoom": {
-          "label": "ซูม",
-          "options__1": {
-            "label": "เปิด Lightbox"
-          },
-          "options__2": {
-            "label": "คลิกและเลื่อนเมาส์"
-          },
-          "options__3": {
-            "label": "ไม่มีการซูม"
-          }
-        },
         "constrain_to_viewport": {
           "label": "จำกัดความสูงของหน้าจอ"
         },

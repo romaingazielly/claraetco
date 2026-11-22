@@ -280,6 +280,8 @@
     "contact": {
       "form": {
         "name": "Nazwa",
+        "first_name": "Imię",
+        "last_name": "Nazwisko",
         "email": "E-mail",
         "phone": "Numer telefonu",
         "comment": "Komentarz",

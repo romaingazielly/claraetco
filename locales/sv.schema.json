@@ -2084,18 +2084,6 @@
             "label": "Höger"
           }
         },
-        "image_zoom": {
-          "label": "Zoom",
-          "options__1": {
-            "label": "Öppna lightbox"
-          },
-          "options__2": {
-            "label": "Klicka och svep över"
-          },
-          "options__3": {
-            "label": "Ingen zoom"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Begränsa till skärmhöjd"
         },

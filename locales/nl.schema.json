@@ -2084,18 +2084,6 @@
             "label": "Rechts"
           }
         },
-        "image_zoom": {
-          "label": "Zoomen",
-          "options__1": {
-            "label": "Lightbox openen"
-          },
-          "options__2": {
-            "label": "Klikken en aanwijzen"
-          },
-          "options__3": {
-            "label": "Geen zoom"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Beperken tot schermhoogte"
         },

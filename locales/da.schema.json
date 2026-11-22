@@ -2084,18 +2084,6 @@
             "label": "Højre"
           }
         },
-        "image_zoom": {
-          "label": "Zoom",
-          "options__1": {
-            "label": "Åbn lightbox"
-          },
-          "options__2": {
-            "label": "Klik og hold musen over"
-          },
-          "options__3": {
-            "label": "Ingen zoom"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Begræns til skærmhøjden"
         },

@@ -271,6 +271,8 @@
     "contact": {
       "form": {
         "name": "Nume",
+        "first_name": "Prenume",
+        "last_name": "Nume",
         "email": "E-mail",
         "phone": "Număr de telefon",
         "comment": "Comentariu",

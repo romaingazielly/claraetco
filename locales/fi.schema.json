@@ -2083,18 +2083,6 @@
             "label": "Oikea"
           }
         },
-        "image_zoom": {
-          "label": "Lähennä",
-          "options__1": {
-            "label": "Avaa lightbox-ikkuna"
-          },
-          "options__2": {
-            "label": "Klikkaa ja vie osoitin päälle"
-          },
-          "options__3": {
-            "label": "Ei zoomausta"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Sovita näytön korkeuteen"
         },

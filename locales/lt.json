@@ -280,6 +280,8 @@
     "contact": {
       "form": {
         "name": "Vardas",
+        "first_name": "Vardas",
+        "last_name": "Pavardė",
         "email": "El. pašto adresas",
         "phone": "Telefono numeris",
         "comment": "Komentuoti",

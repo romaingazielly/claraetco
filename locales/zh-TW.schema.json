@@ -2084,18 +2084,6 @@
             "label": "靠右"
           }
         },
-        "image_zoom": {
-          "label": "縮放",
-          "options__1": {
-            "label": "開啟燈箱"
-          },
-          "options__2": {
-            "label": "點擊並暫留"
-          },
-          "options__3": {
-            "label": "無縮放"
-          }
-        },
         "constrain_to_viewport": {
           "label": "限制為螢幕高度"
         },

@@ -2084,18 +2084,6 @@
             "label": "右"
           }
         },
-        "image_zoom": {
-          "label": "缩放",
-          "options__1": {
-            "label": "打开灯箱"
-          },
-          "options__2": {
-            "label": "点击和悬停"
-          },
-          "options__3": {
-            "label": "无缩放"
-          }
-        },
         "constrain_to_viewport": {
           "label": "限制为屏幕高度"
         },

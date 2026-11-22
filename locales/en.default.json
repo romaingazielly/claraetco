@@ -269,6 +269,8 @@
       "form": {
         "title": "Contact form",
         "name": "Name",
+        "first_name": "First name",
+        "last_name": "Last name",
         "email": "Email",
         "phone": "Phone number",
         "comment": "Comment",

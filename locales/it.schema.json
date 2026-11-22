@@ -2084,18 +2084,6 @@
             "label": "A destra"
           }
         },
-        "image_zoom": {
-          "label": "Zoom",
-          "options__1": {
-            "label": "Apri la lightbox"
-          },
-          "options__2": {
-            "label": "Clicca e fai scorrere il mouse"
-          },
-          "options__3": {
-            "label": "Nessuno zoom"
-          }
-        },
         "constrain_to_viewport": {
           "label": "Adatta all'altezza dello schermo"
         },
