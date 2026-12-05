@@ -18,7 +18,7 @@
     "heading_scale": 100,
     "type_body_font": "montserrat_n4",
     "body_scale": 100,
-    "page_width": 1200,
+    "page_width": 1400,
     "spacing_sections": 0,
     "spacing_grid_horizontal": 8,
     "spacing_grid_vertical": 8,
@@ -121,6 +121,7 @@
     "social_pinterest_link": "",
     "social_tumblr_link": "",
     "social_vimeo_link": "",
+    "social_linkedin_link": "https://www.linkedin.com/company/clara-co/",
     "predictive_search_enabled": true,
     "predictive_search_show_vendor": false,
     "predictive_search_show_price": false,
@@ -248,10 +249,10 @@
         "settings": {
           "background": "#002855",
           "background_gradient": "",
-          "text": "#FFFFFF",
+          "text": "#ffffff",
           "button": "#002855",
-          "button_label": "#C6A45E",
-          "secondary_button_label": "#C6A45E",
+          "button_label": "#c6a45e",
+          "secondary_button_label": "#c6a45e",
           "shadow": "#111111"
         }
       }

@@ -1,12 +1,13 @@
 .ms-product {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 2rem 1.5rem 4rem;
 }
 
 .ms-product__layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Preserve the gallery from the original 1280px container as the page grows. */
+  grid-template-columns: minmax(0, min(61rem, calc(50% - 1.5rem))) minmax(0, 1fr);
   gap: 3rem;
   align-items: start;
 }
