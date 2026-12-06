@@ -9,70 +9,6 @@
  */
 {
   "sections": {
-    "highlighted_products": {
-      "type": "highlighted-products",
-      "name": "Produits en avant",
-      "blocks": {
-        "a1": {
-          "type": "product",
-          "settings": {
-            "tab_label": "Un soir de fête",
-            "product": "nocturne-dhiver-rouge-baiser",
-            "text": "<p>Inspirée de la pomme d'amour : le sucre caramélisé épouse la tendresse du fruit rouge. Une senteur chaleureuse et irrésistible, comme un baiser volé sous le gui.</p>",
-            "background": "#3d1418"
-          }
-        },
-        "a2": {
-          "type": "product",
-          "settings": {
-            "tab_label": "Un souffle de forêt",
-            "product": "nocturne-dhiver-foret-demeraude",
-            "text": "<p>La résine boisée, les aiguilles vertes et cette senteur inimitable de sapin naturel qui emplit la maison d'un souffle vivifiant.</p>",
-            "background": "#14291f"
-          }
-        },
-        "a3": {
-          "type": "product",
-          "settings": {
-            "tab_label": "Un marché de Noël",
-            "product": "nocturne-dhiver-elixir-epice",
-            "text": "<p>Les effluves d'un vin chaud fumant : l'orange confite, la cannelle et les épices qui mijotent doucement, réchauffées d'un éclat d'agrumes.</p>",
-            "background": "#45230f"
-          }
-        },
-        "a4": {
-          "type": "product",
-          "settings": {
-            "tab_label": "Un matin givré",
-            "product": "nocturne-dhiver-givre-polaire",
-            "text": "<p>La beauté silencieuse des paysages givrés : des baies glacées, une fraîcheur fruitée et la clarté d'un matin d'hiver.</p>",
-            "background": "#1b2e3c"
-          }
-        },
-        "a5": {
-          "type": "product",
-          "settings": {
-            "tab_label": "L'aube sur la neige",
-            "product": "nocturne-dhiver-neige-rosee",
-            "text": "<p>La tendresse lactée de la vanille, une rosée fraîche, un cœur de rose et de jasmin d'eau, enveloppé de musc et d'ambre gris.</p>",
-            "background": "#dcb8bc"
-          }
-        }
-      },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "a5"
-      ],
-      "settings": {
-        "heading": "Quelle nuit d'hiver vous ressemble ?",
-        "subheading": "Choisissez un moment, on vous raconte sa bougie.",
-        "button_label": "Découvrir la bougie",
-        "price_prefix": "Dès"
-      }
-    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -357,32 +293,121 @@
       ],
       "name": "USPs",
       "settings": {
+        "color_scheme": "scheme-c2494d89-54b6-44f9-8418-bae4d39c3e08",
         "heading": "",
         "heading_size": "h2",
-        "margin_top": 0,
-        "margin_bottom": 0,
+        "direction": "left",
+        "scroll_speed": 55,
+        "pause_on_hover": false,
         "grayscale": false,
-        "color_scheme": "scheme-c2494d89-54b6-44f9-8418-bae4d39c3e08",
         "show_separator": true,
-        "separator_size": 7,
         "row_height": 70,
         "image_height": 72,
+        "image_gap": 70,
+        "separator_size": 7,
         "row_height_mobile": 40,
         "image_height_mobile": 40,
         "image_gap_mobile": 30,
         "separator_size_mobile": 4,
-        "direction": "left",
-        "scroll_speed": 55,
-        "pause_on_hover": false,
-        "image_gap": 70
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "featured_collection_carousel_bth8cL": {
+      "type": "featured-collection-carousel",
+      "name": "Collection Carousel",
+      "settings": {
+        "collection": "best-sellers",
+        "products_to_show": 8,
+        "title": "Best Sellers",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_navigation": false,
+        "show_counter": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "highlighted_products": {
+      "type": "highlighted-products",
+      "blocks": {
+        "a1": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un soir de fête",
+            "product": "nocturne-dhiver-rouge-baiser",
+            "text": "<p>Inspirée de la pomme d'amour : le sucre caramélisé épouse la tendresse du fruit rouge. Une senteur chaleureuse et irrésistible, comme un baiser volé sous le gui.</p>",
+            "background": "#3d1418"
+          }
+        },
+        "a2": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un souffle de forêt",
+            "product": "nocturne-dhiver-foret-demeraude",
+            "text": "<p>La résine boisée, les aiguilles vertes et cette senteur inimitable de sapin naturel qui emplit la maison d'un souffle vivifiant.</p>",
+            "background": "#14291f"
+          }
+        },
+        "a3": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un marché de Noël",
+            "product": "nocturne-dhiver-elixir-epice",
+            "text": "<p>Les effluves d'un vin chaud fumant : l'orange confite, la cannelle et les épices qui mijotent doucement, réchauffées d'un éclat d'agrumes.</p>",
+            "background": "#45230f"
+          }
+        },
+        "a4": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un matin givré",
+            "product": "nocturne-dhiver-givre-polaire",
+            "text": "<p>La beauté silencieuse des paysages givrés : des baies glacées, une fraîcheur fruitée et la clarté d'un matin d'hiver.</p>",
+            "background": "#1b2e3c"
+          }
+        },
+        "a5": {
+          "type": "product",
+          "settings": {
+            "tab_label": "L'aube sur la neige",
+            "product": "nocturne-dhiver-neige-rosee",
+            "text": "<p>La tendresse lactée de la vanille, une rosée fraîche, un cœur de rose et de jasmin d'eau, enveloppé de musc et d'ambre gris.</p>",
+            "background": "#dcb8bc"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "name": "Produits en avant",
+      "settings": {
+        "heading": "Quelle nuit d'hiver vous ressemble ?",
+        "subheading": "Choisissez un moment, on vous raconte sa bougie.",
+        "button_label": "Découvrir la bougie",
+        "price_prefix": "Dès"
       }
     },
     "collection_mosaic": {
       "type": "collection-mosaic",
-      "settings": {
-        "title": "Nos collections",
-        "color_scheme": ""
-      },
       "blocks": {
         "collection_1": {
           "type": "collection",
@@ -418,35 +443,29 @@
         "collection_2",
         "collection_3",
         "collection_4"
-      ]
-    },
-    "featured_collection_carousel_bth8cL": {
-      "type": "featured-collection-carousel",
-      "name": "Collection Carousel",
+      ],
       "settings": {
-        "collection": "best-sellers",
-        "products_to_show": 8,
-        "title": "Best Sellers",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "show_navigation": false,
-        "show_counter": false,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "color_scheme": "",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "padding_top": 36,
-        "padding_bottom": 0
+        "title": "Nos collections",
+        "view_all_label": "Tout voir",
+        "color_scheme": ""
+      }
+    },
+    "editorial": {
+      "type": "editorial",
+      "settings": {
+        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
+        "show_separator": true,
+        "image": "shopify://shop_images/Video_retouche_photo_site_internet.png",
+        "image_alt": "Bougie Signature Éclat de minuit allumée",
+        "image_2": "shopify://shop_images/eclatdeminuitburn.png",
+        "image_2_alt": "Cire coulée à la main dans un verre Clara&Co.",
+        "eyebrow": "",
+        "heading": "Création d’émotions olfactives, depuis 2017.",
+        "text": "<p>Chaque verre est soufflé à la bouche : une pièce unique, aux subtiles variations de forme. Infusées de parfums élaborés à Grasse, coulées à la main en Suisse, ces bougies se rechargent à l’atelier, sur rendez-vous.</p>",
+        "button_label": "Découvrir la Signature",
+        "button_link": "shopify://collections/signature",
+        "link_label": "Recharge artisanale →",
+        "link_url": "shopify://pages/recharge-bougies"
       }
     },
     "featured_collection": {
@@ -546,6 +565,7 @@
         "text_Xi8BxQ",
         "button_mr9qQz"
       ],
+      "disabled": true,
       "name": "Collection Signature",
       "settings": {
         "image": "shopify://shop_images/eclatdeminuitburn.png",
@@ -560,6 +580,210 @@
         "section_color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
         "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
         "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "candle_maker": {
+      "type": "candle-maker",
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "Authenticité",
+            "text": "Un savoir-faire artisanal et une vraie passion de la création sensorielle."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Qualité",
+            "text": "Un engagement à chaque étape, des matières premières aux finitions."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "Engagement",
+            "text": "Une approche responsable et durable, respectueuse de l'environnement."
+          }
+        },
+        "v4": {
+          "type": "value",
+          "settings": {
+            "title": "Innovation sensorielle",
+            "text": "Des expériences olfactives inédites, des parfums sans cesse renouvelés."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "name": "Maître cirière",
+      "settings": {
+        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
+        "image": "shopify://shop_images/Capture_d_ecran_2026-11-23_221603.png",
+        "eyebrow": "Maître cirière",
+        "heading": "Voici Clara",
+        "text": "<p>Entrepreneuse passionnée par la création de produits sensoriels, Clara crée des émotions olfactives depuis 2017. Son parcours atypique lui confère une créativité et une expertise hors du commun.</p>",
+        "link_label": "Mon histoire →",
+        "link_url": "shopify://pages/mon-histoire"
+      }
+    },
+    "image_with_text_hnUJ8e": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_jeFatq": {
+          "type": "heading",
+          "settings": {
+            "heading": "Nos Valeurs",
+            "heading_size": "h1"
+          }
+        },
+        "text_QK6rD8": {
+          "type": "text",
+          "settings": {
+            "text": "<h3>Authenticité</h3><p>Nos produits, conçus avec soin, reflètent un savoir-faire artisanal et une véritable passion pour l'art de la création sensorielle. </p><h3>Qualité</h3><p>Nous maintenons un engagement à chaque étapes, des matières premières aux finitions.</p><h3>Engagement</h3><p>Nous adaptons une approche responsable et durable, en mettant un point d'honneur à répondre aux besoins de nos clients tout en respectant l'environnement.</p><h3>Innovation sensorielle</h3><p>Nous offrons des expériences olfactives et sensorielles inédites, en innovant constamment dans les parfums et les concepts.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_P9TwA8": {
+          "type": "button",
+          "settings": {
+            "button_label": "En savoir plus",
+            "button_link": "shopify://pages/mon-histoire",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_jeFatq",
+        "text_QK6rD8",
+        "button_P9TwA8"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h3:first-child {margin-top: 0;}",
+        "h3 {color: #173557; margin: 3rem 0 1rem 0;}",
+        "p {margin-left: 2rem; line-height: 2.2rem;}"
+      ],
+      "name": "Valeurs",
+      "settings": {
+        "image": "shopify://shop_images/Video_retouche_photo_site_internet.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_qFQydx": {
+      "type": "rich-text",
+      "blocks": {
+        "text_zUVWJf": {
+          "type": "text",
+          "settings": {
+            "text": "<h3>Vous êtes professionnel et vous souhaitez faire appel à notre savoir faire ?​</h3>"
+          }
+        },
+        "text_B8bMKX": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Développer une gamme spéciale avec un cahier des charges précis, créer un produit de A à Z , la seule limite est votre imagination.</p>"
+          }
+        },
+        "button_JppERz": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contactez-nous",
+            "button_link": "shopify://pages/contact",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        },
+        "image_mNn8ga": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/contact-clara-and-co.webp",
+            "image_caption": "",
+            "image_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "text_zUVWJf",
+        "text_B8bMKX",
+        "button_JppERz",
+        "image_mNn8ga"
+      ],
+      "disabled": true,
+      "name": "Pro",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "multicolumn_4tJnNV": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_hjRHwR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/le-nouvelliste.webp",
+            "title": "",
+            "text": "",
+            "link_label": "Lire l'article",
+            "link": "https://www.lenouvelliste.ch/valais/valais-central/des-bougies-pour-faire-rever-pendant-les-fetes-1133515"
+          }
+        },
+        "column_eWpTHL": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/rts.webp",
+            "title": "",
+            "text": "",
+            "link_label": "Ecouter l'extrait",
+            "link": "https://www.rts.ch/audio-podcast/2023/audio/samedi-chez-vous-clara-vincent-maitre-ciriere-27459172.html"
+          }
+        }
+      },
+      "block_order": [
+        "column_hjRHwR",
+        "column_eWpTHL"
+      ],
+      "disabled": true,
+      "name": "Presse",
+      "settings": {
+        "title": "Ils parlent de nous",
+        "heading_size": "h1",
+        "grayscale": false,
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 2,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "hide_mobile_nav": false,
+        "padding_top": 36,
         "padding_bottom": 36
       }
     },
@@ -652,24 +876,24 @@
       ],
       "name": "Partenaires #1",
       "settings": {
+        "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "heading": "Ils nous font confiance",
         "heading_size": "h1",
-        "margin_top": 0,
-        "margin_bottom": 20,
+        "direction": "left",
+        "scroll_speed": 30,
+        "pause_on_hover": true,
         "grayscale": true,
-        "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "show_separator": false,
-        "separator_size": 8,
         "row_height": 100,
         "image_height": 100,
+        "image_gap": 60,
+        "separator_size": 8,
         "row_height_mobile": 100,
         "image_height_mobile": 100,
         "image_gap_mobile": 30,
         "separator_size_mobile": 5,
-        "direction": "left",
-        "scroll_speed": 30,
-        "pause_on_hover": true,
-        "image_gap": 60
+        "margin_top": 0,
+        "margin_bottom": 20
       }
     },
     "item_marquee_fURr6G": {
@@ -761,176 +985,124 @@
       ],
       "name": "Partenaires #2",
       "settings": {
+        "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "heading": "",
         "heading_size": "h2",
-        "margin_top": 0,
-        "margin_bottom": 0,
+        "direction": "right",
+        "scroll_speed": 30,
+        "pause_on_hover": true,
         "grayscale": true,
-        "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "show_separator": false,
-        "separator_size": 8,
         "row_height": 100,
         "image_height": 100,
+        "image_gap": 60,
+        "separator_size": 8,
         "row_height_mobile": 100,
         "image_height_mobile": 100,
         "image_gap_mobile": 30,
         "separator_size_mobile": 5,
-        "direction": "right",
-        "scroll_speed": 30,
-        "pause_on_hover": true,
-        "image_gap": 60
+        "margin_top": 0,
+        "margin_bottom": 20
       }
     },
-    "image_with_text_hnUJ8e": {
-      "type": "image-with-text",
+    "professionals": {
+      "type": "professionals",
       "blocks": {
-        "heading_jeFatq": {
-          "type": "heading",
+        "l1": {
+          "type": "logo",
           "settings": {
-            "heading": "Nos Valeurs",
-            "heading_size": "h1"
+            "image": "shopify://shop_images/kozelsky-catering.png",
+            "name": "Kozelsky Catering"
           }
         },
-        "text_QK6rD8": {
-          "type": "text",
+        "l3": {
+          "type": "logo",
           "settings": {
-            "text": "<h3>Authenticité</h3><p>Nos produits, conçus avec soin, reflètent un savoir-faire artisanal et une véritable passion pour l'art de la création sensorielle. </p><h3>Qualité</h3><p>Nous maintenons un engagement à chaque étapes, des matières premières aux finitions.</p><h3>Engagement</h3><p>Nous adaptons une approche responsable et durable, en mettant un point d'honneur à répondre aux besoins de nos clients tout en respectant l'environnement.</p><h3>Innovation sensorielle</h3><p>Nous offrons des expériences olfactives et sensorielles inédites, en innovant constamment dans les parfums et les concepts.</p>",
-            "text_style": "body"
+            "image": "shopify://shop_images/signature-aviation.png",
+            "name": "Signature Aviation"
           }
         },
-        "button_P9TwA8": {
-          "type": "button",
+        "l4": {
+          "type": "logo",
           "settings": {
-            "button_label": "En savoir plus",
-            "button_link": "shopify://pages/mon-histoire",
-            "button_style_secondary": false
+            "image": "shopify://shop_images/ariane-hotel.png",
+            "name": "Ariane Hôtel"
+          }
+        },
+        "l5": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/les-fils-de-charles-favre.png",
+            "name": "Les Fils de Charles Favre"
+          }
+        },
+        "l10": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/maison-gilliard.png",
+            "name": "Maison Gilliard"
+          }
+        },
+        "l11": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/barras-associe.png",
+            "name": "Barras & Associés"
+          }
+        },
+        "l12": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/hangar-41-oenotheque.png",
+            "name": "Hangar 41 Œnothèque"
+          }
+        },
+        "l13": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/sion-airport.png",
+            "name": "Sion Airport"
+          }
+        },
+        "l14": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/morand.png",
+            "name": "Morand"
+          }
+        },
+        "l16": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Hugo_reitzel.png",
+            "name": "Hugo Reitzel"
           }
         }
       },
       "block_order": [
-        "heading_jeFatq",
-        "text_QK6rD8",
-        "button_P9TwA8"
+        "l1",
+        "l3",
+        "l4",
+        "l5",
+        "l10",
+        "l11",
+        "l12",
+        "l13",
+        "l14",
+        "l16"
       ],
-      "custom_css": [
-        "h3:first-child {margin-top: 0;}",
-        "h3 {color: #173557; margin: 3rem 0 1rem 0;}",
-        "p {margin-left: 2rem; line-height: 2.2rem;}"
-      ],
-      "name": "Valeurs",
       "settings": {
-        "image": "shopify://shop_images/Video_retouche_photo_site_internet.png",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "image_behavior": "none",
-        "content_layout": "no-overlap",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "section_color_scheme": "",
         "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "rich_text_qFQydx": {
-      "type": "rich-text",
-      "blocks": {
-        "text_zUVWJf": {
-          "type": "text",
-          "settings": {
-            "text": "<h3>Vous êtes professionnel et vous souhaitez faire appel à notre savoir faire ?​</h3>"
-          }
-        },
-        "text_B8bMKX": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Développer une gamme spéciale avec un cahier des charges précis, créer un produit de A à Z , la seule limite est votre imagination.</p>"
-          }
-        },
-        "button_JppERz": {
-          "type": "button",
-          "settings": {
-            "button_label": "Contactez-nous",
-            "button_link": "shopify://pages/contact",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        },
-        "image_mNn8ga": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/contact-clara-and-co.webp",
-            "image_caption": "",
-            "image_size": "large"
-          }
-        }
-      },
-      "block_order": [
-        "text_zUVWJf",
-        "text_B8bMKX",
-        "button_JppERz",
-        "image_mNn8ga"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
-        "full_width": true,
-        "padding_top": 0,
-        "padding_bottom": 52
-      }
-    },
-    "multicolumn_4tJnNV": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_hjRHwR": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/le-nouvelliste.webp",
-            "title": "",
-            "text": "",
-            "link_label": "Lire l'article",
-            "link": "https://www.lenouvelliste.ch/valais/valais-central/des-bougies-pour-faire-rever-pendant-les-fetes-1133515"
-          }
-        },
-        "column_eWpTHL": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/rts.webp",
-            "title": "",
-            "text": "",
-            "link_label": "Ecouter l'extrait",
-            "link": "https://www.rts.ch/audio-podcast/2023/audio/samedi-chez-vous-clara-vincent-maitre-ciriere-27459172.html"
-          }
-        }
-      },
-      "block_order": [
-        "column_hjRHwR",
-        "column_eWpTHL"
-      ],
-      "name": "Presse",
-      "settings": {
-        "title": "Ils parlent de nous",
-        "heading_size": "h1",
-        "grayscale": false,
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "primary",
-        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "hide_mobile_nav": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "eyebrow": "Professionnels",
+        "heading": "Une identité olfactive qui vous ressemble",
+        "text": "Hôtels, entreprises, événements : développer une gamme spéciale avec un cahier des charges précis, créer un produit de A à Z. La seule limite est votre imagination.",
+        "button_label": "Demander un devis",
+        "button_link": "shopify://pages/contact",
+        "link_label": "Diffuseur professionnel",
+        "link_url": "shopify://pages/diffuseur-professionnel",
+        "logos_label": "Ils nous font confiance",
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     }
   },
@@ -939,16 +1111,19 @@
     "image_banner_xRRLYX",
     "media_carousel_npJ3RX",
     "item_marquee_di4gYf",
-    "highlighted_products",
     "featured_collection_carousel_bth8cL",
+    "highlighted_products",
     "collection_mosaic",
+    "editorial",
     "featured_collection",
     "slideshow_fEHJr7",
     "image_with_text_XJDkpA",
-    "item_marquee_CUhALc",
-    "item_marquee_fURr6G",
+    "candle_maker",
+    "professionals",
     "image_with_text_hnUJ8e",
     "rich_text_qFQydx",
-    "multicolumn_4tJnNV"
+    "multicolumn_4tJnNV",
+    "item_marquee_CUhALc",
+    "item_marquee_fURr6G"
   ]
 }

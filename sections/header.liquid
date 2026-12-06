@@ -458,7 +458,8 @@
     }
 
     hide() {
-      if (this.headerIsAlwaysSticky) return;
+      // Un sous-menu ouvert garde le header affiché.
+      if (this.headerIsAlwaysSticky || this.header.querySelector('.header__inline-menu details[open]')) return;
       this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
       this.closeMenuDisclosure();
       this.closeSearchModal();

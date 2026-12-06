@@ -2353,8 +2353,10 @@ input[type='checkbox'] {
   transition: background-color 0.3s ease;
 }
 
+/* Opaque une fois la zone superposée dépassée, ou tant qu'un sous-menu desktop est ouvert. */
 .section-header.scrolled-past-header .header-wrapper--transparent,
-.section-header.scrolled-past-header .header-wrapper--transparent.gradient {
+.section-header.scrolled-past-header .header-wrapper--transparent.gradient,
+.header-wrapper--transparent:has(.header__inline-menu details[open]) {
   background: rgb(var(--color-background));
   background: var(--gradient-background);
 }
