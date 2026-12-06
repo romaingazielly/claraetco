@@ -14,38 +14,57 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "link_list_bmP6DM": {
-          "type": "link_list",
+        "footer_brand": {
+          "type": "footer_brand",
           "settings": {
-            "heading": "Meilleures ventes",
-            "menu": "meilleurs-ventes"
+            "tagline": "Bougies d’exception coulées à la main en Suisse, parfumées à Grasse."
           }
         },
         "link_list_HfKtLj": {
           "type": "link_list",
           "settings": {
-            "heading": "Top Collections",
-            "menu": "nos-collections"
+            "heading": "Boutique",
+            "menu": "",
+                        "fallback_links": "<ul><li><a href=\"/collections/noel\">Noël</a></li><li><a href=\"/collections/all\">Toutes les créations</a></li><li><a href=\"/collections/signature\">Signature</a></li><li><a href=\"/collections/bougies-bijoux\">Bougies-Bijoux</a></li><li><a href=\"/collections/capilla\">Diffuseurs</a></li><li><a href=\"/collections/coffrets\">Coffrets</a></li><li><a href=\"/products/carte-cadeau\">Carte cadeau</a></li></ul>"
           }
         },
         "link_list_tNj6jc": {
           "type": "link_list",
           "settings": {
-            "heading": "à propos",
-            "menu": "footer"
+            "heading": "L’atelier",
+            "menu": "",
+            "fallback_links": "<ul><li><a href=\"/pages/mon-histoire\">Mon histoire</a></li><li><a href=\"/pages/atelier-rendez-vous\">L’atelier sur rendez-vous</a></li><li><a href=\"/pages/recharge-bougies\">Recharge artisanale</a></li><li><a href=\"/blogs/actualites\">Journal</a></li></ul>"
+          }
+        },
+        "link_list_aide": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Aide",
+            "menu": "",
+            "fallback_links": "<ul><li><a href=\"/pages/faq\">Questions fréquentes</a></li><li><a href=\"/policies/shipping-policy\">Livraison</a></li><li><a href=\"/policies/refund-policy\">Retours et remboursements</a></li><li><a href=\"/pages/contact\">Contact</a></li></ul>"
+          }
+        },
+        "link_list_professionnels": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Professionnels",
+            "menu": "",
+            "fallback_links": "<ul><li><a href=\"/pages/diffuseur-professionnel\">Diffuseur professionnel</a></li><li><a href=\"/pages/devenir-revendeur\">Distribuer Clara&amp;Co.</a></li><li><a href=\"/pages/contact\">Projets sur mesure</a></li></ul>"
           }
         }
       },
       "block_order": [
-        "link_list_bmP6DM",
+        "footer_brand",
         "link_list_HfKtLj",
-        "link_list_tNj6jc"
+        "link_list_tNj6jc",
+        "link_list_aide",
+        "link_list_professionnels"
       ],
       "custom_css": [],
       "settings": {
         "color_scheme": "scheme-525457d8-04d0-46d3-ba56-354158802f17",
         "newsletter_enable": true,
-        "newsletter_heading": "Recevoir nos exclusivités",
+        "newsletter_heading": "Nos nouvelles créations en avant-première",
         "enable_follow_on_shop": false,
         "show_social": true,
         "enable_country_selector": true,
@@ -53,8 +72,8 @@
         "payment_enable": true,
         "show_policy": true,
         "margin_top": 0,
-        "padding_top": 32,
-        "padding_bottom": 32
+        "padding_top": 48,
+        "padding_bottom": 24
       }
     }
   },
