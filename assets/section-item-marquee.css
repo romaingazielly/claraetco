@@ -6,11 +6,7 @@
 }
 
 .item-marquee__heading {
-  margin: 0;
-  padding: 2rem 1.5rem 1rem;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  padding: 2rem 0 1rem;
 }
 
 .item-marquee__row {

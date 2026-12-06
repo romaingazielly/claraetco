@@ -12,7 +12,7 @@
   <div class="collection-mosaic color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
     <div class="page-width">
       <div class="collection-mosaic__header">
-        <h2 class="h1">{{ section.settings.title | escape }}</h2>
+        <h2 class="cc-heading">{{ section.settings.title | escape }}</h2>
         <a class="link underlined-link" href="{{ routes.collections_url }}">{{ section.settings.view_all_label | default: 'Tout voir' | escape }}</a>
       </div>
       <ul class="collection-mosaic__grid collection-mosaic__grid--{{ card_count }}" role="list">

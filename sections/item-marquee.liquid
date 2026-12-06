@@ -10,9 +10,11 @@
   style="--margin-top: {{ section.settings.margin_top }}px; --margin-bottom: {{ section.settings.margin_bottom }}px; --speed: {{ section.settings.scroll_speed }}s; --gap: {{ section.settings.image_gap }}px; --row-height: {{ section.settings.row_height }}px; --image-height: {{ image_height }}px; --separator-size: {{ section.settings.separator_size }}px; --gap-mobile: {{ section.settings.image_gap_mobile }}px; --row-height-mobile: {{ section.settings.row_height_mobile }}px; --image-height-mobile: {{ section.settings.image_height_mobile }}px; --separator-size-mobile: {{ section.settings.separator_size_mobile }}px;"
 >
   {%- if section.settings.heading != blank -%}
-    <h2 id="{{ heading_id }}" class="item-marquee__heading {{ section.settings.heading_size }}">
-      {{- section.settings.heading | escape -}}
-    </h2>
+    <div class="page-width">
+      <h2 id="{{ heading_id }}" class="item-marquee__heading cc-heading">
+        {{- section.settings.heading | escape -}}
+      </h2>
+    </div>
   {%- endif -%}
 
   {%- if section.blocks.size > 0 -%}
@@ -85,18 +87,6 @@
       "type": "text",
       "id": "heading",
       "label": "Titre"
-    },
-    {
-      "type": "select",
-      "id": "heading_size",
-      "label": "Taille du titre",
-      "options": [
-        { "value": "h3", "label": "Petit" },
-        { "value": "h2", "label": "Moyen" },
-        { "value": "h1", "label": "Grand" }
-      ],
-      "default": "h2",
-      "visible_if": "{{ section.settings.heading != blank }}"
     },
     {
       "type": "header",

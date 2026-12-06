@@ -1,0 +1,244 @@
+{{ 'section-gift-ideas.css' | asset_url | stylesheet_tag }}
+{%- render 'section-padding', id: section.id, top: section.settings.padding_top, bottom: section.settings.padding_bottom -%}
+
+{%- liquid
+  assign card_width = settings.page_width | minus: 196 | divided_by: 4
+  capture image_sizes
+    echo '(min-width: ' | append: settings.page_width | append: 'px) ' | append: card_width | append: 'px, (min-width: 990px) calc((100vw - 196px) / 4), (min-width: 750px) calc((100vw - 116px) / 2), 60vw'
+  endcapture
+  assign rating_alt = section.settings.rating_image.alt | default: 'Trustpilot'
+-%}
+
+<gift-ideas class="gift-ideas color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width">
+    <div class="gift-ideas__header">
+      <div>
+        {%- if section.settings.heading != blank -%}
+          <h2 class="cc-heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="gift-ideas__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.rating_text != blank -%}
+          <p class="gift-ideas__rating">
+            {%- capture rating -%}
+              {%- if section.settings.rating_image != blank -%}
+                {{
+                  section.settings.rating_image
+                  | image_url: width: 240
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '120, 240',
+                    sizes: '110px',
+                    alt: rating_alt
+                }}
+              {%- endif -%}
+              <span>{{ section.settings.rating_text | escape }}</span>
+            {%- endcapture -%}
+            {%- if section.settings.rating_link != blank -%}
+              <a href="{{ section.settings.rating_link }}" target="_blank" rel="noopener">
+                {{- rating -}}
+                <span class="visually-hidden">{{ 'accessibility.link_messages.new_window' | t }}</span>
+              </a>
+            {%- else -%}
+              {{- rating -}}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a class="cc-link" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">
+          {{- section.settings.link_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="gift-ideas__filters" role="group" aria-label="{{ section.settings.filter_label | escape }}">
+      <button type="button" class="gift-ideas__filter" aria-pressed="true" data-range="all">
+        {{- section.settings.label_all | escape -}}
+      </button>
+      <button type="button" class="gift-ideas__filter" aria-pressed="false" data-range="low">
+        {{- section.settings.label_low | escape -}}
+      </button>
+      <button type="button" class="gift-ideas__filter" aria-pressed="false" data-range="mid">
+        {{- section.settings.label_mid | escape -}}
+      </button>
+      <button type="button" class="gift-ideas__filter" aria-pressed="false" data-range="high">
+        {{- section.settings.label_high | escape -}}
+      </button>
+    </div>
+
+    <div class="gift-ideas__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign product = block.settings.product
+          if product == blank
+            continue
+          endif
+
+          assign price = product.price_min | divided_by: 100
+          if price < section.settings.budget_1
+            assign range = 'low'
+          elsif price <= section.settings.budget_2
+            assign range = 'mid'
+          else
+            assign range = 'high'
+          endif
+
+          assign scent_family = product.metafields.custom.senteur.value.senteur.value
+          assign main_image = block.settings.image | default: product.featured_media
+          if block.settings.image != blank
+            assign hover_image = product.featured_media
+          else
+            assign hover_image = product.media[1]
+          endif
+        -%}
+        <article
+          class="gift-ideas__card"
+          id="GiftIdeasCard-{{ block.id }}"
+          data-range="{{ range }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="gift-ideas__media">
+            <a class="gift-ideas__image-link" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- if main_image != blank -%}
+                {{
+                  main_image
+                  | image_url: width: 1200
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '360, 540, 720, 960, 1200',
+                    sizes: image_sizes,
+                    alt: product.title
+                }}
+                {%- if hover_image != blank and hover_image.media_type == 'image' -%}
+                  {{
+                    hover_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '360, 540, 720, 960, 1200',
+                      sizes: image_sizes,
+                      alt: ''
+                  }}
+                {%- endif -%}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </a>
+            {%- if block.settings.badge != blank -%}
+              <span class="gift-ideas__badge">{{ block.settings.badge | escape }}</span>
+            {%- endif -%}
+          </div>
+          <a class="gift-ideas__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+          {%- if scent_family != blank -%}
+            <p class="gift-ideas__family">{{ scent_family | escape }}</p>
+          {%- elsif block.settings.phrase != blank -%}
+            <p class="gift-ideas__family">{{ block.settings.phrase | escape }}</p>
+          {%- endif -%}
+          <div class="gift-ideas__price">
+            {%- if product.price_varies and section.settings.price_prefix != blank -%}
+              {{ section.settings.price_prefix | escape }}
+            {% endif -%}
+            {{- product.price_min | money -}}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    <p class="gift-ideas__empty" hidden>{{ section.settings.empty_text | escape }}</p>
+  </div>
+</gift-ideas>
+
+<script src="{{ 'gift-ideas.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Idées cadeaux",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Palette de couleurs",
+      "default": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb"
+    },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Idées cadeaux" },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Coulées à la main, en petites séries." },
+    { "type": "text", "id": "link_label", "label": "Lien · texte", "default": "Tout voir" },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Lien · adresse",
+      "info": "Sans adresse, le lien mène à tous les produits."
+    },
+    { "type": "header", "content": "Avis" },
+    { "type": "image_picker", "id": "rating_image", "label": "Avis · logo" },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Avis · texte",
+      "info": "Sans texte, la ligne d’avis reste masquée.",
+      "default": "4,7/5 · 41 avis vérifiés"
+    },
+    { "type": "url", "id": "rating_link", "label": "Avis · lien vers la page Trustpilot" },
+    { "type": "header", "content": "Filtres par budget" },
+    {
+      "type": "text",
+      "id": "filter_label",
+      "label": "Libellé du groupe de filtres (accessibilité)",
+      "default": "Filtrer par budget"
+    },
+    { "type": "number", "id": "budget_1", "label": "Seuil 1 (CHF)", "default": 50 },
+    { "type": "number", "id": "budget_2", "label": "Seuil 2 (CHF)", "default": 100 },
+    { "type": "text", "id": "label_all", "label": "Filtre · tous", "default": "Tous" },
+    { "type": "text", "id": "label_low", "label": "Filtre · sous le seuil 1", "default": "Moins de CHF 50" },
+    { "type": "text", "id": "label_mid", "label": "Filtre · entre les seuils", "default": "CHF 50 – 100" },
+    { "type": "text", "id": "label_high", "label": "Filtre · au-dessus du seuil 2", "default": "Plus de CHF 100" },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Texte si aucun produit",
+      "default": "Aucune création dans ce budget pour le moment."
+    },
+    { "type": "header", "content": "Prix" },
+    { "type": "text", "id": "price_prefix", "label": "Préfixe de prix (plusieurs formats)", "default": "Dès" },
+    { "type": "header", "content": "Marges" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Marge haute", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Marge basse", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Produit",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Produit" },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Facultatif. Sans photo, la carte utilise la photo principale du produit."
+        },
+        {
+          "type": "text",
+          "id": "phrase",
+          "label": "Phrase olfactive",
+          "info": "Affichée seulement si le produit n’a pas de famille olfactive.",
+          "default": "Une phrase qui fait sentir le parfum."
+        },
+        { "type": "text", "id": "badge", "label": "Étiquette (facultatif)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Idées cadeaux",
+      "blocks": [{ "type": "product" }, { "type": "product" }, { "type": "product" }, { "type": "product" }]
+    }
+  ]
+}
+{% endschema %}

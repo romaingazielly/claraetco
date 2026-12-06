@@ -295,7 +295,6 @@
       "settings": {
         "color_scheme": "scheme-c2494d89-54b6-44f9-8418-bae4d39c3e08",
         "heading": "",
-        "heading_size": "h2",
         "direction": "left",
         "scroll_speed": 55,
         "pause_on_hover": false,
@@ -313,9 +312,111 @@
         "margin_bottom": 0
       }
     },
+    "gift_ideas": {
+      "type": "gift-ideas",
+      "blocks": {
+        "g1": {
+          "type": "product",
+          "settings": {
+            "product": "nocturne-dhiver-coffret",
+            "phrase": "Trois flammes de saison : épices, sève de sapin et rondeur sensuelle.",
+            "badge": "Édition limitée"
+          }
+        },
+        "g4": {
+          "type": "product",
+          "settings": {
+            "product": "les-gourmandes",
+            "phrase": "Sucre d'orge, pop-corn, cookie chocolat… huit créations à croquer.",
+            "badge": ""
+          }
+        },
+        "g5": {
+          "type": "product",
+          "settings": {
+            "product": "capilla-30-ptit-boudouch",
+            "phrase": "",
+            "badge": "",
+            "image": "shopify://shop_images/capilla_p_tit_boudouch_solo.png"
+          }
+        },
+        "g6": {
+          "type": "product",
+          "settings": {
+            "product": "les-heures-fauves",
+            "phrase": "Noisette ronde et citrouille délicatement épicée.",
+            "badge": ""
+          }
+        },
+        "g7": {
+          "type": "product",
+          "settings": {
+            "product": "coffret-duel",
+            "phrase": "Deux bougies MUSE, un bracelet en or caché dans la cire.",
+            "badge": "",
+            "image": "shopify://shop_images/coffret_duel_ouvert.png"
+          }
+        },
+        "g8": {
+          "type": "product",
+          "settings": {
+            "product": "carte-cadeau",
+            "phrase": "Pour laisser choisir la flamme qui leur ressemble.",
+            "badge": ""
+          }
+        },
+        "g9": {
+          "type": "product",
+          "settings": {
+            "product": "90-eclatdeminuit",
+            "phrase": "",
+            "badge": ""
+          }
+        },
+        "g10": {
+          "type": "product",
+          "settings": {
+            "product": "bougies-bijoux-valais",
+            "phrase": "Un bracelet en argent ou vermeil caché dans la cire.",
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g4",
+        "g9",
+        "g10",
+        "g6",
+        "g5",
+        "g7",
+        "g8"
+      ],
+      "settings": {
+        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
+        "heading": "Idées cadeaux",
+        "text": "Coulées à la main, en petites séries.",
+        "filter_label": "Filtrer par budget",
+        "budget_1": 50,
+        "budget_2": 100,
+        "label_all": "Toutes",
+        "label_low": "Moins de CHF 50",
+        "label_mid": "CHF 50 – 100",
+        "label_high": "Plus de CHF 100",
+        "empty_text": "Aucune création dans ce budget pour le moment.",
+        "price_prefix": "Dès",
+        "link_label": "Tout voir",
+        "link_url": "shopify://collections/noel",
+        "rating_image": "",
+        "rating_text": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
     "featured_collection_carousel_bth8cL": {
       "type": "featured-collection-carousel",
       "name": "Collection Carousel",
+      "disabled": true,
       "settings": {
         "collection": "best-sellers",
         "products_to_show": 8,
@@ -997,7 +1098,6 @@
       "settings": {
         "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "heading": "Ils nous font confiance",
-        "heading_size": "h1",
         "direction": "left",
         "scroll_speed": 30,
         "pause_on_hover": true,
@@ -1007,9 +1107,9 @@
         "image_height": 80,
         "image_gap": 60,
         "separator_size": 8,
-        "row_height_mobile": 100,
-        "image_height_mobile": 100,
-        "image_gap_mobile": 30,
+        "row_height_mobile": 80,
+        "image_height_mobile": 50,
+        "image_gap_mobile": 20,
         "separator_size_mobile": 5,
         "margin_top": 0,
         "margin_bottom": 20
@@ -1106,7 +1206,6 @@
       "settings": {
         "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "heading": "",
-        "heading_size": "h2",
         "direction": "right",
         "scroll_speed": 30,
         "pause_on_hover": true,
@@ -1116,9 +1215,9 @@
         "image_height": 80,
         "image_gap": 60,
         "separator_size": 8,
-        "row_height_mobile": 100,
-        "image_height_mobile": 100,
-        "image_gap_mobile": 30,
+        "row_height_mobile": 80,
+        "image_height_mobile": 50,
+        "image_gap_mobile": 20,
         "separator_size_mobile": 5,
         "margin_top": 0,
         "margin_bottom": 20
@@ -1130,6 +1229,7 @@
     "image_banner_xRRLYX",
     "media_carousel_npJ3RX",
     "item_marquee_di4gYf",
+    "gift_ideas",
     "featured_collection_carousel_bth8cL",
     "highlighted_products",
     "collection_mosaic",

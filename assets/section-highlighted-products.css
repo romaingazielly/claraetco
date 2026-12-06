@@ -50,6 +50,11 @@
   text-wrap: balance;
 }
 
+.highlighted-products__title {
+  font-size: clamp(2.2rem, 2.2vw, 3rem);
+  line-height: 1.2;
+}
+
 .highlighted-products__subheading {
   margin: 0.8rem 0 0;
   font-size: 1.5rem;
@@ -258,8 +263,7 @@
     align-items: flex-start;
   }
 
-  .highlighted-products__heading,
-  .highlighted-products__title {
+  .highlighted-products__heading {
     font-size: 2.6rem;
   }
 
