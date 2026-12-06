@@ -1,15 +1,9 @@
-/* ==========================================================================
-   Carousel média — même format que la bannière média (section-image-banner.css)
-   Les slides réutilisent les classes .banner / .banner__media / .banner__box
-   ========================================================================== */
-
+/* Les slides réutilisent les classes .banner de section-image-banner.css. */
 .media-carousel {
   display: block;
   position: relative;
   isolation: isolate;
 }
-
-/* --- Piste de défilement --------------------------------------------------- */
 
 .media-carousel__track {
   display: flex;
@@ -40,7 +34,6 @@
    couche de composition propre, et la vidéo se peint alors par tuiles pendant
    le défilement de la page. */
 
-/* Une seule slide : pas de défilement possible */
 .media-carousel__track:has(> .media-carousel__slide:only-child) {
   overflow-x: hidden;
 }
@@ -51,7 +44,13 @@
   padding: 0;
 }
 
-/* --- Vidéos ---------------------------------------------------------------- */
+/* La taille vient du réglage « Taille du titre », porté par le conteneur. */
+.media-carousel__title {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
 
 /* Image d'aperçu, sous la vidéo. Elle est seule visible tant que la vidéo n'a
    pas décodé sa première frame : une <video> sans attribut `poster` et sans
@@ -80,8 +79,6 @@
   visibility: hidden;
 }
 
-/* --- Superposition sous le header ------------------------------------------ */
-
 .media-carousel--overlap-header {
   margin-top: calc(var(--header-height, 0px) * -1);
 }
@@ -108,8 +105,6 @@
   }
 }
 
-/* --- Contenu sur desktop -------------------------------------------------- */
-
 /* Option de section : le contenu de chaque slide est posé dans un panneau
    semi-opaque et flouté, aux couleurs de la palette de la slide, comme le mode
    « Sur le média » du mobile. Il remplace le conteneur opaque réglé par slide. */
@@ -120,7 +115,6 @@
     width: auto;
     min-width: 45rem;
     max-width: 71rem;
-    /* Dawn : 4rem 3.5rem. */
     padding: 3rem 2.5rem;
     border-radius: var(--text-boxes-radius);
     background: rgba(var(--color-background), var(--media-carousel-desktop-panel-opacity, 0.85));
@@ -142,8 +136,6 @@
   }
 }
 
-/* --- Contenu sur mobile ---------------------------------------------------- */
-
 /* Sur mobile, le texte n'est jamais posé à nu sur le média : le recadrage fait
    passer derrière lui des plans de teintes très différentes, et aucune couleur
    de texte ne reste lisible sur tous. Deux dispositions, au choix de la section :
@@ -155,8 +147,6 @@
   .media-carousel .banner__text {
     color: rgb(var(--color-foreground));
   }
-
-  /* -- Contenu sous le média -- */
 
   /* En colonne, le contenu occupe toute la hauteur restante : les slides
      partagent la hauteur de la plus haute, et le fond de la palette doit
@@ -184,7 +174,6 @@
   .media-carousel--mobile-below .banner__box {
     height: auto;
     margin-top: 0;
-    /* Dawn : 4rem 3.5rem. */
     padding: 3.5rem 3rem;
   }
 
@@ -195,9 +184,7 @@
     transform: translate(-50%, -100%);
   }
 
-  /* -- Contenu sur le média, dans un panneau -- */
-
-  .media-carousel--mobile-panel {
+    .media-carousel--mobile-panel {
     --media-carousel-panel-top: 1.5rem;
     --media-carousel-panel-bottom: 1.5rem;
   }
@@ -237,8 +224,6 @@
     backdrop-filter: none;
   }
 }
-
-/* --- Navigation par points ------------------------------------------------- */
 
 .media-carousel__dots {
   display: flex;
@@ -289,8 +274,6 @@
   border-radius: 50%;
   background: var(--media-carousel-dot-idle);
   overflow: hidden;
-  /* Le site de référence utilise 0.38s ; ramené à 0.22s pour une bascule plus
-     franche. Remonter cette valeur pour un morphing plus doux. */
   transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.22s cubic-bezier(0.4, 0, 0.2, 1),
     background 0.15s ease;
 }

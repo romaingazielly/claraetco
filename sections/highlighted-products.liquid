@@ -1,4 +1,5 @@
 {{ 'section-highlighted-products.css' | asset_url | stylesheet_tag }}
+{%- render 'section-padding', id: section.id, top: section.settings.padding_top, bottom: section.settings.padding_bottom -%}
 
 {%- liquid
   assign first_bg = section.blocks.first.settings.background | default: '#3d1418'
@@ -9,7 +10,7 @@
 -%}
 
 <highlighted-products
-  class="highlighted-products"
+  class="highlighted-products section-{{ section.id }}-padding"
   data-contrast="{% if first_brightness > 140 %}dark{% else %}light{% endif %}"
   style="--hp-bg: {{ first_bg }};"
 >
@@ -104,9 +105,6 @@
           </div>
 
           <div class="highlighted-products__body">
-            {%- if block.settings.tab_label != blank -%}
-              <p class="highlighted-products__eyebrow">{{ block.settings.tab_label | escape }}</p>
-            {%- endif -%}
             <h3 class="highlighted-products__title">
               {{- product.title | default: block.settings.tab_label | escape -}}
             </h3>
@@ -164,7 +162,10 @@
       "id": "price_prefix",
       "label": "Préfixe de prix (plusieurs formats)",
       "default": "Dès"
-    }
+    },
+    { "type": "header", "content": "Marges" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Marge haute", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Marge basse", "default": 64 }
   ],
   "blocks": [
     {

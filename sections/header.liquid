@@ -147,9 +147,20 @@
       endif
     -%}
 
+    {%- liquid
+      # Accueil : le H1 est le titre SEO (masqué visuellement) s'il est renseigné, sinon le logo.
+      assign logo_is_heading = false
+      if request.page_type == 'index' and section.settings.seo_heading == blank
+        assign logo_is_heading = true
+      endif
+    -%}
+    {%- if request.page_type == 'index' and section.settings.seo_heading != blank -%}
+      <h1 class="visually-hidden">{{ section.settings.seo_heading | escape }}</h1>
+    {%- endif -%}
+
     {%- if section.settings.logo_position != 'middle-center' -%}
-      {%- if request.page_type == 'index' -%}
-        <h1 class="header__heading">
+      {%- if logo_is_heading -%}
+        <h1 class=\"header__heading\">
       {%- endif -%}
       <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
         {%- if settings.logo != blank -%}
@@ -175,7 +186,7 @@
           <span class="h2">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-      {%- if request.page_type == 'index' -%}
+      {%- if logo_is_heading -%}
         </h1>
       {%- endif -%}
     {%- endif -%}
@@ -191,8 +202,8 @@
     %}
 
     {%- if section.settings.logo_position == 'middle-center' -%}
-      {%- if request.page_type == 'index' -%}
-        <h1 class="header__heading">
+      {%- if logo_is_heading -%}
+        <h1 class=\"header__heading\">
       {%- endif -%}
       <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
         {%- if settings.logo != blank -%}
@@ -218,7 +229,7 @@
           <span class="h2">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-      {%- if request.page_type == 'index' -%}
+      {%- if logo_is_heading -%}
         </h1>
       {%- endif -%}
     {%- endif -%}
@@ -546,26 +557,26 @@
   })();
 {% endjavascript %}
 
+{%- liquid
+  assign shop_name = shop.name | replace: '&amp;', '&'
+  assign social_links = settings.social_twitter_link | append: ',' | append: settings.social_facebook_link | append: ',' | append: settings.social_pinterest_link | append: ',' | append: settings.social_instagram_link | append: ',' | append: settings.social_tiktok_link | append: ',' | append: settings.social_tumblr_link | append: ',' | append: settings.social_snapchat_link | append: ',' | append: settings.social_youtube_link | append: ',' | append: settings.social_vimeo_link | append: ',' | append: settings.social_linkedin_link | split: ','
+  assign social_urls = ''
+  for social_link in social_links
+    if social_link != blank
+      assign social_urls = social_urls | append: social_link | append: ','
+    endif
+  endfor
+  assign social_urls = social_urls | split: ','
+-%}
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
-    "name": {{ shop.name | json }},
+    "name": {{ shop_name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }},
-      {{ settings.social_linkedin_link | json }}
-    ],
+    "sameAs": {{ social_urls | json }},
     "url": {{ request.origin | append: page.url | json }}
   }
 </script>
@@ -574,9 +585,9 @@
   {% assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' %}
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": {{ shop.name | json }},
+      "name": {{ shop_name | json }},
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},
@@ -695,6 +706,12 @@
       "id": "transparent_background",
       "default": false,
       "label": "Fond transparent"
+    },
+    {
+      "type": "text",
+      "id": "seo_heading",
+      "label": "Titre H1 de la page d'accueil (SEO)",
+      "info": "Lu par les moteurs de recherche et les lecteurs d'écran, non affiché. Vide : le logo sert de H1."
     },
     {
       "type": "header",

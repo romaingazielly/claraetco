@@ -8,7 +8,8 @@
 -%}
 
 {%- if card_count > 0 -%}
-  <div class="collection-mosaic color-{{ section.settings.color_scheme }} gradient">
+  {%- render 'section-padding', id: section.id, top: section.settings.padding_top, bottom: section.settings.padding_bottom -%}
+  <div class="collection-mosaic color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
     <div class="page-width">
       <div class="collection-mosaic__header">
         <h2 class="h1">{{ section.settings.title | escape }}</h2>
@@ -62,9 +63,6 @@
 
 {% stylesheet %}
   .collection-mosaic-section:not(:has(.collection-mosaic)) { display: none; }
-  .collection-mosaic {
-    padding-block: clamp(3.2rem, 5vw, 7.2rem);
-  }
   .collection-mosaic__header {
     display: flex;
     align-items: center;
@@ -149,7 +147,10 @@
       "type": "paragraph",
       "content": "Ajoutez un bloc par collection (jusqu’à 4). Sans collection sélectionnée, la section reste masquée."
     },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Palette de couleurs", "default": "scheme-1" }
+    { "type": "color_scheme", "id": "color_scheme", "label": "Palette de couleurs", "default": "scheme-1" },
+    { "type": "header", "content": "Marges" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Marge haute", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Marge basse", "default": 48 }
   ],
   "blocks": [
     {

@@ -403,7 +403,9 @@
         "heading": "Quelle nuit d'hiver vous ressemble ?",
         "subheading": "Choisissez un moment, on vous raconte sa bougie.",
         "button_label": "Découvrir la bougie",
-        "price_prefix": "Dès"
+        "price_prefix": "Dès",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "collection_mosaic": {
@@ -447,7 +449,9 @@
       "settings": {
         "title": "Nos collections",
         "view_all_label": "Tout voir",
-        "color_scheme": ""
+        "color_scheme": "",
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "editorial": {
@@ -465,7 +469,9 @@
         "button_label": "Découvrir la Signature",
         "button_link": "shopify://collections/signature",
         "link_label": "Recharge artisanale →",
-        "link_url": "shopify://pages/recharge-bougies"
+        "link_url": "shopify://pages/recharge-bougies",
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "featured_collection": {
@@ -629,7 +635,10 @@
         "heading": "Voici Clara",
         "text": "<p>Entrepreneuse passionnée par la création de produits sensoriels, Clara crée des émotions olfactives depuis 2017. Son parcours atypique lui confère une créativité et une expertise hors du commun.</p>",
         "link_label": "Mon histoire →",
-        "link_url": "shopify://pages/mon-histoire"
+        "link_url": "shopify://pages/mon-histoire",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "image_alt": "Clara Vincent, maître cirière de Clara&Co."
       }
     },
     "professionals": {
@@ -738,8 +747,8 @@
         "link_label": "Diffuseur professionnel",
         "link_url": "shopify://pages/diffuseur-professionnel",
         "logos_label": "Ils nous font confiance",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "image_with_text_hnUJ8e": {

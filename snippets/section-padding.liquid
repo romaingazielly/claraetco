@@ -1,0 +1,18 @@
+{%- comment -%}
+  Marges haute et basse réglables d'une section (75 % sur mobile).
+  Usage : {% render 'section-padding', id: section.id, top: section.settings.padding_top, bottom: section.settings.padding_bottom %}
+  puis la classe `section-{{ section.id }}-padding` sur le conteneur.
+{%- endcomment -%}
+{%- style -%}
+  .section-{{ id }}-padding {
+    padding-top: {{ top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ id }}-padding {
+      padding-top: {{ top }}px;
+      padding-bottom: {{ bottom }}px;
+    }
+  }
+{%- endstyle -%}

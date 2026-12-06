@@ -1,5 +1,4 @@
 .highlighted-products {
-  --hp-gap: clamp(5.6rem, 6.5vw, 8.8rem);
   --hp-head: clamp(2.8rem, 3vw, 4rem);
   --hp-duration: 0.7s;
   --hp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -8,7 +7,6 @@
   display: block;
   background-color: var(--hp-bg);
   color: var(--hp-fg);
-  padding-block: var(--hp-gap);
   overflow: hidden;
   transition: background-color var(--hp-duration) var(--hp-ease), color var(--hp-duration) var(--hp-ease);
 }
@@ -20,14 +18,12 @@
 .highlighted-products__heading,
 .highlighted-products__title,
 .highlighted-products__subheading,
-.highlighted-products__eyebrow,
 .highlighted-products__text,
 .highlighted-products__price {
   transition: color var(--hp-duration) var(--hp-ease);
 }
 
 .highlighted-products__subheading,
-.highlighted-products__eyebrow,
 .highlighted-products__text {
   color: color-mix(in srgb, var(--hp-fg) 86%, transparent);
 }
@@ -160,14 +156,6 @@
   gap: 2rem;
 }
 
-.highlighted-products__eyebrow {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: none;
-}
-
 .highlighted-products__text {
   font-size: 1.6rem;
   line-height: 1.85;
@@ -262,7 +250,6 @@
 
 @media screen and (max-width: 749px) {
   .highlighted-products {
-    --hp-gap: 4rem;
     --hp-head: 2rem;
   }
 
@@ -308,10 +295,6 @@
 
   .highlighted-products__body {
     gap: 1.4rem;
-  }
-
-  .highlighted-products__eyebrow {
-    display: none;
   }
 
   .highlighted-products__text {

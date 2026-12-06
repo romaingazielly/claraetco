@@ -39,6 +39,11 @@
                   {%- liquid
                     assign image_width = image_height | times: block.settings.image.aspect_ratio | round
                     assign image_sizes = image_width | append: 'px'
+                    # Les copies servant à la boucle ne répètent pas le texte alternatif.
+                    assign image_alt = ''
+                    if i == 1
+                      assign image_alt = block.settings.item_name
+                    endif
                   -%}
                   {{
                     block.settings.image
@@ -49,7 +54,7 @@
                       sizes: image_sizes,
                       width: image_width,
                       height: image_height,
-                      alt: block.settings.item_name,
+                      alt: image_alt,
                       loading: 'lazy'
                   }}
                 {%- else -%}

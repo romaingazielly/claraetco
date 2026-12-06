@@ -219,8 +219,9 @@
           {%- if has_content -%}
           <div class="banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient">
             {%- if block.settings.heading != blank -%}
+              {%- comment -%} Un titre saisi en paragraphe devient un vrai titre de section. {%- endcomment -%}
               <div class="banner__heading rte {{ block.settings.heading_size }}">
-                {{ block.settings.heading }}
+                {{ block.settings.heading | replace: '<p>', '<h2 class="media-carousel__title">' | replace: '</p>', '</h2>' }}
               </div>
             {%- endif -%}
 
