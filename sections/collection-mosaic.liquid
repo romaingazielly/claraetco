@@ -23,19 +23,24 @@
               {%- assign card_image = block.settings.image | default: item.featured_image -%}
               {%- if card_image != blank -%}
                 {%- liquid
-                  assign sizes = '(min-width: 750px) 50vw, 100vw'
-                  if card_count == 4
+                  # Share of the row the card takes on desktop, capped at the page width.
+                  assign card_share = 50
+                  if card_count == 1
+                    assign card_share = 100
+                  elsif card_count == 4
                     case forloop.index
                       when 1
-                        assign sizes = '(min-width: 750px) 38vw, 100vw'
+                        assign card_share = 38
                       when 2, 3
-                        assign sizes = '(min-width: 750px) 30vw, 100vw'
+                        assign card_share = 30
                       when 4
-                        assign sizes = '(min-width: 750px) 62vw, 100vw'
+                        assign card_share = 62
                     endcase
-                  elsif card_count == 1
-                    assign sizes = '100vw'
                   endif
+                  assign card_max_width = settings.page_width | times: card_share | divided_by: 100
+                  capture sizes
+                    echo '(min-width: ' | append: settings.page_width | append: 'px) ' | append: card_max_width | append: 'px, (min-width: 750px) ' | append: card_share | append: 'vw, 100vw'
+                  endcapture
                 -%}
                 {{ card_image | image_url: width: 1800 | image_tag: widths: '360, 540, 750, 960, 1200, 1500, 1800', sizes: sizes, loading: 'lazy', alt: '' }}
               {%- endif -%}
@@ -110,6 +115,11 @@
   }
   .collection-mosaic__caption p { margin: 0.6rem 0 0; line-height: 1.4; }
   .collection-mosaic__card:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+  @media screen and (max-width: 749px) {
+    .collection-mosaic__header { flex-wrap: wrap; gap: 1rem 2rem; }
+    .collection-mosaic__header h2 { flex-shrink: 0; white-space: nowrap; }
+    .collection-mosaic__header a { margin-inline-start: auto; }
+  }
   @media screen and (min-width: 750px) {
     .collection-mosaic__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .collection-mosaic__grid--1 { grid-template-columns: 1fr; }

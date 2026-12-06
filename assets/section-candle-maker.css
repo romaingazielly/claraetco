@@ -1,0 +1,162 @@
+.candle-maker {
+  display: grid;
+  align-items: center;
+  gap: 2.4rem;
+  padding-block: 4rem;
+}
+
+.candle-maker__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(var(--color-foreground), 0.07);
+  isolation: isolate;
+}
+
+.candle-maker__media > img,
+.candle-maker__media > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.candle-maker__media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(12 9 7 / 22%), transparent);
+}
+
+.candle-maker__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.candle-maker__eyebrow {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(var(--color-foreground), 0.62);
+}
+
+.candle-maker__heading {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.candle-maker__text {
+  max-width: 50rem;
+  font-size: 1.5rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: rgba(var(--color-foreground), 0.82);
+}
+
+.candle-maker__text p {
+  margin: 0 0 1.2rem;
+}
+
+.candle-maker__text p:last-child {
+  margin-bottom: 0;
+}
+
+.candle-maker__values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.12);
+}
+
+.candle-maker__values h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-body-family);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.candle-maker__values p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.candle-maker__link {
+  position: relative;
+  align-self: flex-start;
+  padding-block: 1.4rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.candle-maker__link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 1rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.candle-maker__link:is(:hover, :focus-visible)::after {
+  transform: scaleX(0.4);
+}
+
+@media screen and (min-width: 750px) {
+  .candle-maker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(4.8rem, 7vw, 11.2rem);
+    padding-block: clamp(5.6rem, 6.5vw, 8.8rem);
+  }
+
+  .candle-maker__media {
+    order: 2;
+    aspect-ratio: 4 / 5;
+  }
+
+  .candle-maker__content {
+    gap: 2.4rem;
+  }
+
+  .candle-maker__heading {
+    font-size: clamp(2.8rem, 3vw, 4.4rem);
+  }
+
+  .candle-maker__text {
+    font-size: 1.6rem;
+    line-height: 1.8;
+  }
+
+  .candle-maker__values {
+    gap: 2.4rem 4rem;
+    padding-top: 2.4rem;
+  }
+
+  .candle-maker__values p {
+    font-size: 1.4rem;
+    line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candle-maker__link::after {
+    transition: none;
+  }
+}

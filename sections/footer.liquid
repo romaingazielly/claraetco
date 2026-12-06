@@ -1,9 +1,13 @@
 {% comment %}theme-check-disable UndefinedObject{% endcomment %}
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
-{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.newsletter_enable -%}
+  {{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+{%- if section.settings.payment_enable -%}
+  {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
 {%- style -%}
   .footer {

@@ -1,0 +1,67 @@
+{{ 'section-candle-maker.css' | asset_url | stylesheet_tag }}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="candle-maker page-width">
+    <div class="candle-maker__media{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+      {%- if section.settings.image != blank -%}
+        {%- assign image_alt = section.settings.image.alt | default: section.settings.heading -%}
+        {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '500, 750, 1000, 1400, 2000', sizes: '(min-width: 1400px) 600px, (min-width: 750px) 45vw, 100vw', alt: image_alt }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="candle-maker__content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="candle-maker__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="candle-maker__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="candle-maker__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="candle-maker__values">
+          {%- for block in section.blocks -%}
+            <div {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+        <a class="candle-maker__link" href="{{ section.settings.link_url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Maître cirière",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Palette de couleurs", "default": "scheme-1" },
+    { "type": "image_picker", "id": "image", "label": "Portrait" },
+    { "type": "text", "id": "eyebrow", "label": "Petit titre", "default": "Maître cirière" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Voici Clara" },
+    { "type": "richtext", "id": "text", "label": "Présentation" },
+    { "type": "text", "id": "link_label", "label": "Texte du lien", "default": "Mon histoire →" },
+    { "type": "url", "id": "link_url", "label": "Lien" }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Valeur",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Authenticité" },
+        { "type": "text", "id": "text", "label": "Texte", "default": "Un savoir-faire artisanal." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Maître cirière" }]
+}
+{% endschema %}
