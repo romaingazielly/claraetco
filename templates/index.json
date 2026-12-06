@@ -313,6 +313,10 @@
         "image_gap": 70
       }
     },
+    "collection_mosaic": {
+      "type": "collection-mosaic",
+      "settings": {}
+    },
     "featured_collection_carousel_bth8cL": {
       "type": "featured-collection-carousel",
       "name": "Collection Carousel",
@@ -832,6 +836,7 @@
     "image_banner_xRRLYX",
     "media_carousel_npJ3RX",
     "item_marquee_di4gYf",
+    "collection_mosaic",
     "featured_collection_carousel_bth8cL",
     "featured_collection",
     "slideshow_fEHJr7",
