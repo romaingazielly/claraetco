@@ -397,6 +397,21 @@
     justify-content: center;
   }
 
+  /* Sélecteurs pays et langue : alignés sur les bords du champ e-mail
+     (même largeur max, centrée), un à chaque extrémité. */
+  .footer__localization {
+    justify-content: space-between;
+    gap: 1.2rem;
+    max-width: 36rem;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .footer__localization .localization-form:only-child,
+  .footer__localization .localization-form:only-child .localization-form__select {
+    margin-inline: 0;
+  }
+
   .footer__content-bottom.scroll-trigger.animate--slide-in {
     animation: none;
     opacity: 1;

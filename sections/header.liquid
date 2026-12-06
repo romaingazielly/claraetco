@@ -386,12 +386,21 @@
       const productMedia = isMobile
         ? document.querySelector('.product--overlap-header .product__media-list')
         : null;
-      // Le carousel média expose sa piste plutôt qu'un `.banner__media` : la
-      // première de ses variantes de média peut être celle masquée par le point
-      // de rupture, et son getBoundingClientRect() renverrait alors des zéros.
+      // Carousel média : sur mobile, quand le texte passe sous le média, le header
+      // redevient opaque dès qu'il atteint le texte, donc on prend le bas du média
+      // affiché de la 1re slide (la variante masquée par le point de rupture a une
+      // hauteur nulle). Sinon, on prend la piste entière.
+      const carousel = document.querySelector('.media-carousel--overlap-header');
+      const carouselMedia =
+        carousel && isMobile && carousel.classList.contains('media-carousel--mobile-below')
+          ? Array.from(carousel.querySelectorAll('.media-carousel__slide:first-child .banner__media')).find(
+              (media) => media.offsetHeight > 0
+            )
+          : null;
       const bannerMedia =
         document.querySelector('.banner--overlap-header .banner__media') ||
-        document.querySelector('.media-carousel--overlap-header .media-carousel__track');
+        carouselMedia ||
+        carousel?.querySelector('.media-carousel__track');
       if (productMedia) {
         const headerGroup = document.querySelector(
           '#shopify-section-group-header-group, .shopify-section-group-header-group'
