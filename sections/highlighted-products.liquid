@@ -1,0 +1,234 @@
+{{ 'section-highlighted-products.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign first_bg = section.blocks.first.settings.background | default: '#3d1418'
+  if first_bg == 'rgba(0,0,0,0)' or first_bg == blank
+    assign first_bg = '#3d1418'
+  endif
+  assign first_brightness = first_bg | color_brightness
+  if first_brightness > 140
+    assign first_contrast = 'dark'
+  else
+    assign first_contrast = 'light'
+  endif
+-%}
+
+<highlighted-products
+  class="highlighted-products"
+  data-contrast="{{ first_contrast }}"
+  style="--hp-bg: {{ first_bg }};"
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="highlighted-products__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="highlighted-products__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="highlighted-products__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div
+        class="highlighted-products__tabs"
+        role="tablist"
+        aria-label="{{ section.settings.heading | default: 'Produits en avant' | escape }}"
+      >
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign block_bg = block.settings.background | default: '#3d1418'
+            if block_bg == 'rgba(0,0,0,0)' or block_bg == blank
+              assign block_bg = '#3d1418'
+            endif
+            assign block_brightness = block_bg | color_brightness
+            if block_brightness > 140
+              assign block_contrast = 'dark'
+            else
+              assign block_contrast = 'light'
+            endif
+          -%}
+          <button
+            type="button"
+            role="tab"
+            class="highlighted-products__tab"
+            id="HighlightedProductsTab-{{ block.id }}"
+            aria-controls="HighlightedProductsPanel-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            data-bg="{{ block_bg }}"
+            data-contrast="{{ block_contrast }}"
+            {{ block.shopify_attributes }}
+          >
+            {{- block.settings.tab_label | escape -}}
+          </button>
+        {%- endfor -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign product = block.settings.product
+          assign image = block.settings.image | default: product.featured_image
+          assign image_hover = block.settings.image_hover | default: product.media[1]
+          assign image_alt = product.title | default: block.settings.tab_label
+          if forloop.first
+            assign image_loading = 'eager'
+          else
+            assign image_loading = 'lazy'
+          endif
+        -%}
+        <div
+          class="highlighted-products__panel"
+          role="tabpanel"
+          id="HighlightedProductsPanel-{{ block.id }}"
+          aria-labelledby="HighlightedProductsTab-{{ block.id }}"
+          {% unless forloop.first %}
+            hidden
+          {% endunless %}
+        >
+          <div class="highlighted-products__media">
+            {%- if image != blank -%}
+              {{
+                image
+                | image_url: width: 1600
+                | image_tag:
+                  loading: image_loading,
+                  widths: '500, 750, 1000, 1300, 1600',
+                  sizes: '(min-width: 1200px) 560px, (min-width: 750px) 45vw, 100vw',
+                  alt: image_alt
+              }}
+              {%- if image_hover != blank -%}
+                {{
+                  image_hover
+                  | image_url: width: 1600
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '500, 750, 1000, 1300, 1600',
+                    sizes: '(min-width: 1200px) 560px, (min-width: 750px) 45vw, 100vw',
+                    alt: '',
+                    class: 'highlighted-products__media-hover'
+                }}
+              {%- endif -%}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+
+          <div class="highlighted-products__body">
+            {%- if block.settings.tab_label != blank -%}
+              <p class="highlighted-products__eyebrow">{{ block.settings.tab_label | escape }}</p>
+            {%- endif -%}
+            <h3 class="highlighted-products__title">
+              {{- product.title | default: block.settings.tab_label | escape -}}
+            </h3>
+            {%- if block.settings.text != blank -%}
+              <div class="highlighted-products__text">{{ block.settings.text }}</div>
+            {%- endif -%}
+            {%- if product != blank -%}
+              <div class="highlighted-products__price">
+                {%- if product.price_varies and section.settings.price_prefix != blank -%}
+                  {{ section.settings.price_prefix | escape }}
+                {% endif -%}
+                {{- product.price_min | money -}}
+              </div>
+              <a class="highlighted-products__button" href="{{ product.url }}">
+                {{- section.settings.button_label | escape -}}
+                <span class="visually-hidden"> : {{ product.title | escape }}</span>
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</highlighted-products>
+
+<script src="{{ 'highlighted-products.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Produits en avant",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Produits en avant"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sous-titre",
+      "default": "Choisissez un moment, on vous raconte sa bougie."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du bouton",
+      "default": "Découvrir la bougie"
+    },
+    {
+      "type": "text",
+      "id": "price_prefix",
+      "label": "Préfixe de prix (plusieurs formats)",
+      "default": "Dès"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Produit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Intitulé de l'onglet",
+          "default": "Un soir de fête"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produit"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texte",
+          "default": "<p>Décrivez l'ambiance et les notes de ce produit.</p>"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Couleur de fond",
+          "default": "#3d1418"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Facultatif. Sans image sélectionnée, utilise la photo principale du produit."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_hover",
+          "label": "Image au survol",
+          "info": "Facultatif. Sans image sélectionnée, utilise la 2e photo du produit."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Produits en avant",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}
