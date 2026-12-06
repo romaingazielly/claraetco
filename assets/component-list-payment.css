@@ -1,16 +1,16 @@
 .list-payment {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: -0.5rem 0;
-  padding-top: 1rem;
-  padding-left: 0;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 0.8rem;
+  overflow-x: auto;
+  margin: 0;
+  padding: 1rem 0 0;
 }
 
 @media screen and (min-width: 750px) {
   .list-payment {
-    justify-content: flex-end;
-    margin: -0.5rem;
+    gap: 1rem;
     padding-top: 0;
   }
 }
@@ -18,5 +18,14 @@
 .list-payment__item {
   align-items: center;
   display: flex;
-  padding: 0.5rem;
+  min-width: 2.8rem;
+}
+
+/* Shopify draws the rounded corners inside each SVG, so they are cropped off
+   and the icon is scaled back up to its original width. */
+.list-payment__item svg {
+  max-width: 100%;
+  height: auto;
+  clip-path: inset(7.1% 4.5%);
+  transform: scale(1.098);
 }

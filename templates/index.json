@@ -323,25 +323,29 @@
         "collection_1": {
           "type": "collection",
           "settings": {
-            "collection": "noel"
+            "collection": "noel",
+            "image": "shopify://shop_images/e_duo-foret-emeraude.webp"
           }
         },
         "collection_2": {
           "type": "collection",
           "settings": {
-            "collection": "capilla"
+            "collection": "capilla",
+            "image": "shopify://shop_images/serengeti_capilla_solo.png"
           }
         },
         "collection_3": {
           "type": "collection",
           "settings": {
-            "collection": "bougies-bijoux"
+            "collection": "bougies-bijoux",
+            "image": "shopify://shop_images/bissesbougiesbijoux.png"
           }
         },
         "collection_4": {
           "type": "collection",
           "settings": {
-            "collection": "editions-limitees"
+            "collection": "editions-limitees",
+            "image": "shopify://shop_images/l_opard_automne.jpg"
           }
         }
       },

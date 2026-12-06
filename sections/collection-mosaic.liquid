@@ -12,7 +12,7 @@
     <div class="page-width">
       <div class="collection-mosaic__header">
         <h2 class="h1">{{ section.settings.title | escape }}</h2>
-        <a class="link underlined-link" href="{{ routes.collections_url }}">{{ 'sections.collection_list.view_all' | t }}</a>
+        <a class="link underlined-link" href="{{ routes.collections_url }}">{{ section.settings.view_all_label | default: 'Tout voir' | escape }}</a>
       </div>
       <ul class="collection-mosaic__grid collection-mosaic__grid--{{ card_count }}" role="list">
         {%- for block in section.blocks -%}
@@ -84,7 +84,6 @@
     min-height: 22rem;
     aspect-ratio: 1.6;
     overflow: hidden;
-    border-radius: 1.4rem;
     background: #463d32;
     color: white;
     text-decoration: none;
@@ -135,6 +134,7 @@
   "enabled_on": { "templates": ["index"] },
   "settings": [
     { "type": "text", "id": "title", "label": "Titre", "default": "Nos collections" },
+    { "type": "text", "id": "view_all_label", "label": "Texte du lien", "default": "Tout voir" },
     {
       "type": "paragraph",
       "content": "Ajoutez un bloc par collection (jusqu’à 4). Sans collection sélectionnée, la section reste masquée."
