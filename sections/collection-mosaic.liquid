@@ -1,9 +1,10 @@
 {%- liquid
-  assign mosaic_collections = section.settings.collection_list
-  if mosaic_collections == blank
-    assign mosaic_collections = collections
-  endif
-  assign card_count = mosaic_collections.size | at_most: 4
+  assign card_count = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign card_count = card_count | plus: 1
+    endif
+  endfor
 -%}
 
 {%- if card_count > 0 -%}
@@ -14,10 +15,13 @@
         <a class="link underlined-link" href="{{ routes.collections_url }}">{{ 'sections.collection_list.view_all' | t }}</a>
       </div>
       <ul class="collection-mosaic__grid collection-mosaic__grid--{{ card_count }}" role="list">
-        {%- for item in mosaic_collections limit: 4 -%}
-          <li>
+        {%- for block in section.blocks -%}
+          {%- assign item = block.settings.collection -%}
+          {%- if item == blank -%}{%- continue -%}{%- endif -%}
+          <li {{ block.shopify_attributes }}>
             <a class="collection-mosaic__card" href="{{ item.url }}">
-              {%- if item.featured_image -%}
+              {%- assign card_image = block.settings.image | default: item.featured_image -%}
+              {%- if card_image != blank -%}
                 {%- liquid
                   assign sizes = '(min-width: 750px) 50vw, 100vw'
                   if card_count == 4
@@ -33,12 +37,13 @@
                     assign sizes = '100vw'
                   endif
                 -%}
-                {{ item.featured_image | image_url: width: 1800 | image_tag: widths: '360, 540, 750, 960, 1200, 1500, 1800', sizes: sizes, loading: 'lazy', alt: '' }}
+                {{ card_image | image_url: width: 1800 | image_tag: widths: '360, 540, 750, 960, 1200, 1500, 1800', sizes: sizes, loading: 'lazy', alt: '' }}
               {%- endif -%}
               <div class="collection-mosaic__caption">
                 <h3>{{ item.title | escape }}</h3>
-                {%- if item.description != blank -%}
-                  <p>{{ item.description | strip_html | strip | truncatewords: 16 | escape }}</p>
+                {%- assign short_description = item.metafields.custom.short_description.value | strip -%}
+                {%- if short_description != blank -%}
+                  <p>{{ short_description | escape }}</p>
                 {%- endif -%}
               </div>
             </a>
@@ -47,11 +52,11 @@
       </ul>
     </div>
   </div>
-{%- elsif request.design_mode -%}
-  <p class="page-width">Sélectionnez les collections à présenter dans la mosaïque.</p>
+
 {%- endif -%}
 
 {% stylesheet %}
+  .collection-mosaic-section:not(:has(.collection-mosaic)) { display: none; }
   .collection-mosaic {
     padding-block: clamp(3.2rem, 5vw, 7.2rem);
   }
@@ -125,18 +130,31 @@
 {
   "name": "Mosaïque de collections",
   "tag": "section",
-  "class": "section",
+  "class": "section collection-mosaic-section",
+  "max_blocks": 4,
   "enabled_on": { "templates": ["index"] },
   "settings": [
     { "type": "text", "id": "title", "label": "Titre", "default": "Nos collections" },
     {
-      "type": "collection_list",
-      "id": "collection_list",
-      "label": "Collections",
-      "limit": 4,
-      "info": "La première collection occupe la grande tuile à gauche. Sans sélection, les premières collections du catalogue sont affichées."
+      "type": "paragraph",
+      "content": "Ajoutez un bloc par collection (jusqu’à 4). Sans collection sélectionnée, la section reste masquée."
     },
     { "type": "color_scheme", "id": "color_scheme", "label": "Palette de couleurs", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection à afficher" },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image de la carte",
+          "info": "Facultatif. Sans image sélectionnée, la carte utilise l’image de la collection."
+        }
+      ]
+    }
   ],
   "presets": [{ "name": "Mosaïque de collections" }]
 }

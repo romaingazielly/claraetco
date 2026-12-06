@@ -315,7 +315,42 @@
     },
     "collection_mosaic": {
       "type": "collection-mosaic",
-      "settings": {}
+      "settings": {
+        "title": "Nos collections",
+        "color_scheme": ""
+      },
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "collection": "noel"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "collection": "capilla"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "collection": "bougies-bijoux"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "collection": "editions-limitees"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4"
+      ]
     },
     "featured_collection_carousel_bth8cL": {
       "type": "featured-collection-carousel",
@@ -836,8 +871,8 @@
     "image_banner_xRRLYX",
     "media_carousel_npJ3RX",
     "item_marquee_di4gYf",
-    "collection_mosaic",
     "featured_collection_carousel_bth8cL",
+    "collection_mosaic",
     "featured_collection",
     "slideshow_fEHJr7",
     "image_with_text_XJDkpA",
