@@ -30,6 +30,63 @@
                 class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
                 tabindex="-1"
               >
+                {%- liquid
+                  assign cc_promo = ''
+                  if link.handle == 'bougies'
+                    assign cc_promo = 'bougies'
+                  elsif link.handle contains 'atelier'
+                    assign cc_promo = 'atelier'
+                  endif
+                -%}
+                {%- if cc_promo != '' -%}
+                  <div class="cc-mega cc-mega--{{ cc_promo }} page-width">
+                  <div class="cc-mega__promos">
+                    {%- if cc_promo == 'bougies' -%}
+                      <a class="cc-mega__promo" href="{{ routes.collections_url }}/signature">
+                        <span class="cc-mega__img">
+                          {{- images['8_b264bf7c-5fa7-4fd3-87b6-f0a746c31ec9.png'] | image_url: width: 600 | image_tag: loading: 'lazy', widths: '320, 480, 600', sizes: '160px', alt: 'P’tit Boudouch, bougie Signature allumée' -}}
+                        </span>
+                        <span class="cc-mega__title">Collection Signature</span>
+                        <span class="cc-mega__cta">Découvrir</span>
+                      </a>
+                      <a class="cc-mega__promo" href="{{ routes.collections_url }}/bougies-bijoux">
+                        <span class="cc-mega__img">
+                          {{- images['bissesbougiesbijoux.png'] | image_url: width: 600 | image_tag: loading: 'lazy', widths: '320, 480, 600', sizes: '160px', alt: 'Bougies-Bijoux' -}}
+                        </span>
+                        <span class="cc-mega__title">Bougies-Bijoux</span>
+                        <span class="cc-mega__cta">Découvrir</span>
+                      </a>
+                    {%- else -%}
+                      <p class="cc-mega__label">Ils parlent de nous</p>
+                      <a
+                        class="cc-mega__promo cc-mega__promo--press"
+                        href="https://www.lenouvelliste.ch/valais/valais-central/des-bougies-pour-faire-rever-pendant-les-fetes-1133515"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        <span class="cc-mega__img">
+                          {{- images['le-nouvelliste.webp'] | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 400', sizes: '140px', alt: 'Le Nouvelliste' -}}
+                        </span>
+                        <span class="cc-mega__title">Le Nouvelliste</span>
+                        <span class="cc-mega__sub">Des bougies pour faire rêver pendant les fêtes</span>
+                        <span class="cc-mega__cta">Lire l’article</span>
+                      </a>
+                      <a
+                        class="cc-mega__promo cc-mega__promo--press"
+                        href="https://www.rts.ch/audio-podcast/2023/audio/samedi-chez-vous-clara-vincent-maitre-ciriere-27459172.html"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        <span class="cc-mega__img">
+                          {{- images['rts.webp'] | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 400', sizes: '140px', alt: 'RTS' -}}
+                        </span>
+                        <span class="cc-mega__title">RTS</span>
+                        <span class="cc-mega__sub">Clara Vincent, maître cirière</span>
+                        <span class="cc-mega__cta">Écouter l’émission</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
                 <ul
                   class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
                   role="list"
@@ -67,6 +124,7 @@
                     </li>
                   {%- endfor -%}
                 </ul>
+                {%- if cc_promo != '' -%}</div>{%- endif -%}
               </div>
             </details>
           </header-menu>

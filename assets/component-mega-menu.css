@@ -53,7 +53,9 @@
 }
 
 .mega-menu__link--level-2 {
-  font-weight: bold;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: 600;
 }
 
 .header--top-center .mega-menu__list {
@@ -84,4 +86,174 @@
 
 .mega-menu__list--condensed .mega-menu__link {
   font-weight: normal;
+}
+
+/* ===== Panneau : 800px max, centré sous le header ===== */
+.mega-menu__content {
+  width: min(80rem, 100%);
+  margin-inline: auto;
+}
+
+.mega-menu__content > .page-width {
+  max-width: none;
+  padding-inline: 3.2rem;
+}
+
+/* Menus à une colonne (Cadeaux, Professionnels) : largeur ajustée au contenu.
+   left/right auto = position statique horizontale, le panneau s'aligne sous son entrée. */
+.mega-menu__content:has(> .mega-menu__list--condensed) {
+  left: auto;
+  right: auto;
+  width: max-content;
+  max-width: calc(100vw - 3rem);
+}
+
+.mega-menu__content > .mega-menu__list--condensed {
+  padding-inline: 2.1rem;
+}
+
+.mega-menu__list--condensed .mega-menu__link {
+  white-space: nowrap;
+}
+
+/* ===== Mega-menus avec mises en avant (Bougies, L'atelier) ===== */
+.cc-mega {
+  display: flex;
+  align-items: flex-start;
+  gap: 4rem;
+}
+
+.cc-mega > .mega-menu__list {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 16rem));
+  gap: 1.6rem 3.2rem;
+  justify-content: start;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cc-mega > .mega-menu__list > li {
+  width: auto;
+  min-width: 0;
+  padding-right: 0;
+}
+
+.cc-mega__promos {
+  order: 1;
+  display: flex;
+  gap: 2.4rem;
+}
+
+.cc-mega__promo {
+  flex: 0 0 16rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+}
+
+.cc-mega__img {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(var(--color-foreground), 0.06);
+}
+
+.cc-mega__img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cc-mega__promo:hover .cc-mega__img img {
+  transform: scale(1.04);
+}
+
+.cc-mega__title {
+  margin-top: 0.8rem;
+  font-family: var(--font-heading-family);
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.cc-mega__sub {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(var(--color-foreground), 0.72);
+}
+
+.cc-mega__cta {
+  align-self: flex-start;
+  font-size: 1.3rem;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+  text-decoration-thickness: 1px;
+}
+
+/* Bougies */
+.cc-mega--bougies .cc-mega__title {
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* L'atelier : panneau de 600px, liens sur une ligne, encarts presse sur la place restante */
+.mega-menu__content:has(.cc-mega--atelier) {
+  width: min(60rem, 100%);
+}
+
+.cc-mega--atelier {
+  gap: 2.4rem;
+}
+
+.cc-mega--atelier > .mega-menu__list {
+  flex: 0 0 auto;
+  grid-template-columns: max-content;
+}
+
+.cc-mega--atelier .cc-mega__promos {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.cc-mega--atelier .cc-mega__promo {
+  flex: 1 1 0;
+}
+
+.cc-mega__label {
+  flex: 0 0 100%;
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.cc-mega__promo--press .cc-mega__img {
+  aspect-ratio: 16 / 10;
+}
+
+.cc-mega__promo--press .cc-mega__img img {
+  object-fit: contain;
+  padding: 1.6rem 2.4rem;
+}
+
+.cc-mega__promo--press .cc-mega__cta {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-mega__img img {
+    transition: none;
+  }
 }

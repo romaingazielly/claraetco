@@ -338,6 +338,12 @@
 
       window.matchMedia('(max-width: 990px)').addEventListener('change', this.setHeaderHeight.bind(this));
 
+      // Recalcule si la hauteur du header change après coup (chargement des polices, du logo…).
+      if ('ResizeObserver' in window) {
+        this.resizeObserver = new ResizeObserver(() => this.setHeaderHeight());
+        this.resizeObserver.observe(this.header);
+      }
+
       if (this.headerIsAlwaysSticky) {
         this.header.classList.add('shopify-section-header-sticky');
       }
@@ -356,12 +362,20 @@
     }
 
     setHeaderHeight() {
-      document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+      // Hauteur non arrondie (offsetHeight arrondit au pixel) pour que les sections
+      // superposées au header s'alignent exactement en haut de page.
+      document.documentElement.style.setProperty(
+        '--header-height',
+        `${this.header.getBoundingClientRect().height}px`
+      );
       const headerGroup = document.querySelector(
         '#shopify-section-group-header-group, .shopify-section-group-header-group'
       );
       if (headerGroup) {
-        document.documentElement.style.setProperty('--header-group-height', `${headerGroup.offsetHeight}px`);
+        document.documentElement.style.setProperty(
+          '--header-group-height',
+          `${headerGroup.getBoundingClientRect().height}px`
+        );
       }
       this.transparentThreshold = null;
     }
@@ -397,6 +411,7 @@
     disconnectedCallback() {
       this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
       window.removeEventListener('scroll', this.onScrollHandler);
+      if (this.resizeObserver) this.resizeObserver.disconnect();
     }
 
     createObserver() {
@@ -472,6 +487,53 @@
   }
 
   customElements.define('sticky-header', StickyHeader);
+
+  // Desktop : les entrées du menu s'ouvrent au survol (souris/stylet), avec un court délai à la fermeture.
+  (function () {
+    const desktop = window.matchMedia('(min-width: 990px)');
+    const isMouse = (event) =>
+      desktop.matches && (!event.pointerType || event.pointerType === 'mouse' || event.pointerType === 'pen');
+
+    const setOpen = (details, open) => {
+      details.toggleAttribute('open', open);
+      details.querySelector('summary')?.setAttribute('aria-expanded', String(open));
+    };
+
+    const init = () => {
+      const menus = document.querySelectorAll('.header__inline-menu details');
+      menus.forEach((details) => {
+        let closeTimer;
+
+        details.addEventListener('pointerenter', (event) => {
+          if (!isMouse(event)) return;
+          clearTimeout(closeTimer);
+          menus.forEach((other) => {
+            if (other !== details && other.hasAttribute('open')) setOpen(other, false);
+          });
+          if (!details.hasAttribute('open')) setOpen(details, true);
+        });
+
+        details.addEventListener('pointerleave', (event) => {
+          if (!isMouse(event)) return;
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(() => {
+            if (!details.matches(':hover')) setOpen(details, false);
+          }, 180);
+        });
+
+        // Un clic sur une entrée déjà ouverte au survol ne doit pas la refermer.
+        details.querySelector('summary')?.addEventListener('click', (event) => {
+          if (desktop.matches && details.hasAttribute('open') && details.matches(':hover')) event.preventDefault();
+        });
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
 {% endjavascript %}
 
 <script type="application/ld+json">

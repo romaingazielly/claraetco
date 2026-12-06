@@ -39,13 +39,13 @@
     "header": {
       "type": "header",
       "settings": {
-        "logo_position": "middle-left",
+        "logo_position": "top-center",
         "mobile_logo_position": "center",
-        "menu": "main-menu",
-        "menu_type_desktop": "dropdown",
-        "sticky_header_type": "on-scroll-up",
+        "menu": "menu-principal-refonte",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "always",
         "show_line_separator": false,
-        "transparent_background": false,
+        "transparent_background": true,
         "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "menu_color_scheme": "scheme-02125e46-8b0b-4cfb-a264-445853b62c45",
         "enable_country_selector": false,
