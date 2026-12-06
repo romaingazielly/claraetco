@@ -3680,6 +3680,13 @@ details-disclosure > details {
   border-color: rgb(var(--color-foreground));
 }
 
+.cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem 3.2rem;
+}
+
 .cc-link {
   position: relative;
   display: inline-block;

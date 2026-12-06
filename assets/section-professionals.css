@@ -25,13 +25,6 @@
   max-width: 56rem;
 }
 
-.professionals__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.6rem 3.2rem;
-}
-
 /* Logos clients */
 .professionals__logos-label {
   margin: 0 0 2.4rem;

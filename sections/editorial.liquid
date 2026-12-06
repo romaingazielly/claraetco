@@ -34,7 +34,7 @@
           <div class="cc-text">{{ section.settings.text }}</div>
         {%- endif -%}
         {%- if section.settings.button_label != blank or section.settings.link_label != blank -%}
-          <div class="editorial__actions">
+          <div class="cc-actions editorial__actions">
             {%- if section.settings.button_label != blank -%}
               <a class="cc-button" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
             {%- endif -%}
