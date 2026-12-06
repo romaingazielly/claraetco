@@ -1,0 +1,143 @@
+{%- liquid
+  assign mosaic_collections = section.settings.collection_list
+  if mosaic_collections == blank
+    assign mosaic_collections = collections
+  endif
+  assign card_count = mosaic_collections.size | at_most: 4
+-%}
+
+{%- if card_count > 0 -%}
+  <div class="collection-mosaic color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width">
+      <div class="collection-mosaic__header">
+        <h2 class="h1">{{ section.settings.title | escape }}</h2>
+        <a class="link underlined-link" href="{{ routes.collections_url }}">{{ 'sections.collection_list.view_all' | t }}</a>
+      </div>
+      <ul class="collection-mosaic__grid collection-mosaic__grid--{{ card_count }}" role="list">
+        {%- for item in mosaic_collections limit: 4 -%}
+          <li>
+            <a class="collection-mosaic__card" href="{{ item.url }}">
+              {%- if item.featured_image -%}
+                {%- liquid
+                  assign sizes = '(min-width: 750px) 50vw, 100vw'
+                  if card_count == 4
+                    case forloop.index
+                      when 1
+                        assign sizes = '(min-width: 750px) 38vw, 100vw'
+                      when 2, 3
+                        assign sizes = '(min-width: 750px) 30vw, 100vw'
+                      when 4
+                        assign sizes = '(min-width: 750px) 62vw, 100vw'
+                    endcase
+                  elsif card_count == 1
+                    assign sizes = '100vw'
+                  endif
+                -%}
+                {{ item.featured_image | image_url: width: 1800 | image_tag: widths: '360, 540, 750, 960, 1200, 1500, 1800', sizes: sizes, loading: 'lazy', alt: '' }}
+              {%- endif -%}
+              <div class="collection-mosaic__caption">
+                <h3>{{ item.title | escape }}</h3>
+                {%- if item.description != blank -%}
+                  <p>{{ item.description | strip_html | strip | truncatewords: 16 | escape }}</p>
+                {%- endif -%}
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="page-width">Sélectionnez les collections à présenter dans la mosaïque.</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .collection-mosaic {
+    padding-block: clamp(3.2rem, 5vw, 7.2rem);
+  }
+  .collection-mosaic__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2.4rem, 3.5vw, 5.6rem);
+  }
+  .collection-mosaic__header h2 { margin: 0; }
+  .collection-mosaic__header a { flex-shrink: 0; }
+  .collection-mosaic__grid {
+    display: grid;
+    gap: clamp(1.2rem, 1.4vw, 2.2rem);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .collection-mosaic__grid li { min-width: 0; }
+  .collection-mosaic__card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 22rem;
+    aspect-ratio: 1.6;
+    overflow: hidden;
+    border-radius: 1.4rem;
+    background: #463d32;
+    color: white;
+    text-decoration: none;
+  }
+  .collection-mosaic__card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .collection-mosaic__caption {
+    position: relative;
+    width: 100%;
+    padding: clamp(1.8rem, 2.2vw, 3.6rem);
+    padding-top: clamp(4.8rem, 6vw, 9rem);
+    background: linear-gradient(transparent, rgb(0 0 0 / 64%) 65%, rgb(0 0 0 / 76%));
+    overflow-wrap: anywhere;
+  }
+  .collection-mosaic__caption h3 {
+    color: inherit;
+    font-size: clamp(2.2rem, 2.3vw, 3.6rem);
+    margin: 0;
+  }
+  .collection-mosaic__caption p { margin: 0.6rem 0 0; line-height: 1.4; }
+  .collection-mosaic__card:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+  @media screen and (min-width: 750px) {
+    .collection-mosaic__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .collection-mosaic__grid--1 { grid-template-columns: 1fr; }
+    .collection-mosaic__grid--4 { grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); }
+    .collection-mosaic__grid--4,
+    .collection-mosaic__grid--3 { aspect-ratio: 1.79; grid-template-rows: repeat(2, minmax(min-content, 1fr)); }
+    .collection-mosaic__grid--4 li:first-child,
+    .collection-mosaic__grid--3 li:first-child { grid-row: span 2; }
+    .collection-mosaic__grid--4 li:last-child { grid-column: span 2; }
+    .collection-mosaic__card { height: 100%; aspect-ratio: auto; min-height: 0; }
+    .collection-mosaic__grid--1 .collection-mosaic__card,
+    .collection-mosaic__grid--2 .collection-mosaic__card { min-height: clamp(24rem, 30vw, 48rem); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Mosaïque de collections",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Nos collections" },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collections",
+      "limit": 4,
+      "info": "La première collection occupe la grande tuile à gauche. Sans sélection, les premières collections du catalogue sont affichées."
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Palette de couleurs", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Mosaïque de collections" }]
+}
+{% endschema %}
