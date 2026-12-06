@@ -9,6 +9,70 @@
  */
 {
   "sections": {
+    "highlighted_products": {
+      "type": "highlighted-products",
+      "name": "Produits en avant",
+      "blocks": {
+        "a1": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un soir de fête",
+            "product": "nocturne-dhiver-rouge-baiser",
+            "text": "<p>Inspirée de la pomme d'amour : le sucre caramélisé épouse la tendresse du fruit rouge. Une senteur chaleureuse et irrésistible, comme un baiser volé sous le gui.</p>",
+            "background": "#3d1418"
+          }
+        },
+        "a2": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un souffle de forêt",
+            "product": "nocturne-dhiver-foret-demeraude",
+            "text": "<p>La résine boisée, les aiguilles vertes et cette senteur inimitable de sapin naturel qui emplit la maison d'un souffle vivifiant.</p>",
+            "background": "#14291f"
+          }
+        },
+        "a3": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un marché de Noël",
+            "product": "nocturne-dhiver-elixir-epice",
+            "text": "<p>Les effluves d'un vin chaud fumant : l'orange confite, la cannelle et les épices qui mijotent doucement, réchauffées d'un éclat d'agrumes.</p>",
+            "background": "#45230f"
+          }
+        },
+        "a4": {
+          "type": "product",
+          "settings": {
+            "tab_label": "Un matin givré",
+            "product": "nocturne-dhiver-givre-polaire",
+            "text": "<p>La beauté silencieuse des paysages givrés : des baies glacées, une fraîcheur fruitée et la clarté d'un matin d'hiver.</p>",
+            "background": "#1b2e3c"
+          }
+        },
+        "a5": {
+          "type": "product",
+          "settings": {
+            "tab_label": "L'aube sur la neige",
+            "product": "nocturne-dhiver-neige-rosee",
+            "text": "<p>La tendresse lactée de la vanille, une rosée fraîche, un cœur de rose et de jasmin d'eau, enveloppé de musc et d'ambre gris.</p>",
+            "background": "#dcb8bc"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "settings": {
+        "heading": "Quelle nuit d'hiver vous ressemble ?",
+        "subheading": "Choisissez un moment, on vous raconte sa bougie.",
+        "button_label": "Découvrir la bougie",
+        "price_prefix": "Dès"
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -875,6 +939,7 @@
     "image_banner_xRRLYX",
     "media_carousel_npJ3RX",
     "item_marquee_di4gYf",
+    "highlighted_products",
     "featured_collection_carousel_bth8cL",
     "collection_mosaic",
     "featured_collection",

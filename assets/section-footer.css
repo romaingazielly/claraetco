@@ -215,7 +215,8 @@
 }
 
 .footer-block--menu .footer-block__heading {
-  font: 600 1.2rem/1.4 var(--font-body-family);
+  font-size: 1.2rem;
+  line-height: 1.4;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

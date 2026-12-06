@@ -1,25 +1,39 @@
 .highlighted-products {
   --hp-gap: clamp(5.6rem, 6.5vw, 8.8rem);
   --hp-head: clamp(2.8rem, 3vw, 4rem);
+  --hp-duration: 0.7s;
   --hp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --hp-bg: #3d1418;
   --hp-fg: #f6f4ef;
   display: block;
   background-color: var(--hp-bg);
   color: var(--hp-fg);
-  padding-top: var(--hp-gap);
-  padding-bottom: var(--hp-gap);
+  padding-block: var(--hp-gap);
   overflow: hidden;
-  transition: background-color 0.7s var(--hp-ease), color 0.7s var(--hp-ease);
+  transition: background-color var(--hp-duration) var(--hp-ease), color var(--hp-duration) var(--hp-ease);
 }
 
 .highlighted-products[data-contrast='dark'] {
   --hp-fg: #111111;
 }
 
+.highlighted-products__heading,
+.highlighted-products__title,
+.highlighted-products__subheading,
+.highlighted-products__eyebrow,
+.highlighted-products__text,
+.highlighted-products__price {
+  transition: color var(--hp-duration) var(--hp-ease);
+}
+
+.highlighted-products__subheading,
+.highlighted-products__eyebrow,
+.highlighted-products__text {
+  color: color-mix(in srgb, var(--hp-fg) 86%, transparent);
+}
+
 .highlighted-products__header {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
@@ -38,20 +52,16 @@
   margin: 0;
   color: var(--hp-fg);
   text-wrap: balance;
-  transition: color 0.7s var(--hp-ease);
 }
 
 .highlighted-products__subheading {
   margin: 0.8rem 0 0;
   font-size: 1.5rem;
-  color: color-mix(in srgb, var(--hp-fg) 86%, transparent);
-  transition: color 0.7s var(--hp-ease);
 }
 
 .highlighted-products__tabs {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
   gap: 0.8rem 3.2rem;
   margin: 0 0 var(--hp-head);
 }
@@ -68,7 +78,7 @@
   letter-spacing: 0.02em;
   text-transform: none;
   cursor: pointer;
-  transition: color 0.7s var(--hp-ease), border-color 0.7s var(--hp-ease);
+  transition: color var(--hp-duration) var(--hp-ease), border-color var(--hp-duration) var(--hp-ease);
 }
 
 .highlighted-products__tab:hover {
@@ -89,7 +99,6 @@
 
 .highlighted-products__panel {
   display: grid;
-  gap: 4rem;
   align-items: center;
 }
 
@@ -129,7 +138,7 @@
 
 .highlighted-products__media-hover {
   opacity: 0;
-  transition: opacity 0.7s var(--hp-ease);
+  transition: opacity var(--hp-duration) var(--hp-ease);
   z-index: 1;
 }
 
@@ -157,16 +166,12 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: none;
-  color: color-mix(in srgb, var(--hp-fg) 86%, transparent);
-  transition: color 0.7s var(--hp-ease);
 }
 
 .highlighted-products__text {
   font-size: 1.6rem;
   line-height: 1.85;
-  color: color-mix(in srgb, var(--hp-fg) 86%, transparent);
   max-width: 44rem;
-  transition: color 0.7s var(--hp-ease);
 }
 
 .highlighted-products__text p {
@@ -183,7 +188,6 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--hp-fg);
-  transition: color 0.7s var(--hp-ease);
 }
 
 .highlighted-products__button {
@@ -204,7 +208,7 @@
   background: var(--hp-fg);
   color: var(--hp-bg);
   cursor: pointer;
-  transition: background-color 0.7s var(--hp-ease), color 0.7s var(--hp-ease), border-color 0.7s var(--hp-ease);
+  transition: background-color var(--hp-duration) var(--hp-ease), color var(--hp-duration) var(--hp-ease), border-color var(--hp-duration) var(--hp-ease);
 }
 
 .highlighted-products__button:hover {
@@ -278,10 +282,8 @@
 
   .highlighted-products__tabs {
     flex-wrap: nowrap;
-    justify-content: flex-start;
     overflow-x: auto;
-    margin-left: -1.5rem;
-    margin-right: -1.5rem;
+    margin-inline: -1.5rem;
     padding: 0 1.5rem;
     gap: 2.4rem;
     scrollbar-width: none;
@@ -319,17 +321,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .highlighted-products,
-  .highlighted-products__heading,
-  .highlighted-products__title,
-  .highlighted-products__subheading,
-  .highlighted-products__tab,
-  .highlighted-products__eyebrow,
-  .highlighted-products__text,
-  .highlighted-products__price,
-  .highlighted-products__button,
-  .highlighted-products__media-hover {
-    transition: none;
+  .highlighted-products {
+    --hp-duration: 0s;
   }
 
   .highlighted-products__panel.is-entering .highlighted-products__media,

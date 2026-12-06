@@ -2,20 +2,15 @@
 
 {%- liquid
   assign first_bg = section.blocks.first.settings.background | default: '#3d1418'
-  if first_bg == 'rgba(0,0,0,0)' or first_bg == blank
+  if first_bg == 'rgba(0,0,0,0)'
     assign first_bg = '#3d1418'
   endif
   assign first_brightness = first_bg | color_brightness
-  if first_brightness > 140
-    assign first_contrast = 'dark'
-  else
-    assign first_contrast = 'light'
-  endif
 -%}
 
 <highlighted-products
   class="highlighted-products"
-  data-contrast="{{ first_contrast }}"
+  data-contrast="{% if first_brightness > 140 %}dark{% else %}light{% endif %}"
   style="--hp-bg: {{ first_bg }};"
 >
   <div class="page-width">
@@ -39,15 +34,10 @@
         {%- for block in section.blocks -%}
           {%- liquid
             assign block_bg = block.settings.background | default: '#3d1418'
-            if block_bg == 'rgba(0,0,0,0)' or block_bg == blank
+            if block_bg == 'rgba(0,0,0,0)'
               assign block_bg = '#3d1418'
             endif
             assign block_brightness = block_bg | color_brightness
-            if block_brightness > 140
-              assign block_contrast = 'dark'
-            else
-              assign block_contrast = 'light'
-            endif
           -%}
           <button
             type="button"
@@ -58,7 +48,7 @@
             aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
             tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
             data-bg="{{ block_bg }}"
-            data-contrast="{{ block_contrast }}"
+            data-contrast="{% if block_brightness > 140 %}dark{% else %}light{% endif %}"
             {{ block.shopify_attributes }}
           >
             {{- block.settings.tab_label | escape -}}
@@ -69,8 +59,6 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign product = block.settings.product
-          assign image = block.settings.image | default: product.featured_image
-          assign image_hover = block.settings.image_hover | default: product.media[1]
           assign image_alt = product.title | default: block.settings.tab_label
           if forloop.first
             assign image_loading = 'eager'
@@ -88,9 +76,9 @@
           {% endunless %}
         >
           <div class="highlighted-products__media">
-            {%- if image != blank -%}
+            {%- if product.featured_image != blank -%}
               {{
-                image
+                product.featured_image
                 | image_url: width: 1600
                 | image_tag:
                   loading: image_loading,
@@ -98,9 +86,9 @@
                   sizes: '(min-width: 1200px) 560px, (min-width: 750px) 45vw, 100vw',
                   alt: image_alt
               }}
-              {%- if image_hover != blank -%}
+              {%- if product.media[1].preview_image != blank -%}
                 {{
-                  image_hover
+                  product.media[1].preview_image
                   | image_url: width: 1600
                   | image_tag:
                     loading: 'lazy',
@@ -205,18 +193,6 @@
           "id": "background",
           "label": "Couleur de fond",
           "default": "#3d1418"
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image",
-          "info": "Facultatif. Sans image sélectionnée, utilise la photo principale du produit."
-        },
-        {
-          "type": "image_picker",
-          "id": "image_hover",
-          "label": "Image au survol",
-          "info": "Facultatif. Sans image sélectionnée, utilise la 2e photo du produit."
         }
       ]
     }
