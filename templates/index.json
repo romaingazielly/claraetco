@@ -632,6 +632,116 @@
         "link_url": "shopify://pages/mon-histoire"
       }
     },
+    "professionals": {
+      "type": "professionals",
+      "blocks": {
+        "l1": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/kozelsky-catering.png",
+            "name": "Kozelsky Catering"
+          }
+        },
+        "l3": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/signature-aviation.png",
+            "name": "Signature Aviation"
+          }
+        },
+        "l4": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/ariane-hotel.png",
+            "name": "Ariane Hôtel"
+          }
+        },
+        "l5": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/les-fils-de-charles-favre.png",
+            "name": "Les Fils de Charles Favre"
+          }
+        },
+        "l10": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/maison-gilliard.png",
+            "name": "Maison Gilliard"
+          }
+        },
+        "l11": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/barras-associe.png",
+            "name": "Barras & Associés"
+          }
+        },
+        "l12": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/hangar-41-oenotheque.png",
+            "name": "Hangar 41 Œnothèque"
+          }
+        },
+        "l13": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/sion-airport.png",
+            "name": "Sion Airport"
+          }
+        },
+        "l14": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/morand.png",
+            "name": "Morand"
+          }
+        },
+        "l16": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Hugo_reitzel.png",
+            "name": "Hugo Reitzel"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l3",
+        "l4",
+        "l5",
+        "l10",
+        "l11",
+        "l12",
+        "l13",
+        "l14",
+        "l16"
+      ],
+      "settings": {
+        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
+        "eyebrow": "Professionnels",
+        "heading": "Une identité olfactive qui vous ressemble",
+        "text": "Hôtels, entreprises, événements : développer une gamme spéciale avec un cahier des charges précis, créer un produit de A à Z. La seule limite est votre imagination.",
+        "button_label": "Demander un devis",
+        "button_link": "shopify://pages/contact",
+        "link_label": "Diffuseur professionnel",
+        "link_url": "shopify://pages/diffuseur-professionnel",
+        "logos_label": "Ils nous font confiance",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
     "image_with_text_hnUJ8e": {
       "type": "image-with-text",
       "blocks": {
@@ -885,7 +995,7 @@
         "grayscale": true,
         "show_separator": false,
         "row_height": 100,
-        "image_height": 100,
+        "image_height": 80,
         "image_gap": 60,
         "separator_size": 8,
         "row_height_mobile": 100,
@@ -994,7 +1104,7 @@
         "grayscale": true,
         "show_separator": false,
         "row_height": 100,
-        "image_height": 100,
+        "image_height": 80,
         "image_gap": 60,
         "separator_size": 8,
         "row_height_mobile": 100,
@@ -1003,106 +1113,6 @@
         "separator_size_mobile": 5,
         "margin_top": 0,
         "margin_bottom": 20
-      }
-    },
-    "professionals": {
-      "type": "professionals",
-      "blocks": {
-        "l1": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/kozelsky-catering.png",
-            "name": "Kozelsky Catering"
-          }
-        },
-        "l3": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/signature-aviation.png",
-            "name": "Signature Aviation"
-          }
-        },
-        "l4": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/ariane-hotel.png",
-            "name": "Ariane Hôtel"
-          }
-        },
-        "l5": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/les-fils-de-charles-favre.png",
-            "name": "Les Fils de Charles Favre"
-          }
-        },
-        "l10": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/maison-gilliard.png",
-            "name": "Maison Gilliard"
-          }
-        },
-        "l11": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/barras-associe.png",
-            "name": "Barras & Associés"
-          }
-        },
-        "l12": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/hangar-41-oenotheque.png",
-            "name": "Hangar 41 Œnothèque"
-          }
-        },
-        "l13": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/sion-airport.png",
-            "name": "Sion Airport"
-          }
-        },
-        "l14": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/morand.png",
-            "name": "Morand"
-          }
-        },
-        "l16": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/Hugo_reitzel.png",
-            "name": "Hugo Reitzel"
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l3",
-        "l4",
-        "l5",
-        "l10",
-        "l11",
-        "l12",
-        "l13",
-        "l14",
-        "l16"
-      ],
-      "settings": {
-        "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
-        "eyebrow": "Professionnels",
-        "heading": "Une identité olfactive qui vous ressemble",
-        "text": "Hôtels, entreprises, événements : développer une gamme spéciale avec un cahier des charges précis, créer un produit de A à Z. La seule limite est votre imagination.",
-        "button_label": "Demander un devis",
-        "button_link": "shopify://pages/contact",
-        "link_label": "Diffuseur professionnel",
-        "link_url": "shopify://pages/diffuseur-professionnel",
-        "logos_label": "Ils nous font confiance",
-        "padding_top": 40,
-        "padding_bottom": 40
       }
     }
   },
