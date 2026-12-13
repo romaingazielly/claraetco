@@ -1,0 +1,71 @@
+{% comment %}A single linked collection, fragrance family or available gift.{% endcomment %}
+{%- liquid
+  assign photo = block.settings.image
+  if block.type == 'gift'
+    assign label = item.title
+    assign photo = photo | default: item.featured_image
+  else
+    capture label
+      render 'collection-guide-label', item: item
+    endcapture
+    assign photo = photo | default: item.products.first.featured_image | default: item.featured_image
+    assign described = 'signature,capilla,bougies-bijoux,senteurs-boisees-epicees,senteurs-gourmandes,senteurs-florales-poudrees,senteurs-ambrees,senteurs-fraiches-fruitees' | split: ','
+    if described contains item.handle
+      assign key = item.handle | replace: '-', '_' | prepend: 'sections.main-list-collections.detail_'
+      assign description = key | t
+    else
+      assign description = item.metafields.custom.short_description.value
+    endif
+    assign label = block.settings.title | default: label
+    assign description = block.settings.text | default: description
+  endif
+
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  assign sizes = '(min-width: 1400px) 310px, (min-width: 990px) 23vw, 31vw'
+  if block.type == 'range'
+    assign loading = 'eager'
+    assign sizes = '(min-width: 1400px) 375px, (min-width: 750px) 30vw, 46vw'
+    if position == 1
+      assign priority = 'high'
+      assign sizes = '(min-width: 1400px) 520px, (min-width: 750px) 40vw, 95vw'
+    endif
+  elsif block.type == 'scent'
+    assign sizes = '(min-width: 1400px) 630px, 46vw'
+  endif
+-%}
+
+<li class="collection-guide__{{ block.type }}" {{ block.shopify_attributes }}>
+  <a href="{{ item.url }}" class="collection-guide__link">
+    {%- if photo != blank -%}
+      <span class="collection-guide__photo">
+        {{
+          photo
+          | image_url: width: 1440
+          | image_tag:
+            widths: '180, 270, 360, 480, 600, 750, 900, 1080, 1260, 1440',
+            sizes: sizes,
+            loading: loading,
+            fetchpriority: priority,
+            alt: ''
+        }}
+      </span>
+    {%- endif -%}
+    <div class="collection-guide__caption">
+      {%- if block.type == 'range' -%}
+        <h2 class="collection-guide__label">{{ label | strip | escape_once }}</h2>
+      {%- else -%}
+        <span class="collection-guide__label">{{ label | strip | escape_once }}</span>
+      {%- endif -%}
+      {%- if description != blank -%}
+        <span class="collection-guide__description">{{ description | escape_once }}</span>
+      {%- endif -%}
+      {%- if block.type == 'range' and section.settings.show_prices -%}
+        {%- render 'collection-guide-price', range: item -%}
+      {%- elsif block.type == 'gift' -%}
+        {%- render 'collection-guide-price', gift: item -%}
+      {%- endif -%}
+      <span class="collection-guide__arrow" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+    </div>
+  </a>
+</li>

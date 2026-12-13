@@ -1,0 +1,37 @@
+{% comment %}
+  Starting price across purchasable variants, in the active market.
+  Skip the estimate if Liquid only exposes part of the assortment.
+  Accepts either a range (collection) or a gift (product).
+{% endcomment %}
+{%- liquid
+  assign minimum = nil
+  if range != blank and range.all_products_count <= 50
+    for item in range.products
+      if item.available
+        if item.variants_count > 250
+          assign minimum = nil
+          break
+        endif
+        assign variant = item.variants | where: 'available' | sort: 'price' | first
+        if variant != blank
+          if minimum == nil or variant.price < minimum
+            assign minimum = variant.price
+          endif
+        endif
+      endif
+    endfor
+  elsif gift != blank and gift.available
+    assign variant = gift.variants | where: 'available' | sort: 'price' | first
+    assign minimum = variant.price
+  endif
+-%}
+{%- if minimum != nil -%}
+  <span class="collection-guide__price">
+    {%- assign amount = minimum | money -%}
+    {%- if range != blank or gift.price_varies -%}
+      {{- 'products.product.price.from_price_html' | t: price: amount -}}
+    {%- else -%}
+      {{- amount -}}
+    {%- endif -%}
+  </span>
+{%- endif -%}

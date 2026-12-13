@@ -139,7 +139,11 @@
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
     {%- liquid
       if section.settings.menu != blank
-        render 'header-drawer'
+        # The current menu contains a manual link to an unpublished collection.
+        if collections['signature-nomade'] == blank
+          assign unpublished_url = routes.collections_url | append: '/signature-nomade'
+        endif
+        render 'header-drawer', unpublished_url: unpublished_url
       endif
 
       if section.settings.logo_position == 'top-center' or section.settings.menu == blank
@@ -194,9 +198,9 @@
     {%- liquid
       if section.settings.menu != blank
         if section.settings.menu_type_desktop == 'dropdown'
-          render 'header-dropdown-menu'
+          render 'header-dropdown-menu', unpublished_url: unpublished_url
         elsif section.settings.menu_type_desktop != 'drawer'
-          render 'header-mega-menu'
+          render 'header-mega-menu', unpublished_url: unpublished_url
         endif
       endif
     %}

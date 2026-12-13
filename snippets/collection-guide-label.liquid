@@ -1,0 +1,10 @@
+{% comment %}Editorial names live in the section's locales. Other ranges keep their Shopify title.{% endcomment %}
+{%- liquid
+  assign localized = 'signature,capilla,bougies-bijoux,senteurs-boisees-epicees,senteurs-gourmandes,senteurs-florales-poudrees,senteurs-ambrees,senteurs-fraiches-fruitees,editions-limitees,collaboration,noel,automne,cadeau-fete-des-meres-suisse,best-sellers,all,coffrets' | split: ','
+  if localized contains item.handle
+    assign key = item.handle | replace: '-', '_' | prepend: 'sections.main-list-collections.name_'
+    echo key | t
+  else
+    echo item.title
+  endif
+-%}

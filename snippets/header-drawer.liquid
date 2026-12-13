@@ -95,7 +95,19 @@
                                         role="list"
                                         tabindex="-1"
                                       >
+                                        {%- if link.handle == 'bougies' and childlink.handle == 'collections' -%}
+                                          <li>
+                                            <a
+                                              href="{{ routes.collections_url }}"
+                                              class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                                              {% if request.page_type == 'list-collections' %}aria-current="page"{% endif %}
+                                            >
+                                              {{ 'sections.collection_list.view_all' | t }}
+                                            </a>
+                                          </li>
+                                        {%- endif -%}
                                         {%- for grandchildlink in childlink.links -%}
+                                          {%- if grandchildlink.url == unpublished_url -%}{%- continue -%}{%- endif -%}
                                           <li>
                                             <a
                                               id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"

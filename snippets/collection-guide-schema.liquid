@@ -1,0 +1,48 @@
+{% comment %}Only list published, non-empty collections linked from this page.{% endcomment %}
+{%- assign origin = canonical_url | split: routes.collections_url | first -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "url": {{ canonical_url | json }},
+    "name": {{ heading | json }},
+    "description": {{ introduction | json }},
+    "inLanguage": {{ request.locale.iso_code | json }},
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ home_label | json }},
+          "item": {{ routes.root_url | prepend: origin | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ collections_label | json }},
+          "item": {{ canonical_url | json }}
+        }
+      ]
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {%- assign position = 0 -%}
+        {%- for item in items -%}
+          {%- if item.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+          {%- capture label -%}{% render 'collection-guide-label', item: item %}{%- endcapture -%}
+          {%- if position > 0 -%},{%- endif -%}
+          {%- assign position = position | plus: 1 -%}
+          {
+            "@type": "ListItem",
+            "position": {{ position }},
+            "name": {{ label | strip | json }},
+            "url": {{ item.url | prepend: origin | json }}
+          }
+        {%- endfor -%}
+      ]
+    }
+  }
+</script>

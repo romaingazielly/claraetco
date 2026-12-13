@@ -1,140 +1,397 @@
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection-guide.css' | asset_url | stylesheet_tag }}
 
-<div class="page-width">
-  <h1 class="title title--primary inline-richtext{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ section.settings.title }}
-  </h1>
-  {%- liquid
-    case section.settings.sort
-      when 'products_high', 'products_low'
-        assign collections = collections | sort: 'all_products_count'
-      when 'date', 'date_reversed'
-        assign collections = collections | sort: 'published_at'
+{%- liquid
+  assign best_sellers = collections['best-sellers']
+  assign sets = collections.coffrets
+  assign gift_card = all_products['carte-cadeau']
+  assign refill = pages['recharge-bougies']
+  assign home_label = 'sections.main-list-collections.home' | t
+  assign collections_label = 'sections.main-list-collections.collections' | t
+  assign heading = section.settings.title | strip
+  if heading == blank
+    assign heading = 'sections.main-list-collections.title' | t
+  endif
+  assign introduction = section.settings.introduction
+  if introduction == blank
+    assign introduction = 'sections.main-list-collections.intro' | t
+  endif
+
+  # Keep the links, the shortcuts and the remaining collections in sync after edits.
+  assign featured_ids = '|'
+  assign range_count = 0
+  assign ranges = ''
+  assign scents = ''
+  assign gifts = ''
+  for block in section.blocks
+    if block.type == 'gift'
+      assign item = block.settings.product
+      unless item.available
+        continue
+      endunless
+    else
+      assign item = block.settings.collection
+      assign token = item.id | prepend: '|' | append: '|'
+      if item == blank or item.all_products_count == 0 or featured_ids contains token
+        continue
+      endif
+      assign featured_ids = featured_ids | append: item.id | append: '|'
+      if block.type == 'range'
+        assign range_count = range_count | plus: 1
+      endif
+    endif
+
+    capture entry
+      render 'collection-guide-entry', block: block, item: item, position: range_count
+    endcapture
+    case block.type
+      when 'range'
+        assign ranges = ranges | append: entry
+      when 'scent'
+        assign scents = scents | append: entry
+      when 'gift'
+        assign gifts = gifts | append: entry
     endcase
+  endfor
 
-    if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed' or section.settings.sort == 'alphabetical_reversed'
-      assign collections = collections | reverse
-    endif
+  assign show_gifts = false
+  if gifts != blank or sets.all_products_count > 0 or gift_card.available
+    assign show_gifts = true
+  endif
+-%}
 
-    assign modulo_result = 28 | modulo: section.settings.columns_desktop
-    assign paginate_by = 30
-    if modulo_result == 0
-      assign paginate_by = 28
-    endif
-  -%}
-  {%- paginate collections by paginate_by -%}
-    <ul
-      class="collection-list grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
-      role="list"
-    >
-      {%- for collection in collections -%}
-        <li
-          class="collection-list__item grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-          {% if settings.animations_reveal_on_scroll %}
-            data-cascade
-            style="--animation-order: {{ forloop.index }};"
-          {% endif %}
-        >
-          {% render 'card-collection',
-            card_collection: collection,
-            media_aspect_ratio: section.settings.image_ratio,
-            columns: 3
-          %}
-        </li>
-      {%- endfor -%}
-    </ul>
-    {% render 'pagination', paginate: paginate %}
-  {%- endpaginate -%}
+<div class="collection-guide color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <nav class="collection-guide__crumbs" aria-label="{{ 'sections.main-list-collections.breadcrumb' | t | escape }}">
+      <a href="{{ routes.root_url }}">{{ home_label }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ collections_label }}</span>
+    </nav>
+
+    <header class="collection-guide__header">
+      <div>
+        <h1 class="cc-heading">{{ heading | escape }}</h1>
+        <p class="cc-text">{{ introduction | escape }}</p>
+      </div>
+      <nav class="collection-guide__shortcuts" aria-label="{{ 'sections.main-list-collections.navigation' | t | escape }}">
+        {%- if scents != blank -%}
+          <a class="cc-link" href="#senteurs">{{ 'sections.main-list-collections.by_scent' | t }}</a>
+        {%- endif -%}
+        {%- if show_gifts -%}
+          <a class="cc-link" href="#cadeaux">{{ 'sections.main-list-collections.gifts' | t }}</a>
+        {%- endif -%}
+        {%- if best_sellers.all_products_count > 0 -%}
+          <a class="cc-link" href="{{ best_sellers.url }}">{{ 'sections.main-list-collections.name_best_sellers' | t }}</a>
+        {%- endif -%}
+        <a class="cc-link" href="{{ routes.all_products_collection_url }}">
+          {{- 'sections.main-list-collections.name_all' | t -}}
+          <span class="collection-guide__arrow" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+        </a>
+      </nav>
+    </header>
+
+    {%- if ranges != blank -%}
+      <ul class="collection-guide__ranges" role="list">{{ ranges }}</ul>
+    {%- endif -%}
+  </div>
+
+  {%- if scents != blank -%}
+    <section class="collection-guide__scents color-{{ section.settings.scent_scheme }} gradient" aria-labelledby="senteurs-title" id="senteurs" tabindex="-1">
+      <div class="page-width">
+        <div class="collection-guide__finder">
+          {%- if section.settings.scent_image != blank -%}
+            <div class="collection-guide__still">
+              {{
+                section.settings.scent_image
+                | image_url: width: 1440
+                | image_tag: loading: 'lazy', widths: '360, 540, 720, 900, 1080, 1260, 1440', sizes: '(min-width: 1400px) 630px, 46vw', alt: ''
+              }}
+            </div>
+          {%- endif -%}
+          <div class="collection-guide__notes">
+            <h2 class="cc-heading" id="senteurs-title">{{ 'sections.main-list-collections.scents' | t }}</h2>
+            <ul role="list">{{ scents }}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <div class="page-width">
+    {%- if show_gifts -%}
+      <section class="collection-guide__gifts" aria-labelledby="cadeaux-title" id="cadeaux" tabindex="-1">
+        <div class="collection-guide__gift-intro">
+          <h2 class="cc-heading" id="cadeaux-title">{{ 'sections.main-list-collections.gifts' | t }}</h2>
+          {%- if sets.all_products_count > 0 and gift_card.available and gifts != blank -%}
+            <p class="cc-text">{{ 'sections.main-list-collections.gifts_intro' | t }}</p>
+          {%- endif -%}
+          <div class="cc-actions">
+            {%- if sets.all_products_count > 0 -%}
+              <a class="cc-button" href="{{ sets.url }}">{{ 'sections.main-list-collections.gift_sets' | t }}</a>
+            {%- endif -%}
+            {%- if gift_card.available -%}
+              <a class="cc-link" href="{{ gift_card.url }}">{{ 'sections.main-list-collections.gift_card' | t }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+        {%- if gifts != blank -%}
+          <ul class="collection-guide__products" role="list">{{ gifts }}</ul>
+        {%- endif -%}
+      </section>
+    {%- endif -%}
+
+    {%- paginate collections by 50 -%}
+      {%- capture other_links -%}
+        {%- for item in collections -%}
+          {%- liquid
+            assign token = item.id | prepend: '|' | append: '|'
+            if item.all_products_count == 0 or featured_ids contains token or item.handle == 'all' or item.id == best_sellers.id or item.id == sets.id
+              continue
+            endif
+          -%}
+          <li>
+            <a href="{{ item.url }}" class="cc-link">
+              {%- capture label -%}{% render 'collection-guide-label', item: item %}{%- endcapture -%}
+              {{- label | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if other_links != blank or paginate.pages > 1 -%}
+        <section class="collection-guide__more" id="collections" aria-labelledby="collections-title">
+          <h2 class="cc-heading" id="collections-title">{{ 'sections.main-list-collections.more' | t }}</h2>
+          {%- if other_links != blank -%}
+            <ul role="list">{{ other_links }}</ul>
+          {%- endif -%}
+          {%- if paginate.pages > 1 -%}
+            {% render 'pagination', paginate: paginate, anchor: '#collections' %}
+          {%- endif -%}
+        </section>
+      {%- endif -%}
+      {% render 'collection-guide-schema',
+        heading: heading,
+        introduction: introduction,
+        items: collections,
+        home_label: home_label,
+        collections_label: collections_label
+      %}
+    {%- endpaginate -%}
+
+    {%- if section.settings.show_advice -%}
+      <section class="collection-guide__advice" aria-labelledby="advice-title">
+        <h2 class="cc-heading" id="advice-title">{{ 'sections.main-list-collections.advice' | t }}</h2>
+        <div>
+          <details>
+            <summary>{{ 'sections.main-list-collections.format_question' | t }}{{- 'icon-caret.svg' | inline_asset_content -}}</summary>
+            <p>{{ 'sections.main-list-collections.format_answer' | t }}</p>
+          </details>
+          <details>
+            <summary>{{ 'sections.main-list-collections.origin_question' | t }}{{- 'icon-caret.svg' | inline_asset_content -}}</summary>
+            <p>{{ 'sections.main-list-collections.origin_answer' | t }}</p>
+          </details>
+          {%- if refill != blank -%}
+            <details>
+              <summary>{{ 'sections.main-list-collections.refill_question' | t }}{{- 'icon-caret.svg' | inline_asset_content -}}</summary>
+              <p>
+                {{ 'sections.main-list-collections.refill_answer' | t }}
+                <a class="underlined-link" href="{{ refill.url }}">{{ 'sections.main-list-collections.refill' | t }}</a>
+              </p>
+            </details>
+          {%- endif -%}
+        </div>
+      </section>
+    {%- endif -%}
+  </div>
 </div>
+
 {% schema %}
 {
-  "name": "t:sections.main-list-collections.name",
+  "name": "Guide des collections",
   "class": "section",
   "settings": [
-    {
-      "type": "inline_richtext",
-      "id": "title",
-      "label": "t:sections.main-list-collections.settings.title.label",
-      "default": "t:sections.main-list-collections.settings.title.default"
-    },
-    {
-      "type": "select",
-      "id": "sort",
-      "options": [
-        {
-          "value": "alphabetical",
-          "label": "t:sections.main-list-collections.settings.sort.options__1.label"
-        },
-        {
-          "value": "alphabetical_reversed",
-          "label": "t:sections.main-list-collections.settings.sort.options__2.label"
-        },
-        {
-          "value": "date_reversed",
-          "label": "t:sections.main-list-collections.settings.sort.options__3.label"
-        },
-        {
-          "value": "date",
-          "label": "t:sections.main-list-collections.settings.sort.options__4.label"
-        },
-        {
-          "value": "products_high",
-          "label": "t:sections.main-list-collections.settings.sort.options__5.label"
-        },
-        {
-          "value": "products_low",
-          "label": "t:sections.main-list-collections.settings.sort.options__6.label"
-        }
-      ],
-      "default": "alphabetical",
-      "label": "t:sections.main-list-collections.settings.sort.label"
-    },
-    {
-      "type": "select",
-      "id": "image_ratio",
-      "options": [
-        {
-          "value": "adapt",
-          "label": "t:sections.main-list-collections.settings.image_ratio.options__1.label"
-        },
-        {
-          "value": "portrait",
-          "label": "t:sections.main-list-collections.settings.image_ratio.options__2.label"
-        },
-        {
-          "value": "square",
-          "label": "t:sections.main-list-collections.settings.image_ratio.options__3.label"
-        }
-      ],
-      "default": "adapt",
-      "label": "t:sections.main-list-collections.settings.image_ratio.label"
-    },
+    { "type": "text", "id": "title", "label": "Titre", "info": "Laisser vide pour utiliser le titre traduit." },
+    { "type": "textarea", "id": "introduction", "label": "Introduction", "info": "Laisser vide pour utiliser le texte traduit." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Palette de la page", "default": "scheme-1" },
+    { "type": "checkbox", "id": "show_prices", "label": "Afficher les prix de départ des gammes", "default": true },
+    { "type": "image_picker", "id": "scent_image", "label": "Photo des senteurs au repos" },
+    { "type": "color_scheme", "id": "scent_scheme", "label": "Palette des senteurs", "default": "scheme-2" },
+    { "type": "checkbox", "id": "show_advice", "label": "Afficher les conseils", "default": true },
+    { "type": "paragraph", "content": "Chaque groupe suit l’ordre de ses blocs. Les collections non sélectionnées et non vides restent accessibles en bas de page." }
+  ],
+  "blocks": [
     {
       "type": "range",
-      "id": "columns_desktop",
-      "min": 1,
-      "max": 6,
-      "step": 1,
-      "default": 3,
-      "label": "t:sections.main-list-collections.settings.columns_desktop.label"
+      "name": "Gamme principale",
+      "limit": 3,
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Titre personnalisé" },
+        { "type": "text", "id": "text", "label": "Phrase de présentation" }
+      ]
     },
     {
-      "type": "select",
-      "id": "columns_mobile",
-      "options": [
-        {
-          "value": "1",
-          "label": "t:sections.main-list-collections.settings.columns_mobile.options__1.label"
-        },
-        {
-          "value": "2",
-          "label": "t:sections.main-list-collections.settings.columns_mobile.options__2.label"
-        }
-      ],
-      "default": "2",
-      "label": "t:sections.main-list-collections.settings.columns_mobile.label"
+      "type": "scent",
+      "name": "Famille olfactive",
+      "limit": 8,
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Photo au survol" },
+        { "type": "text", "id": "title", "label": "Titre personnalisé" },
+        { "type": "text", "id": "text", "label": "Notes olfactives" }
+      ]
+    },
+    {
+      "type": "gift",
+      "name": "Idée cadeau",
+      "limit": 3,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Produit" },
+        { "type": "image_picker", "id": "image", "label": "Photo" }
+      ]
     }
-  ]
+  ],
+  "locales": {
+    "fr": {
+      "breadcrumb": "Fil d’Ariane",
+      "home": "Accueil",
+      "collections": "Collections",
+      "title": "Nos collections",
+      "intro": "Bougies parfumées et diffuseurs d’intérieur, fabriqués à la main en Valais, en Suisse.",
+      "navigation": "Explorer les collections",
+      "by_scent": "Par senteur",
+      "gifts": "Idées cadeaux",
+      "scents": "Choisir par senteur",
+      "gifts_intro": "Une bougie à offrir, un coffret à partager ou une carte pour laisser le choix du parfum.",
+      "gift_sets": "Voir les coffrets",
+      "gift_card": "Carte cadeau",
+      "more": "Autres collections",
+      "advice": "Pour bien choisir",
+      "format_question": "Bougie ou diffuseur, que choisir ?",
+      "format_answer": "Pour parfumer la pièce le temps d’un dîner, choisissez une bougie. Pour retrouver votre parfum dès que vous rentrez chez vous, les bâtonnets du diffuseur Capilla le diffusent en continu, sans flamme.",
+      "origin_question": "Où sont fabriquées les bougies Clara&Co. ?",
+      "origin_answer": "Nous coulons nos bougies à la main dans notre atelier en Valais, en Suisse, avec de la cire 100 % végétale et des parfums élaborés à Grasse, en France.",
+      "refill_question": "Comment recharger une bougie Signature ?",
+      "refill_answer": "Rapportez votre verre Signature à l’atelier sur rendez-vous. Nous adaptons la mèche et le coulage à votre verre. Vous pouvez garder le même parfum ou en choisir un autre.",
+      "refill": "Découvrir la recharge à l’atelier",
+      "name_signature": "Bougies Signature",
+      "detail_signature": "Un verre soufflé à la bouche, rechargeable à l’atelier.",
+      "name_capilla": "Diffuseurs Capilla",
+      "detail_capilla": "Un parfum continu, sans flamme.",
+      "name_bougies_bijoux": "Bougies-bijoux",
+      "detail_bougies_bijoux": "Un bijou caché dans la cire.",
+      "name_senteurs_boisees_epicees": "Boisées et épicées",
+      "detail_senteurs_boisees_epicees": "Cèdre, santal, sapin",
+      "name_senteurs_gourmandes": "Gourmandes",
+      "detail_senteurs_gourmandes": "Vanille, fève tonka, caramel",
+      "name_senteurs_florales_poudrees": "Florales et poudrées",
+      "detail_senteurs_florales_poudrees": "Rose, jasmin, iris",
+      "name_senteurs_ambrees": "Ambrées",
+      "detail_senteurs_ambrees": "Ambre, myrrhe, figue noire",
+      "name_senteurs_fraiches_fruitees": "Fraîches et fruitées",
+      "detail_senteurs_fraiches_fruitees": "Agrumes, baies, notes aquatiques",
+      "name_editions_limitees": "Éditions limitées",
+      "name_collaboration": "Collaborations",
+      "name_noel": "Noël",
+      "name_automne": "Automne",
+      "name_cadeau_fete_des_meres_suisse": "Fête des Mères",
+      "name_best_sellers": "Meilleures ventes",
+      "name_all": "Toutes les créations",
+      "name_coffrets": "Coffrets"
+    },
+    "it": {
+      "breadcrumb": "Percorso di navigazione",
+      "home": "Home",
+      "collections": "Collezioni",
+      "title": "Le nostre collezioni",
+      "intro": "Candele profumate e diffusori per ambienti, fatti a mano in Vallese, in Svizzera.",
+      "navigation": "Esplora le collezioni",
+      "by_scent": "Per fragranza",
+      "gifts": "Idee regalo",
+      "scents": "Scegli per fragranza",
+      "gifts_intro": "Una candela da regalare, un cofanetto da condividere o una carta regalo per lasciare la scelta della fragranza.",
+      "gift_sets": "Scopri i cofanetti",
+      "gift_card": "Carta regalo",
+      "more": "Altre collezioni",
+      "advice": "Guida alla scelta",
+      "format_question": "Meglio una candela o un diffusore?",
+      "format_answer": "Per profumare la stanza durante una cena, scegli una candela. Per ritrovare il tuo profumo preferito appena rientri a casa, i bastoncini del diffusore Capilla lo diffondono in modo continuo, senza fiamma.",
+      "origin_question": "Dove vengono prodotte le candele Clara&Co.?",
+      "origin_answer": "Coliamo a mano le candele nel nostro atelier in Vallese, in Svizzera, con cera 100% vegetale e profumi creati a Grasse, in Francia.",
+      "refill_question": "Come posso ricaricare una candela Signature?",
+      "refill_answer": "Porta il tuo bicchiere Signature in atelier su appuntamento. Adattiamo lo stoppino e la colata al tuo bicchiere. Puoi mantenere la stessa fragranza o sceglierne una nuova.",
+      "refill": "Scopri la ricarica in atelier",
+      "name_signature": "Candele Signature",
+      "detail_signature": "Vetro soffiato a bocca, ricaricabile in atelier.",
+      "name_capilla": "Diffusori Capilla",
+      "detail_capilla": "Profumo continuo, senza fiamma.",
+      "name_bougies_bijoux": "Candele con gioiello",
+      "detail_bougies_bijoux": "Un gioiello nascosto nella cera.",
+      "name_senteurs_boisees_epicees": "Legnose e speziate",
+      "detail_senteurs_boisees_epicees": "Cedro, sandalo, abete",
+      "name_senteurs_gourmandes": "Gourmand",
+      "detail_senteurs_gourmandes": "Vaniglia, fava tonka, caramello",
+      "name_senteurs_florales_poudrees": "Floreali e talcate",
+      "detail_senteurs_florales_poudrees": "Rosa, gelsomino, iris",
+      "name_senteurs_ambrees": "Ambrate",
+      "detail_senteurs_ambrees": "Ambra, mirra, fico nero",
+      "name_senteurs_fraiches_fruitees": "Fresche e fruttate",
+      "detail_senteurs_fraiches_fruitees": "Agrumi, frutti di bosco, note acquatiche",
+      "name_editions_limitees": "Edizioni limitate",
+      "name_collaboration": "Collaborazioni",
+      "name_noel": "Natale",
+      "name_automne": "Autunno",
+      "name_cadeau_fete_des_meres_suisse": "Festa della mamma",
+      "name_best_sellers": "Bestseller",
+      "name_all": "Tutte le creazioni",
+      "name_coffrets": "Cofanetti"
+    },
+    "en": {
+      "breadcrumb": "Breadcrumbs",
+      "home": "Home",
+      "collections": "Collections",
+      "title": "Our collections",
+      "intro": "Scented candles and reed diffusers, handmade in Valais, Switzerland.",
+      "navigation": "Explore the collections",
+      "by_scent": "By fragrance",
+      "gifts": "Gift ideas",
+      "scents": "Shop by fragrance",
+      "gifts_intro": "Give a candle, share a gift set or let them choose a fragrance with a gift card.",
+      "gift_sets": "Shop gift sets",
+      "gift_card": "Gift card",
+      "more": "More collections",
+      "advice": "Choosing your fragrance",
+      "format_question": "Should I choose a candle or a reed diffuser?",
+      "format_answer": "For fragrance over dinner, choose a candle. To come home to your favourite scent, choose a Capilla diffuser. Its reeds release fragrance continuously without a flame.",
+      "origin_question": "Where are Clara&Co. candles made?",
+      "origin_answer": "We hand-pour our candles in our workshop in Valais, Switzerland, with 100% plant-based wax and fragrances developed in Grasse, France.",
+      "refill_question": "How can I refill a Signature candle?",
+      "refill_answer": "Bring your Signature glass to the workshop by appointment. We adapt the wick and the pour to your glass. Keep the original fragrance or choose a new one.",
+      "refill": "Explore our refill service",
+      "name_signature": "Signature candles",
+      "detail_signature": "Mouth-blown glass, refillable at our workshop.",
+      "name_capilla": "Capilla reed diffusers",
+      "detail_capilla": "Continuous fragrance without a flame.",
+      "name_bougies_bijoux": "Jewellery candles",
+      "detail_bougies_bijoux": "A piece of jewellery hidden in the wax.",
+      "name_senteurs_boisees_epicees": "Woody and spicy",
+      "detail_senteurs_boisees_epicees": "Cedar, sandalwood, fir",
+      "name_senteurs_gourmandes": "Gourmand",
+      "detail_senteurs_gourmandes": "Vanilla, tonka bean, caramel",
+      "name_senteurs_florales_poudrees": "Floral and powdery",
+      "detail_senteurs_florales_poudrees": "Rose, jasmine, iris",
+      "name_senteurs_ambrees": "Amber",
+      "detail_senteurs_ambrees": "Amber, myrrh, black fig",
+      "name_senteurs_fraiches_fruitees": "Fresh and fruity",
+      "detail_senteurs_fraiches_fruitees": "Citrus, berries, aquatic notes",
+      "name_editions_limitees": "Limited editions",
+      "name_collaboration": "Collaborations",
+      "name_noel": "Christmas",
+      "name_automne": "Autumn",
+      "name_cadeau_fete_des_meres_suisse": "Mother’s Day",
+      "name_best_sellers": "Bestsellers",
+      "name_all": "All creations",
+      "name_coffrets": "Gift sets"
+    }
+  }
 }
 {% endschema %}

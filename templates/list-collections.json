@@ -11,12 +11,104 @@
   "sections": {
     "main": {
       "type": "main-list-collections",
+      "blocks": {
+        "signature": {
+          "type": "range",
+          "settings": {
+            "collection": "signature",
+            "image": "shopify://shop_images/8_b264bf7c-5fa7-4fd3-87b6-f0a746c31ec9.png"
+          }
+        },
+        "capilla": {
+          "type": "range",
+          "settings": {
+            "collection": "capilla",
+            "image": "shopify://shop_images/30._p_tit_Boudouch.png"
+          }
+        },
+        "bougies_bijoux": {
+          "type": "range",
+          "settings": {
+            "collection": "bougies-bijoux",
+            "image": "shopify://shop_images/Chaletbougiesbijoux.png"
+          }
+        },
+        "boisees_epicees": {
+          "type": "scent",
+          "settings": {
+            "collection": "senteurs-boisees-epicees",
+            "image": "shopify://shop_images/Serengetifumeebois.png"
+          }
+        },
+        "gourmandes": {
+          "type": "scent",
+          "settings": {
+            "collection": "senteurs-gourmandes",
+            "image": "shopify://shop_images/Pain_d_pices.webp"
+          }
+        },
+        "florales_poudrees": {
+          "type": "scent",
+          "settings": {
+            "collection": "senteurs-florales-poudrees",
+            "image": "shopify://shop_images/Yumenokome-1.2kg-light.webp"
+          }
+        },
+        "ambrees": {
+          "type": "scent",
+          "settings": {
+            "collection": "senteurs-ambrees",
+            "image": "shopify://shop_images/ecaltdeminuitduo.png"
+          }
+        },
+        "fraiches_fruitees": {
+          "type": "scent",
+          "settings": {
+            "collection": "senteurs-fraiches-fruitees",
+            "image": "shopify://shop_images/ecume_soir.png"
+          }
+        },
+        "les_gourmandes": {
+          "type": "gift",
+          "settings": {
+            "product": "les-gourmandes",
+            "image": "shopify://shop_images/Pop_corn.webp"
+          }
+        },
+        "bougies_bijoux_valais": {
+          "type": "gift",
+          "settings": {
+            "product": "bougies-bijoux-valais",
+            "image": "shopify://shop_images/bissesbougiesbijoux.png"
+          }
+        },
+        "coffret_duel": {
+          "type": "gift",
+          "settings": {
+            "product": "coffret-duel",
+            "image": "shopify://shop_images/coffret_duel_ouvert.png"
+          }
+        }
+      },
+      "block_order": [
+        "signature",
+        "capilla",
+        "bougies_bijoux",
+        "boisees_epicees",
+        "gourmandes",
+        "florales_poudrees",
+        "ambrees",
+        "fraiches_fruitees",
+        "les_gourmandes",
+        "bougies_bijoux_valais",
+        "coffret_duel"
+      ],
       "settings": {
-        "title": "Collections",
-        "sort": "alphabetical",
-        "image_ratio": "square",
-        "columns_desktop": 3,
-        "columns_mobile": "2"
+        "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
+        "show_prices": true,
+        "scent_image": "shopify://shop_images/5_f43bd455-8a3b-433d-8801-efc2158358f6.png",
+        "scent_scheme": "scheme-4dfb3227-623f-46a7-ac00-9b2380bc777c",
+        "show_advice": true
       }
     }
   },

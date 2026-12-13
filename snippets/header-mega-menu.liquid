@@ -92,12 +92,29 @@
                   role="list"
                 >
                   {%- for childlink in link.links -%}
+                    {%- liquid
+                      assign group_url = childlink.url
+                      assign group_current = childlink.current
+                      if link.handle == 'bougies' and childlink.url == routes.all_products_collection_url
+                        case childlink.handle
+                          when 'collections'
+                            assign group_url = routes.collections_url
+                            assign group_current = false
+                            if request.page_type == 'list-collections'
+                              assign group_current = true
+                            endif
+                          when 'par-senteur'
+                            assign group_url = routes.collections_url | append: '#senteurs'
+                            assign group_current = false
+                        endcase
+                      endif
+                    -%}
                     <li>
                       <a
                         id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
-                        class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
-                        {% if childlink.current %}
+                        href="{{ group_url }}"
+                        class="mega-menu__link mega-menu__link--level-2 link{% if group_current %} mega-menu__link--active{% endif %}"
+                        {% if group_current %}
                           aria-current="page"
                         {% endif %}
                       >
@@ -106,6 +123,7 @@
                       {%- if childlink.links != blank -%}
                         <ul class="list-unstyled" role="list">
                           {%- for grandchildlink in childlink.links -%}
+                            {%- if grandchildlink.url == unpublished_url -%}{%- continue -%}{%- endif -%}
                             <li>
                               <a
                                 id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"

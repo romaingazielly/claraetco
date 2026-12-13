@@ -19,18 +19,36 @@
       {{ 'cinzel.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
+    {%- liquid
+      assign meta_title = page_title
+      assign meta_description = page_description
+      if request.page_type == 'list-collections'
+        case request.locale.iso_code
+          when 'fr'
+            assign meta_title = 'Collections de bougies parfumées et diffuseurs'
+            assign meta_description = 'Comparez les bougies Signature, les bougies-bijoux et les diffuseurs Capilla de Clara&Co. Choisissez votre senteur ou un cadeau artisanal suisse.'
+          when 'it'
+            assign meta_title = 'Collezioni di candele profumate e diffusori'
+            assign meta_description = 'Scopri le candele Signature, le candele con gioiello e i diffusori Capilla di Clara&Co. Scegli la tua fragranza o un regalo artigianale svizzero.'
+          else
+            assign meta_title = 'Scented candle and reed diffuser collections'
+            assign meta_description = 'Explore Clara&Co. Signature candles, jewellery candles and Capilla reed diffusers. Find your favourite fragrance or choose a handmade Swiss gift.'
+        endcase
+      endif
+    -%}
+
     <title>
-      {{ page_title }}
+      {{ meta_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless meta_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    {% if meta_description %}
+      <meta name="description" content="{{ meta_description | escape }}">
     {% endif %}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', page_title: meta_title, page_description: meta_description %}
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
