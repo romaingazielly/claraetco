@@ -83,6 +83,12 @@ product-info {
     position: sticky;
     top: 3rem;
     z-index: 2;
+    transition: top 0.15s ease-out;
+  }
+
+  /* Header sticky visible : la colonne se bloque sous le header au lieu de passer dessous. */
+  .section-header.shopify-section-header-sticky:not(.shopify-section-header-hidden) ~ main .product__column-sticky {
+    top: calc(var(--header-height, 0px) + 3rem);
   }
 
   .product--thumbnail .thumbnail-list {

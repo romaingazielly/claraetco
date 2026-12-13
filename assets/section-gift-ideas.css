@@ -197,11 +197,22 @@
     --gift-ideas-side: 1.5rem;
   }
 
+  /* Lien « Tout voir » sur la ligne du titre, aligné sur sa ligne de base. */
   .gift-ideas__header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.2rem;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 1.6rem;
     margin-bottom: 2rem;
+  }
+
+  .gift-ideas__header > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .gift-ideas__header > .cc-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .gift-ideas__text {
