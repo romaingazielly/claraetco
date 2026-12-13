@@ -45,7 +45,8 @@
         "menu_type_desktop": "mega",
         "sticky_header_type": "always",
         "show_line_separator": false,
-        "transparent_background": true,
+        "transparent_background": false,
+        "seo_heading": "Clara&Co. – Bougies parfumées d’exception coulées à la main en Suisse",
         "color_scheme": "scheme-ffbbf4c9-d423-4904-afb7-d53e7106c593",
         "menu_color_scheme": "scheme-02125e46-8b0b-4cfb-a264-445853b62c45",
         "enable_country_selector": false,
@@ -53,8 +54,7 @@
         "enable_customer_avatar": true,
         "margin_bottom": 0,
         "padding_top": 12,
-        "padding_bottom": 12,
-        "seo_heading": "Clara&Co. – Bougies parfumées d’exception coulées à la main en Suisse"
+        "padding_bottom": 12
       }
     }
   },

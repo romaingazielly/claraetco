@@ -236,7 +236,7 @@
         "dots_offset": 24,
         "video_loop": true,
         "video_muted": true,
-        "slide_height": "medium",
+        "slide_height": "large",
         "overlap_with_header": true,
         "desktop_panel": true,
         "desktop_panel_opacity": 40,
@@ -331,40 +331,6 @@
             "badge": ""
           }
         },
-        "g5": {
-          "type": "product",
-          "settings": {
-            "product": "capilla-30-ptit-boudouch",
-            "phrase": "",
-            "badge": "",
-            "image": "shopify://shop_images/capilla_p_tit_boudouch_solo.png"
-          }
-        },
-        "g6": {
-          "type": "product",
-          "settings": {
-            "product": "les-heures-fauves",
-            "phrase": "Noisette ronde et citrouille délicatement épicée.",
-            "badge": ""
-          }
-        },
-        "g7": {
-          "type": "product",
-          "settings": {
-            "product": "coffret-duel",
-            "phrase": "Deux bougies MUSE, un bracelet en or caché dans la cire.",
-            "badge": "",
-            "image": "shopify://shop_images/coffret_duel_ouvert.png"
-          }
-        },
-        "g8": {
-          "type": "product",
-          "settings": {
-            "product": "carte-cadeau",
-            "phrase": "Pour laisser choisir la flamme qui leur ressemble.",
-            "badge": ""
-          }
-        },
         "g9": {
           "type": "product",
           "settings": {
@@ -378,6 +344,40 @@
           "settings": {
             "product": "bougies-bijoux-valais",
             "phrase": "Un bracelet en argent ou vermeil caché dans la cire.",
+            "badge": ""
+          }
+        },
+        "g6": {
+          "type": "product",
+          "settings": {
+            "product": "les-heures-fauves",
+            "phrase": "Noisette ronde et citrouille délicatement épicée.",
+            "badge": ""
+          }
+        },
+        "g5": {
+          "type": "product",
+          "settings": {
+            "product": "capilla-30-ptit-boudouch",
+            "image": "shopify://shop_images/capilla_p_tit_boudouch_solo.png",
+            "phrase": "",
+            "badge": ""
+          }
+        },
+        "g7": {
+          "type": "product",
+          "settings": {
+            "product": "coffret-duel",
+            "image": "shopify://shop_images/coffret_duel_ouvert.png",
+            "phrase": "Deux bougies MUSE, un bracelet en or caché dans la cire.",
+            "badge": ""
+          }
+        },
+        "g8": {
+          "type": "product",
+          "settings": {
+            "product": "carte-cadeau",
+            "phrase": "Pour laisser choisir la flamme qui leur ressemble.",
             "badge": ""
           }
         }
@@ -396,6 +396,10 @@
         "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
         "heading": "Idées cadeaux",
         "text": "Coulées à la main, en petites séries.",
+        "link_label": "Tout voir",
+        "link_url": "shopify://collections/noel",
+        "rating_text": "",
+        "rating_link": "",
         "filter_label": "Filtrer par budget",
         "budget_1": 50,
         "budget_2": 100,
@@ -405,18 +409,14 @@
         "label_high": "Plus de CHF 100",
         "empty_text": "Aucune création dans ce budget pour le moment.",
         "price_prefix": "Dès",
-        "link_label": "Tout voir",
-        "link_url": "shopify://collections/noel",
-        "rating_image": "",
-        "rating_text": "",
         "padding_top": 64,
         "padding_bottom": 64
       }
     },
     "featured_collection_carousel_bth8cL": {
       "type": "featured-collection-carousel",
-      "name": "Collection Carousel",
       "disabled": true,
+      "name": "Collection Carousel",
       "settings": {
         "collection": "best-sellers",
         "products_to_show": 8,
@@ -732,14 +732,14 @@
       "settings": {
         "color_scheme": "scheme-b7206e9d-0b01-40b1-81c8-cc0b7e579dbb",
         "image": "shopify://shop_images/Capture_d_ecran_2026-11-23_221603.png",
+        "image_alt": "Clara Vincent, maître cirière de Clara&Co.",
         "eyebrow": "Maître cirière",
         "heading": "Voici Clara",
         "text": "<p>Entrepreneuse passionnée par la création de produits sensoriels, Clara crée des émotions olfactives depuis 2017. Son parcours atypique lui confère une créativité et une expertise hors du commun.</p>",
         "link_label": "Mon histoire →",
         "link_url": "shopify://pages/mon-histoire",
         "padding_top": 48,
-        "padding_bottom": 48,
-        "image_alt": "Clara Vincent, maître cirière de Clara&Co."
+        "padding_bottom": 48
       }
     },
     "professionals": {

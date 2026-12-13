@@ -161,8 +161,8 @@
           "featured_products": [
             "les-gourmandes"
           ],
-          "background_color": "#ffffff",
-          "font_color": "#002855",
+          "background_color": "#002855",
+          "font_color": "#FFFFFF",
           "agent_invert_activator_colors": true,
           "button_color": "#173557",
           "launcher_style": "button",
